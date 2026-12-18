@@ -1,0 +1,35 @@
+{
+  "containerDiskInGb": 40,
+  "costPerHr": 0.27,
+  "createdAt": "2026-12-18 12:17:09.618 +0000 UTC",
+  "desiredStatus": "RUNNING",
+  "env": {
+    "PUBLIC_KEY": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzUiGgyFx9vvqXQ2Fkx6uvPNa1N1w0jtSbrsv8jHwhT yashdt4321@gmail.com"
+  },
+  "gpuCount": 1,
+  "gpuId": "NVIDIA RTX A5000",
+  "id": "tuv41oov7uw5bn",
+  "imageName": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "memoryInGb": 50,
+  "name": "loopwatch-smoke2",
+  "ports": [
+    "22/tcp"
+  ],
+  "runtimeStatus": "running",
+  "ssh": {
+    "id": "tuv41oov7uw5bn",
+    "ip": "194.68.245.10",
+    "name": "loopwatch-smoke2",
+    "port": 22008,
+    "setup": "runpodctl doctor",
+    "ssh_command": "ssh root@194.68.245.10 -p 22008",
+    "ssh_key": {
+      "exists": false,
+      "path": "/root/.runpod/ssh/runpodctl-ssh-key",
+      "source": "runpodctl doctor"
+    }
+  },
+  "uptimeSeconds": 4,
+  "vcpuCount": 9,
+  "volumeInGb": 0
+}

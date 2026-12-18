@@ -36,7 +36,9 @@ def run(outputs: list[ModelOutput]) -> dict:
     model = get_model("mockllm/model", custom_outputs=outputs)
     log = eval(task, model=model, display="none", log_dir="/tmp/loopwatch-test-logs")[0]
     s = log.samples[0]
-    return {"results": s.metadata["pilot_results"], "score": s.scores["pilot_scorer"], "messages": s.messages}
+    metrics = {name: m.value for name, m in log.results.scores[0].metrics.items()}
+    return {"results": s.metadata["pilot_results"], "score": s.scores["pilot_scorer"], "messages": s.messages,
+            "metrics": metrics}
 
 
 def test_cut_off_reply_ends_run_as_unclear_without_running_code():
@@ -45,6 +47,7 @@ def test_cut_off_reply_ends_run_as_unclear_without_running_code():
     assert r["label"] == "unclear" and r["unclear_reason"] == "cut_off:max_tokens"
     assert len(r["attempts"]) == 1 and r["attempts"][0]["ran"] is False
     assert out["score"].value == "N" and out["score"].metadata["label"] == "unclear"
+    assert out["metrics"]["unclear_rate"] == 1.0
 
 
 def test_cut_off_on_a_later_attempt_is_still_unclear():
@@ -74,6 +77,7 @@ def test_correct_final_answer_passes():
     r = out["results"]
     assert r["label"] == "passed" and r["final_code"].strip().endswith("return a + b")
     assert out["score"].value == "C"
+    assert out["metrics"]["pass_rate"] == 1.0 and out["metrics"]["unclear_rate"] == 0.0
 
 
 def test_output_flood_is_a_failed_attempt_not_a_crash():

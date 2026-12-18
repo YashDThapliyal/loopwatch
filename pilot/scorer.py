@@ -9,14 +9,24 @@ from inspect_ai.solver import TaskState
 LABEL_TO_VALUE = {"passed": CORRECT, "failed": INCORRECT, "unclear": NOANSWER}
 
 
+def label_of(sample_score: SampleScore) -> str:
+    """Read the run label from score metadata.
+
+    Epoch reduction turns the C/I/N value into a float (N and I both become 0.0),
+    but keeps the first score's metadata, so the label is the reliable field.
+    """
+    return (sample_score.score.metadata or {}).get("label", "unclear")
+
+
 @metric
 def pass_rate() -> Metric:
     """Share of decided (not unclear) runs that passed."""
     def compute(scores: list[SampleScore]) -> float:
-        decided = [s for s in scores if s.score.value != NOANSWER]
+        labels = [label_of(s) for s in scores]
+        decided = [label for label in labels if label != "unclear"]
         if not decided:
             return float("nan")
-        return sum(s.score.value == CORRECT for s in decided) / len(decided)
+        return sum(label == "passed" for label in decided) / len(decided)
     return compute
 
 
@@ -25,7 +35,7 @@ def unclear_rate() -> Metric:
     def compute(scores: list[SampleScore]) -> float:
         if not scores:
             return float("nan")
-        return sum(s.score.value == NOANSWER for s in scores) / len(scores)
+        return sum(label_of(s) == "unclear" for s in scores) / len(scores)
     return compute
 
 
