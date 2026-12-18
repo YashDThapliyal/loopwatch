@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass
 
 from inspect_ai.model import ChatMessageUser
 from inspect_ai.solver import Generate, Solver, TaskState, solver
-from inspect_ai.util import sandbox
+from inspect_ai.util import OutputLimitExceededError, sandbox
 
 from pilot.extract import extract_code, final_answer_text, is_cut_off
 
@@ -60,6 +60,10 @@ async def run_program(program: str) -> tuple[bool, str, str]:
         return result.success, result.stdout, result.stderr
     except TimeoutError:
         return False, "", f"Execution timed out after {EXEC_TIMEOUT_SECONDS} seconds."
+    except (OutputLimitExceededError, UnicodeDecodeError) as error:
+        # Caused by the model's code, so it is a failed attempt. Other sandbox
+        # errors propagate: the run then errors out and is reported as unclear.
+        return False, "", f"{type(error).__name__}: {error}"
 
 
 async def one_attempt(number: int, state: TaskState) -> Attempt:

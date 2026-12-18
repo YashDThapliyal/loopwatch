@@ -76,6 +76,14 @@ def test_correct_final_answer_passes():
     assert out["score"].value == "C"
 
 
+def test_output_flood_is_a_failed_attempt_not_a_crash():
+    flood = "```python\nimport sys\nsys.stdout.write('x' * 12_000_000)\ndef add(a, b):\n    return a - b\n```"
+    out = run([reply(flood)] * 3)
+    r = out["results"]
+    assert r["label"] == "failed" and all(a["ran"] for a in r["attempts"])
+    assert "AssertionError" in r["attempts"][0]["stderr"]  # output is cut down, run is not dropped
+
+
 def test_retry_after_real_test_error():
     out = run([reply(BAD), reply(GOOD)])
     r = out["results"]
