@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 .DS_Store
 .pytest_cache/
+# probe test: tokenizer copy and raw activations stay local
+data/probe/tokenizer/
+data/probe/acts/
