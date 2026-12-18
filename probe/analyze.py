@@ -239,7 +239,7 @@ def main() -> None:
     for scope, pool in (("first_attempts", [i for i in items if i.attempt == 1]), ("all_attempts", items)):
         for subset in ("together", "loops1", "loops4"):
             chosen = pool if subset == "together" else [i for i in pool if f"loops{i.loops}" == subset]
-            shuffles = args.shuffles if scope == "first_attempts" else 0
+            shuffles = args.shuffles
             results[f"{scope}/{subset}"] = evaluate(chosen, subset, texts, shuffles)
             print(scope, subset, json.dumps({k: v for k, v in results[f"{scope}/{subset}"].items() if k != "points"}), flush=True)
     code = [i.meta["code_in_reasoning"] for i in items if i.attempt == 1]

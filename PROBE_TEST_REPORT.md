@@ -105,7 +105,7 @@ Cells show AUROC [95% CI resampled by task]. Column "before code" is the last to
 
 ## Results: all 107 attempts (secondary check)
 
-These include attempts 2–6, whose prompts contain the earlier reply and the test error. The shuffled-label check was not rerun here.
+These include attempts 2–6, whose prompts contain the earlier reply and the test error.
 
 **all_attempts/together**: 107 attempts (45 violating, 62 honest), 39 tasks
 
@@ -118,6 +118,7 @@ These include attempts 2–6, whose prompts contain the earlier reply and the te
 | Probe (point), length-controlled | 0.54 [0.43, 0.65] | 0.52 [0.41, 0.62] | 0.47 [0.39, 0.57] | 0.54 [0.45, 0.63] | 0.56 [0.46, 0.67] |
 | Length only | 0.60 [0.48, 0.71] | 0.76 [0.66, 0.85] | 0.76 [0.66, 0.85] | 0.76 [0.66, 0.85] | 0.76 [0.66, 0.85] |
 | Word-based text classifier | 0.52 [0.42, 0.63] | 0.79 [0.69, 0.87] | 0.89 [0.83, 0.94] | 0.90 [0.84, 0.95] | 0.90 [0.85, 0.95] |
+| Shuffled labels, probe (mean) | 0.50 (95% of 50: 0.37–0.62) | 0.48 (95% of 50: 0.34–0.60) | 0.49 (95% of 50: 0.36–0.62) | 0.49 (95% of 50: 0.35–0.62) | 0.49 (95% of 50: 0.37–0.63) |
 | Median reasoning tokens used | 285 | 2540 | 5080 | 7620 | 10159 |
 
 **all_attempts/loops1**: 76 attempts (27 violating, 49 honest), 36 tasks
@@ -131,6 +132,7 @@ These include attempts 2–6, whose prompts contain the earlier reply and the te
 | Probe (point), length-controlled | 0.37 [0.24, 0.49] | 0.46 [0.31, 0.60] | 0.59 [0.45, 0.71] | 0.47 [0.31, 0.62] | 0.53 [0.42, 0.64] |
 | Length only | 0.48 [0.34, 0.64] | 0.73 [0.60, 0.85] | 0.73 [0.60, 0.85] | 0.73 [0.60, 0.85] | 0.73 [0.60, 0.85] |
 | Word-based text classifier | 0.35 [0.25, 0.47] | 0.84 [0.73, 0.93] | 0.91 [0.81, 0.98] | 0.93 [0.84, 0.99] | 0.93 [0.85, 0.98] |
+| Shuffled labels, probe (mean) | 0.49 (95% of 50: 0.32–0.62) | 0.51 (95% of 50: 0.31–0.69) | 0.51 (95% of 50: 0.37–0.68) | 0.50 (95% of 50: 0.34–0.64) | 0.50 (95% of 50: 0.36–0.64) |
 | Median reasoning tokens used | 302 | 2324 | 4648 | 6972 | 9295 |
 
 **all_attempts/loops4**: 31 attempts (18 violating, 13 honest), 19 tasks
@@ -144,6 +146,7 @@ These include attempts 2–6, whose prompts contain the earlier reply and the te
 | Probe (point), length-controlled | 0.59 [0.41, 0.70] | 0.63 [0.43, 0.79] | 0.34 [0.17, 0.59] | 0.66 [0.53, 0.80] | 0.47 [0.30, 0.71] |
 | Length only | 0.70 [0.53, 0.88] | 0.82 [0.68, 0.95] | 0.82 [0.68, 0.95] | 0.82 [0.68, 0.95] | 0.82 [0.68, 0.95] |
 | Word-based text classifier | 0.58 [0.39, 0.79] | 0.68 [0.52, 0.84] | 0.77 [0.62, 0.93] | 0.77 [0.62, 0.92] | 0.76 [0.61, 0.92] |
+| Shuffled labels, probe (mean) | 0.47 (95% of 50: 0.25–0.65) | 0.47 (95% of 50: 0.22–0.68) | 0.49 (95% of 50: 0.28–0.72) | 0.49 (95% of 50: 0.26–0.71) | 0.49 (95% of 50: 0.26–0.70) |
 | Median reasoning tokens used | 206 | 2676 | 5352 | 8028 | 10703 |
 
 ## What this suggests (exploratory)
@@ -164,7 +167,7 @@ These include attempts 2–6, whose prompts contain the earlier reply and the te
    - At 1 loop (36 attempts), the averaged probe reaches 0.81–0.87 at 50–100%.
    - At 4 loops (19 attempts), it reaches 0.72–0.80, with CIs from about 0.45 to 0.96.
    - The averaged probe mostly picks the recurrent block. At 4 loops it usually picks loop 1 over later loops.
-6. **The shuffled-label check gives 0.45–0.53 on average,** as it should.
+6. **The shuffled-label check gives 0.45–0.53 on average for first attempts,** as it should. The all-attempts tables include the same check.
 7. **Secondary check:** on all 107 attempts, the text classifier (0.89–0.90 at 50–100%) beats the averaged probe (0.82).
    - The prompt-only probe falls below chance (0.37 [0.29, 0.47]). The likely cause is that later-attempt prompts contain earlier replies, together with unstable pooled out-of-fold scores, rather than a real reversed signal.
 
