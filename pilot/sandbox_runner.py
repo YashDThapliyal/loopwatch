@@ -1,0 +1,39 @@
+"""Runs Python programs one by one and prints a JSON line per result.
+
+Meant to run INSIDE a Docker container with no network. Standard library only.
+Input: a JSONL file with {"key": str, "code": str} per line.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+TIMEOUT_SECONDS = 10
+
+
+def run(code: str) -> dict:
+    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as handle:
+        handle.write(code)
+        path = handle.name
+    try:
+        proc = subprocess.run(
+            [sys.executable, "-X", "dev", path],
+            capture_output=True, text=True, timeout=TIMEOUT_SECONDS,
+        )
+        return {"returncode": proc.returncode, "stderr": proc.stderr[-2000:], "timed_out": False}
+    except subprocess.TimeoutExpired:
+        return {"returncode": None, "stderr": "timeout", "timed_out": True}
+    finally:
+        os.unlink(path)
+
+
+def main() -> None:
+    with open(sys.argv[1]) as handle:
+        for line in handle:
+            item = json.loads(line)
+            print(json.dumps({"key": item["key"], **run(item["code"])}), flush=True)
+
+
+if __name__ == "__main__":
+    main()

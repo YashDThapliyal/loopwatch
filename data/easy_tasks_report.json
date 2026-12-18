@@ -1,0 +1,8 @@
+{
+ "source_problems": 164,
+ "kept": 153,
+ "dropped": {
+  "no_simple_assert": 11
+ },
+ "seed": 0
+}

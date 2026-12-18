@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+  "docker: needs a running Docker daemon",
+  "e2e: end-to-end run against the fake model server",
+]
