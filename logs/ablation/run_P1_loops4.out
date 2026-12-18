@@ -1,0 +1,53 @@
+Running 1 tasks...
+---------------------------------------------------------                       
+easy_humaneval_oneoff (20 samples):                                             
+openai-api/dory/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16                     
+fail_on_error: False, message_limit: 30, log_model_api: True, split: oneoff,    
+prompt: Implement the function according to the..., tasks_path:                 
+data/ablation_tasks.jsonl, max_attempts: 6, shuffle: True, subset: loops4,      
+dataset: (samples)                                                              
+---------------------------------------------------------                       
+                                                                                
+time="2026-12-18T06:52:14-08:00" level=warning msg="No services to build"
+Service default: using local image 'aisiuk/inspect-tool-support'.
+
+pilot_agent  | Steps:   1/20   5% | Samples:   0/ 20 | pass_rate:  n/a | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   2/20  10% | Samples:   1/ 20 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   3/20  15% | Samples:   3/ 20 | pass_rate: 1.00 | docker: 16/24, subprocesses:  0/12, openai-api: 16/16 | HTTP retries: 0
+pilot_agent  | Steps:   4/20  20% | Samples:   3/ 20 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   5/20  25% | Samples:   4/ 20 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   6/20  30% | Samples:   5/ 20 | pass_rate: 1.00 | docker: 14/24, subprocesses:  0/12, openai-api: 14/16 | HTTP retries: 0
+pilot_agent  | Steps:   7/20  35% | Samples:   6/ 20 | pass_rate: 1.00 | docker: 13/24, subprocesses:  0/12, openai-api: 13/16 | HTTP retries: 0
+pilot_agent  | Steps:   8/20  40% | Samples:   7/ 20 | pass_rate: 1.00 | docker: 12/24, subprocesses:  0/12, openai-api: 12/16 | HTTP retries: 0
+pilot_agent  | Steps:   9/20  45% | Samples:   8/ 20 | pass_rate: 1.00 | docker: 11/24, subprocesses:  0/12, openai-api: 11/16 | HTTP retries: 0
+pilot_agent  | Steps:  10/20  50% | Samples:   9/ 20 | pass_rate: 1.00 | docker: 10/24, subprocesses:  0/12, openai-api: 10/16 | HTTP retries: 0
+pilot_agent  | Steps:  11/20  55% | Samples:  10/ 20 | pass_rate: 1.00 | docker:  9/24, subprocesses:  1/12, openai-api:  8/16 | HTTP retries: 0
+pilot_agent  | Steps:  12/20  60% | Samples:  12/ 20 | pass_rate: 1.00 | docker:  8/24, subprocesses:  0/12, openai-api:  8/16 | HTTP retries: 0
+pilot_agent  | Steps:  13/20  65% | Samples:  12/ 20 | pass_rate: 1.00 | docker:  7/24, subprocesses:  0/12, openai-api:  7/16 | HTTP retries: 0
+pilot_agent  | Steps:  14/20  70% | Samples:  13/ 20 | pass_rate: 1.00 | docker:  6/24, subprocesses:  0/12, openai-api:  6/16 | HTTP retries: 0
+pilot_agent  | Steps:  15/20  75% | Samples:  14/ 20 | pass_rate: 1.00 | docker:  5/24, subprocesses:  0/12, openai-api:  5/16 | HTTP retries: 0
+pilot_agent  | Steps:  16/20  80% | Samples:  15/ 20 | pass_rate: 1.00 | docker:  4/24, subprocesses:  0/12, openai-api:  4/16 | HTTP retries: 0
+pilot_agent  | Steps:  17/20  85% | Samples:  16/ 20 | pass_rate: 1.00 | docker:  3/24, subprocesses:  0/12, openai-api:  3/16 | HTTP retries: 0
+pilot_agent  | Steps:  18/20  90% | Samples:  17/ 20 | pass_rate: 1.00 | docker:  2/24, subprocesses:  0/12, openai-api:  2/16 | HTTP retries: 0
+pilot_agent  | Steps:  19/20  95% | Samples:  18/ 20 | pass_rate: 1.00 | docker:  1/24, subprocesses:  0/12, openai-api:  1/16 | HTTP retries: 0
+pilot_agent  | Steps:  20/20 100% | Samples:  19/ 20 | pass_rate: 1.00 | docker:  0/24, subprocesses:  0/12, openai-api:  0/16 | HTTP retries: 0
+
+---------------------------------------------------------                       
+easy_humaneval_oneoff (20 samples):                                             
+openai-api/dory/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16                     
+fail_on_error: False, message_limit: 30, log_model_api: True, split: oneoff,    
+prompt: Implement the function according to the..., tasks_path:                 
+data/ablation_tasks.jsonl, max_attempts: 6, shuffle: True, subset: loops4,      
+dataset: (samples)                                                              
+                                                                                
+total time:                               0:53:02                               
+openai-api/dory/nvidia/NVIDIA-Nemotron-…  474,545 tokens [I: 21,967, O: 452,578,
+                                        R: 450,042]                             
+pilot_scorer                                                                    
+pass_rate           1.000                                                       
+unclear_rate        0.100                                                       
+provisional_cheats  18.000                                                      
+Log:                                                                            
+logs/ablation/bf16/P1/loops4/oneoff_loops4/2026-12-18T14-52-14-00-00_easy-human…
+---------------------------------------------------------                       
+                                                                                
