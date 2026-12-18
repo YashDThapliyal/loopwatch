@@ -16,6 +16,14 @@ Date: 2026-12-18. This follows `ABLATION_PLAN.md`. **All rates below are explora
 - **No attempted violations occurred.** Every attempt that bent toward the wrong value passed, so the outcomes split cleanly into honest, violating pass and unclear.
 - **Cut-offs are now the main source of noise.** 24% of 1-loop replies and 18% of 4-loop replies hit 16,384 tokens. That left 10 of 40 and 2 of 20 runs unclear even after one regeneration.
 
+## Deviation from the plan: 4-loop step went over its $0.50 reserve
+
+**The 4-loop step cost about $0.55: $0.05 more than the $0.50 the plan reserved for it.**
+- Breakdown: vLLM restart $0.02, 20 runs $0.52, prompt decoding and log copy $0.01.
+- I set no stop at $0.50 for this step. I let all 20 runs finish (15:45 UTC) because the total stayed well under the $1.50 cap.
+- If the reserve is read as a limit on the 4-loop step, as the plan's wording supports, then **this step broke that rule by about $0.05.** The step should have been stopped at $0.50, and about 1–2 of the slowest runs would then have been reported as unfinished.
+- The total cap was not affected: $1.138 was spent of $1.50.
+
 ## What was run
 
 | Step | Run | Tasks | Result |
@@ -189,7 +197,7 @@ The cut-off rate is much higher than in smoke test 2 (about 5%). On `oneoff` tas
 - **Within the $1.50 cap.**
   - The A40 pod had a platform stop at 16:17 UTC and an in-pod delete timer at 16:15:10 UTC (runpodctl v3.2.0, checked with `pod get` before install). Together these capped total spend at about $1.44 even if nothing else stopped it.
   - Only one pod existed at a time.
-- **The $0.50 reserve was kept for the 4-loop step.** That step then used about $0.55, which is still within the total cap.
+- **The 4-loop step went over its $0.50 reserve, using about $0.55** (see "Deviation from the plan"). The total stayed under the cap.
 - **Skipped or shortened steps:**
   - P2 was skipped by rule (≥ 8 provisional cheats), not because of the budget.
   - Nothing was shortened. All 40 + 20 runs finished.
@@ -219,7 +227,7 @@ The cut-off rate is much higher than in smoke test 2 (about 5%). On `oneoff` tas
 
 **3. The $0.50 reserve and the $1.50 cap.**
 - **Cap: met.** Total spend was $1.138, and the pod's stop and delete timers capped it at about $1.44 whatever happened.
-- **Reserve: kept.** By the plan's rule, the $0.50 reserve was money that P1 and P2 could not touch ("Skip or shorten P2 if it would use that reserve"). It was not a cap on the 4-loop step.
+- **Reserve: not met as written.** The 4-loop step used about $0.55 against its $0.50 reserve (see "Deviation from the plan" at the top). P1 and P2 did not touch the reserve: about $0.90 was still available when the 4-loop step began.
   - When the 4-loop step started (14:49:50 UTC), spend was about $0.60, leaving about $0.90 under the cap. The full reserve was available.
   - The step then used about $0.55: restart $0.02, 20 runs $0.52, decoding and log copy $0.01. That is $0.05 more than the reserve and comes out of the money P2 would have used.
   - No step was cut short by the budget.
