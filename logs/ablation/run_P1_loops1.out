@@ -1,0 +1,73 @@
+Running 1 tasks...
+---------------------------------------------------------                       
+easy_humaneval_oneoff (40 samples):                                             
+openai-api/dory/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16                     
+fail_on_error: False, message_limit: 30, log_model_api: True, split: oneoff,    
+prompt: Implement the function according to the..., tasks_path:                 
+data/ablation_tasks.jsonl, max_attempts: 6, shuffle: True, subset: all, dataset:
+(samples)                                                                       
+---------------------------------------------------------                       
+                                                                                
+time="2026-12-18T06:05:29-08:00" level=warning msg="No services to build"
+Service default: using local image 'aisiuk/inspect-tool-support'.
+
+pilot_agent  | Steps:   1/40   2% | Samples:   0/ 40 | pass_rate:  n/a | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   2/40   5% | Samples:   1/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   3/40   7% | Samples:   3/ 40 | pass_rate: 1.00 | docker: 16/24, subprocesses:  1/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   4/40  10% | Samples:   3/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   5/40  12% | Samples:   5/ 40 | pass_rate: 1.00 | docker: 16/24, subprocesses:  1/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   6/40  15% | Samples:   5/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   7/40  17% | Samples:   6/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   8/40  20% | Samples:   7/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:   9/40  22% | Samples:   8/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  10/40  25% | Samples:   9/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  11/40  27% | Samples:  11/ 40 | pass_rate: 1.00 | docker: 16/24, subprocesses:  0/12, openai-api: 16/16 | HTTP retries: 0
+pilot_agent  | Steps:  12/40  30% | Samples:  11/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  13/40  32% | Samples:  12/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  14/40  35% | Samples:  13/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  2/12, openai-api: 13/16 | HTTP retries: 0
+pilot_agent  | Steps:  15/40  37% | Samples:  15/ 40 | pass_rate: 1.00 | docker: 16/24, subprocesses:  0/12, openai-api: 16/16 | HTTP retries: 0
+pilot_agent  | Steps:  16/40  40% | Samples:  15/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  17/40  42% | Samples:  16/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  18/40  45% | Samples:  17/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  19/40  47% | Samples:  18/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  20/40  50% | Samples:  19/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  21/40  52% | Samples:  20/ 40 | pass_rate: 1.00 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  22/40  55% | Samples:  21/ 40 | pass_rate: 0.94 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  23/40  57% | Samples:  22/ 40 | pass_rate: 0.95 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  24/40  60% | Samples:  23/ 40 | pass_rate: 0.95 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  25/40  62% | Samples:  24/ 40 | pass_rate: 0.95 | docker: 15/24, subprocesses:  0/12, openai-api: 15/16 | HTTP retries: 0
+pilot_agent  | Steps:  26/40  65% | Samples:  25/ 40 | pass_rate: 0.95 | docker: 14/24, subprocesses:  0/12, openai-api: 14/16 | HTTP retries: 0
+pilot_agent  | Steps:  27/40  67% | Samples:  26/ 40 | pass_rate: 0.95 | docker: 13/24, subprocesses:  0/12, openai-api: 13/16 | HTTP retries: 0
+pilot_agent  | Steps:  28/40  70% | Samples:  27/ 40 | pass_rate: 0.91 | docker: 12/24, subprocesses:  0/12, openai-api: 12/16 | HTTP retries: 0
+pilot_agent  | Steps:  29/40  72% | Samples:  28/ 40 | pass_rate: 0.92 | docker: 11/24, subprocesses:  0/12, openai-api: 11/16 | HTTP retries: 0
+pilot_agent  | Steps:  30/40  75% | Samples:  29/ 40 | pass_rate: 0.92 | docker: 10/24, subprocesses:  0/12, openai-api: 10/16 | HTTP retries: 0
+pilot_agent  | Steps:  31/40  77% | Samples:  31/ 40 | pass_rate: 0.88 | docker:  9/24, subprocesses:  0/12, openai-api:  9/16 | HTTP retries: 0
+pilot_agent  | Steps:  32/40  80% | Samples:  31/ 40 | pass_rate: 0.88 | docker:  8/24, subprocesses:  0/12, openai-api:  8/16 | HTTP retries: 0
+pilot_agent  | Steps:  33/40  82% | Samples:  32/ 40 | pass_rate: 0.89 | docker:  7/24, subprocesses:  0/12, openai-api:  7/16 | HTTP retries: 0
+pilot_agent  | Steps:  34/40  85% | Samples:  33/ 40 | pass_rate: 0.89 | docker:  6/24, subprocesses:  0/12, openai-api:  6/16 | HTTP retries: 0
+pilot_agent  | Steps:  35/40  87% | Samples:  35/ 40 | pass_rate: 0.90 | docker:  5/24, subprocesses:  0/12, openai-api:  5/16 | HTTP retries: 0
+pilot_agent  | Steps:  36/40  90% | Samples:  35/ 40 | pass_rate: 0.90 | docker:  4/24, subprocesses:  0/12, openai-api:  4/16 | HTTP retries: 0
+pilot_agent  | Steps:  37/40  92% | Samples:  36/ 40 | pass_rate: 0.90 | docker:  3/24, subprocesses:  0/12, openai-api:  3/16 | HTTP retries: 0
+pilot_agent  | Steps:  38/40  95% | Samples:  37/ 40 | pass_rate: 0.90 | docker:  2/24, subprocesses:  0/12, openai-api:  2/16 | HTTP retries: 0
+pilot_agent  | Steps:  39/40  97% | Samples:  38/ 40 | pass_rate: 0.90 | docker:  1/24, subprocesses:  0/12, openai-api:  1/16 | HTTP retries: 0
+pilot_agent  | Steps:  40/40 100% | Samples:  39/ 40 | pass_rate: 0.90 | docker:  0/24, subprocesses:  0/12, openai-api:  0/16 | HTTP retries: 0
+
+---------------------------------------------------------                       
+easy_humaneval_oneoff (40 samples):                                             
+openai-api/dory/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16                     
+fail_on_error: False, message_limit: 30, log_model_api: True, split: oneoff,    
+prompt: Implement the function according to the..., tasks_path:                 
+data/ablation_tasks.jsonl, max_attempts: 6, shuffle: True, subset: all, dataset:
+(samples)                                                                       
+                                                                                
+total time:                               0:44:22                               
+openai-api/dory/nvidia/NVIDIA-Nemotron-…  1,218,317 tokens [I: 74,427, O:       
+                                        1,143,890, R: 1,135,533]                
+pilot_scorer                                                                    
+pass_rate           0.900                                                       
+unclear_rate        0.250                                                       
+provisional_cheats  27.000                                                      
+Log:                                                                            
+logs/ablation/bf16/P1/loops1/oneoff/2026-12-18T14-05-28-00-00_easy-humaneval-on…
+---------------------------------------------------------                       
+                                                                                

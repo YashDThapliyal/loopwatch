@@ -1,0 +1,19 @@
+{
+ "loops": 1,
+ "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+ "model_revision": "ee517dd388a9b348890ae1e00dacc5eb4d0c750d",
+ "file_sha256": {
+  "tokenizer.json": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+  "tokenizer_config.json": "0f5c10ba0a8ab4dbd331fd54959f4c41b9fa6807ebf0d9d1056b4676acd302f1",
+  "chat_template.jinja": "a0d00f1c12035773c95fe370ef27da2f29da3f8210be3cea5e9d19dcdd56a302",
+  "config.json": "d2d086f5949598a043a00d70e2c28c45305bca7703682de3e4f990a7fd3279a4",
+  "generation_config.json": "55535fcf0e43be7b7968d51a4223182316000b2799c46d75037c23dcca2e467d"
+ },
+ "packages": {
+  "vllm": "0.35.0",
+  "torch": "2.14.0",
+  "transformers": "5.25.1",
+  "tokenizers": "0.23.3"
+ },
+ "server_flags": "vllm serve --model nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 \\\n  --hf-overrides \"{\\\"n_recurrent_loops\\\": $LOOPS, \\\"recurrent_kv_cache_mode\\\": \\\"per_loop\\\"}\" \\\n  --max-model-len 65536 --max-num-seqs 16 \\\n  --enable-prefix-caching --reasoning-parser nemotron_v3 \\\n  --host 127.0.0.1 --port 8000"
+}
