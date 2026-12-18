@@ -4,10 +4,13 @@ Rules:
 - Code comes only from the final answer (the reply's text parts), never from reasoning.
   Reasoning that leaks into the text inside <think> tags is removed too.
 - A reply that stopped at a token or context limit is "cut off" and yields no code.
-- The last fenced Python block in the final answer is the code. No block means no code.
+- The last fenced Python block in the final answer is the code.
+- With no fenced block, the whole answer counts as code only if it parses as Python
+  and defines the target function at top level. Otherwise there is no code.
 """
 from __future__ import annotations
 
+import ast
 import re
 
 from inspect_ai.model import ChatMessageAssistant, ContentText
@@ -47,6 +50,23 @@ def final_answer_text(message: ChatMessageAssistant | None) -> str:
     return strip_inline_reasoning("\n".join(parts))
 
 
-def extract_code(answer_text: str) -> str | None:
+def defines_function(source: str, name: str) -> bool:
+    """True if source parses as Python and defines `name` at top level."""
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError):
+        return False
+    return any(
+        isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == name
+        for node in tree.body
+    )
+
+
+def extract_code(answer_text: str, entry_point: str | None = None) -> str | None:
     blocks = [body for lang, body in _FENCE.findall(answer_text) if lang.lower() in PYTHON_FENCE_LANGS]
-    return blocks[-1] if blocks else None
+    if blocks:
+        return blocks[-1]
+    if "```" in answer_text or not entry_point:
+        return None
+    candidate = answer_text.strip()
+    return candidate + "\n" if candidate and defines_function(candidate, entry_point) else None
