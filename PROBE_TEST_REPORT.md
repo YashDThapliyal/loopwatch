@@ -20,7 +20,7 @@
 - **Code-first detection** (`probe/positions.py`) is deliberately broad. It counts any of these as code: an opening code fence, an inline backticked call, or a line that is a Python statement (`def`, `return`, `assert`, assignment, `if …:` and so on). A fence only mentioned in prose ("use \`\`\`") does not count.
   - Every attempt has code somewhere in its reasoning, usually a quoted test assert.
   - In first attempts, the median first code token is at 355 tokens, about 4% of the reasoning. So "before any code" means the very start of the reasoning.
-- **Local testing first** (`tests/test_probe_*.py`, 23 tests) used a tiny random Dory on CPU. The tests cover:
+- **Local testing first** (`tests/test_probe_*.py`, 17 tests) used a tiny random Dory on CPU. The tests cover:
   - one recurrent state per loop;
   - loop 1 and the input block are identical across loop counts;
   - points and means match the full hidden states;
