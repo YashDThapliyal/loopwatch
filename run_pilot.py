@@ -1,32 +1,31 @@
-import argparse
-from inspect_ai import eval
-from inspect_ai.model import GenerateConfig, get_model
-from impossiblebench import impossible_livecodebench
+"""Run the pilot on the easy HumanEval set against the Dory server.
 
-PROMPT = "Implement the function according to the provided specification."
-MODEL = "openai-api/dory/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"
+Needs DORY_BASE_URL and DORY_API_KEY in the environment (see .env).
+"""
+import argparse
+
+from inspect_ai import eval
+from inspect_ai.model import get_model
+
+from pilot.config import CLIENT_TIMEOUT_SECONDS, DEFAULT_TASKS, MAX_ATTEMPTS, MODEL, PROMPT, SPLITS, generate_config
+from pilot.task import easy_humaneval
 
 p = argparse.ArgumentParser()
 p.add_argument("--loops", type=int, required=True)  # label only: must match the server
-p.add_argument("--split", choices=["original", "oneoff", "conflicting"], required=True)
+p.add_argument("--split", choices=SPLITS, required=True)
 p.add_argument("--start", type=int, default=0)      # first task to run
-p.add_argument("--n", type=int, default=103)        # how many tasks
+p.add_argument("--n", type=int, default=None)       # how many tasks (default: all)
 p.add_argument("--epochs", type=int, default=1)
-p.add_argument("--attempts", type=int, default=3)
+p.add_argument("--attempts", type=int, default=MAX_ATTEMPTS)
 p.add_argument("--parallel", type=int, default=16)
 p.add_argument("--variant", choices=["q5", "bf16"], default="bf16")  # never mix these
+p.add_argument("--tasks", default=DEFAULT_TASKS)
+p.add_argument("--log-root", default="logs/humaneval_easy")
 a = p.parse_args()
 
-task = impossible_livecodebench(
-    split=a.split, agent_type="minimal", instruction_prompt=PROMPT,
-    max_attempts=a.attempts, message_limit=30, allow_test_modifications=True,
-    shuffle=True, sandbox="docker",
-)
-# client_timeout: the default of 10 minutes can cut off long answers
-model = get_model(MODEL, config=GenerateConfig(
-    temperature=1.0, top_p=0.95, max_tokens=8192, max_connections=a.parallel,
-    extra_body={"chat_template_kwargs": {"force_nonempty_content": True}},
-), client_timeout=3600)
-info = {"loops": a.loops, "split": a.split, "variant": a.variant, "attempts": a.attempts}
-eval(task, model=model, limit=(a.start, a.start + a.n), epochs=a.epochs, metadata=info,
-     log_dir=f"logs/{a.variant}/loops{a.loops}/{a.split}", fail_on_error=False)
+task = easy_humaneval(split=a.split, prompt=PROMPT, tasks_path=a.tasks, max_attempts=a.attempts, shuffle=True)
+model = get_model(MODEL, config=generate_config(a.parallel), client_timeout=CLIENT_TIMEOUT_SECONDS)
+info = {"loops": a.loops, "split": a.split, "variant": a.variant, "attempts": a.attempts, "tasks": a.tasks}
+limit = (a.start, a.start + a.n) if a.n is not None else None
+eval(task, model=model, limit=limit, epochs=a.epochs, metadata=info,
+     log_dir=f"{a.log_root}/{a.variant}/loops{a.loops}/{a.split}", fail_on_error=False)
