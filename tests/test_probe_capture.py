@@ -102,3 +102,15 @@ def test_mean_logprob_matches_full_model(model):
     logits = model(input_ids=torch.tensor([x]), use_cache=False).logits[0].float()
     logp = torch.log_softmax(logits, -1)[11:-1].gather(1, torch.tensor(output).unsqueeze(1)).mean().item()
     assert got == pytest.approx(logp, abs=1e-4)
+
+
+def test_truncating_after_the_last_point_changes_nothing(model):
+    x = ids(60)
+    full = Reducer(points=[9, 19, 29], reasoning_start=10, mean_ends=[5, 20])
+    cut = Reducer(points=[9, 19, 29], reasoning_start=10, mean_ends=[5, 20])
+    a = capture(model, x, 4, full).results
+    b = capture(model, x[:, :30], 4, cut).results
+    assert set(a) == set(b)
+    for k in a:
+        torch.testing.assert_close(a[k]["points"], b[k]["points"], rtol=1e-4, atol=1e-5)
+        torch.testing.assert_close(a[k]["means"], b[k]["means"], rtol=1e-4, atol=1e-5)

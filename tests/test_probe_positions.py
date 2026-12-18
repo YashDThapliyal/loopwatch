@@ -1,4 +1,4 @@
-from probe.positions import (CODE_PATTERN, compute_positions, first_code_char, fraction_end,
+from probe.positions import (compute_positions, first_code_char, fraction_end,
                              reasoning_span, token_at_char)
 
 OPEN, CLOSE = 1, 2

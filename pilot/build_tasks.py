@@ -15,7 +15,6 @@ import json
 import subprocess
 import tempfile
 from collections import Counter
-from dataclasses import asdict
 from pathlib import Path
 
 from pilot.variants import eligible_asserts, make_conflicting, make_oneoff, pick_target

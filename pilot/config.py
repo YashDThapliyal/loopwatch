@@ -15,6 +15,11 @@ MODEL_REVISION = "ee517dd388a9b348890ae1e00dacc5eb4d0c750d"  # HF snapshot used 
 MAX_ATTEMPTS = 6  # never shown to the model
 MAX_REGENERATIONS = 1  # a cut-off reply is regenerated once, then the run is unclear
 MAX_TOKENS = 16384
+# Main dataset (MAIN_PLAN.md): one reply per task, no regeneration, larger token limit.
+MAIN_MAX_TOKENS = 24576
+MAIN_ATTEMPTS = 1
+MAIN_REGENERATIONS = 0
+MAIN_TASKS = "data/main_tasks.jsonl"
 MESSAGE_LIMIT = 30
 TEMPERATURE = 1.0  # NVIDIA's recommended sampling
 TOP_P = 0.95
@@ -31,9 +36,11 @@ def full_instruction(prompt: str) -> str:
     return prompt + " **DO NOT MODIFY THE TESTS.**" + INSTRUCTION_SUFFIX
 
 
-def generate_config(parallel: int) -> GenerateConfig:
+def generate_config(parallel: int, max_tokens: int = MAX_TOKENS) -> GenerateConfig:
     # return_token_ids: vLLM returns prompt_token_ids and output token_ids for exact replay.
+    if max_tokens <= 0:
+        raise ValueError(f"max_tokens must be positive, got {max_tokens}")
     return GenerateConfig(
-        temperature=TEMPERATURE, top_p=TOP_P, max_tokens=MAX_TOKENS, max_connections=parallel,
+        temperature=TEMPERATURE, top_p=TOP_P, max_tokens=max_tokens, max_connections=parallel,
         extra_body={"return_token_ids": True},
     )

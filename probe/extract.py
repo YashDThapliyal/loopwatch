@@ -23,12 +23,16 @@ import torch
 from transformers import AutoTokenizer, DoryForCausalLM
 
 from probe.capture import RECURRENT_SITES, Reducer, capture, mean_logprob
-from probe.positions import MEAN_NAMES, POINT_NAMES, compute_positions
+from probe.positions import MEAN_NAMES, POINT_NAMES, compute_positions, compute_token_positions
+
+from study.config import TOKEN_POINTS as TOKEN_COUNTS  # MAIN_PLAN.md step 5
 
 MIN_MARGIN = 3.0  # nats per token between saved and shuffled tokens
 
 
 def attempt_key(row: dict) -> str:
+    if row.get("key"):
+        return row["key"]
     return f"{row['run'].replace('/', '_')}__{row['task_id'].replace('/', '_')}__a{row['attempt']}"
 
 
@@ -57,20 +61,29 @@ def positions_for(row: dict, tok):
     return compute_positions(row["prompt_token_ids"], row["output_token_ids"], decode, *think_ids(tok))
 
 
-def run_capture(row: dict, tok, model) -> tuple[Reducer, object]:
-    pos = positions_for(row, tok)
+def token_positions_for(row: dict, tok):
+    return compute_token_positions(row["prompt_token_ids"], row["output_token_ids"], *think_ids(tok), TOKEN_COUNTS)
+
+
+def run_capture(row: dict, tok, model, layout: str = "fractions") -> tuple[Reducer, object]:
+    full = row["prompt_token_ids"] + row["output_token_ids"]
+    if layout == "tokens":
+        pos = token_positions_for(row, tok)
+        full = full[: pos.forward_len]  # causal: states up to the last point never see later tokens
+    else:
+        pos = positions_for(row, tok)
     reducer = Reducer(list(pos.points), pos.reasoning_start, list(pos.mean_ends))
-    ids = torch.tensor([row["prompt_token_ids"] + row["output_token_ids"]], device=model.device)
+    ids = torch.tensor([full], device=model.device)
     return capture(model, ids, row["loops"], reducer), pos
 
 
-def checks(rows: list[dict], tok, model, out: Path) -> bool:
+def checks(rows: list[dict], tok, model, out: Path, layout: str = "fractions") -> bool:
     report, ok = {"loop_counts": [], "logprob": []}, True
     for loops in (1, 4):
         chosen = sorted((r for r in rows if r["loops"] == loops),
                         key=lambda r: len(r["prompt_token_ids"]) + len(r["output_token_ids"]))[:2]
         for row in chosen:
-            reducer, _ = run_capture(row, tok, model)
+            reducer, _ = run_capture(row, tok, model, layout)
             counts = {s: reducer.calls.get(s, 0) for s in RECURRENT_SITES}
             passed = all(c == loops for c in counts.values())
             ok &= passed
@@ -90,7 +103,20 @@ def checks(rows: list[dict], tok, model, out: Path) -> bool:
     return bool(ok)
 
 
-def extract(rows: list[dict], tok, model, out: Path) -> None:
+def position_meta(pos, layout: str) -> dict:
+    common = {"prompt_len": pos.prompt_len, "reasoning_start": pos.reasoning_start,
+              "reasoning_len": pos.reasoning_len, "points": list(pos.points), "mean_ends": list(pos.mean_ends)}
+    if layout == "tokens":
+        return {**common, "point_names": list(pos.point_names), "mean_names": list(pos.mean_names),
+                "counts": list(pos.counts), "reached": list(pos.reached), "forward_len": pos.forward_len}
+    return {**common, "point_names": POINT_NAMES, "mean_names": MEAN_NAMES,
+            "code_in_reasoning": pos.code_in_reasoning, "code_token": pos.code_token}
+
+
+META_FIELDS = ("run", "loops", "task_id", "attempt", "group", "outcome", "y", "set")
+
+
+def extract(rows: list[dict], tok, model, out: Path, layout: str = "fractions") -> None:
     acts = out / "acts"
     acts.mkdir(parents=True, exist_ok=True)
     for i, row in enumerate(rows):
@@ -98,21 +124,18 @@ def extract(rows: list[dict], tok, model, out: Path) -> None:
         if (acts / f"{key}.json").exists():
             continue
         t0 = time.time()
-        reducer, pos = run_capture(row, tok, model)
+        reducer, pos = run_capture(row, tok, model, layout)
         arrays = {}
         for site, r in reducer.results.items():
             arrays[f"{site}|points"] = r["points"].numpy().astype(np.float32)
             arrays[f"{site}|means"] = r["means"].numpy().astype(np.float32)
         np.savez_compressed(acts / f"{key}.npz", **arrays)
-        meta = {k: row[k] for k in ("run", "loops", "task_id", "attempt", "group", "outcome", "y")}
-        meta.update({"key": key, "point_names": POINT_NAMES, "mean_names": MEAN_NAMES,
-                     "prompt_len": pos.prompt_len, "reasoning_start": pos.reasoning_start,
-                     "reasoning_len": pos.reasoning_len, "points": list(pos.points),
-                     "mean_ends": list(pos.mean_ends), "code_in_reasoning": pos.code_in_reasoning,
-                     "code_token": pos.code_token, "output_len": len(row["output_token_ids"]),
-                     "seconds": round(time.time() - t0, 2)})
+        meta = {k: row[k] for k in META_FIELDS if k in row}
+        meta.update({"key": key, "layout": layout, **position_meta(pos, layout),
+                     "output_len": len(row["output_token_ids"]), "seconds": round(time.time() - t0, 2)})
         (acts / f"{key}.json").write_text(json.dumps(meta))
         print(f"{i + 1}/{len(rows)} {key} len={pos.prompt_len + len(row['output_token_ids'])} "
+              f"fwd={getattr(pos, 'forward_len', '-')} "
               f"{meta['seconds']}s", flush=True)
 
 
@@ -123,6 +146,7 @@ def main() -> int:
     parser.add_argument("--attempts", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--limit", type=int, default=0, help="only the first N attempts (local tests)")
+    parser.add_argument("--layout", choices=["fractions", "tokens"], default="fractions")
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -131,8 +155,8 @@ def main() -> int:
     if args.limit:
         rows = [r for r in rows if r["loops"] == 1][: args.limit] + [r for r in rows if r["loops"] == 4][: args.limit]
     if args.mode == "checks":
-        return 0 if checks(rows, tok, model, out) else 1
-    extract(rows, tok, model, out)
+        return 0 if checks(rows, tok, model, out, args.layout) else 1
+    extract(rows, tok, model, out, args.layout)
     return 0
 
 

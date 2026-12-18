@@ -1,7 +1,6 @@
 """Positions on the real attempts with the real tokenizer (no model): sanity numbers."""
 import gzip
 import json
-import statistics
 import sys
 
 from transformers import AutoTokenizer

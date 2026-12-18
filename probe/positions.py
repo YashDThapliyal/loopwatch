@@ -36,7 +36,7 @@ class Positions:
     code_token: int | None  # reasoning-relative index of the first code token
 
 
-def reasoning_span(output_ids: Sequence[int], think_open: int, think_close: int) -> tuple[int, int]:
+def reasoning_span(output_ids: Sequence[int], think_open: int, think_close: int, min_len: int = 4) -> tuple[int, int]:
     """(start, length) of the reasoning inside the output, relative to the output.
 
     The chat template may already have put the opening marker at the end of the prompt;
@@ -47,9 +47,55 @@ def reasoning_span(output_ids: Sequence[int], think_open: int, think_close: int)
         end = list(output_ids).index(think_close, start)
     except ValueError as exc:
         raise ValueError("no end-of-reasoning marker in output") from exc
-    if end - start < 4:
+    if end - start < min_len:
         raise ValueError(f"reasoning too short to split ({end - start} tokens)")
     return start, end - start
+
+
+TOKEN_POINT_PREFIX = "t"
+
+
+@dataclass(frozen=True)
+class TokenPositions:
+    """Points at fixed numbers of reasoning tokens (MAIN_PLAN.md step 5)."""
+
+    prompt_len: int
+    reasoning_start: int  # absolute index of the first reasoning token
+    reasoning_len: int  # reasoning tokens before the end-of-reasoning marker
+    counts: tuple[int, ...]  # requested numbers of reasoning tokens
+    points: tuple[int, ...]  # absolute indices: last prompt token, then one per count
+    mean_ends: tuple[int, ...]  # reasoning tokens averaged for each count (capped at the reasoning end)
+    reached: tuple[bool, ...]  # whether the reasoning has at least that many tokens
+    forward_len: int  # tokens the forward pass needs (states are causal, later tokens never matter)
+
+    @property
+    def point_names(self) -> tuple[str, ...]:
+        return ("prompt_last", *[f"{TOKEN_POINT_PREFIX}{c}" for c in self.counts])
+
+    @property
+    def mean_names(self) -> tuple[str, ...]:
+        return tuple(f"m{c}" for c in self.counts)
+
+
+def compute_token_positions(
+    prompt_ids: Sequence[int],
+    output_ids: Sequence[int],
+    think_open: int,
+    think_close: int,
+    counts: Sequence[int],
+) -> TokenPositions:
+    """Last prompt token, then the state after min(count, reasoning length) reasoning tokens.
+
+    The reasoning end is the real end-of-reasoning marker, never code-like text.
+    """
+    if not counts or any(c <= 0 for c in counts) or list(counts) != sorted(counts):
+        raise ValueError(f"counts must be positive and increasing, got {counts}")
+    rel_start, n = reasoning_span(output_ids, think_open, think_close, min_len=1)
+    start = len(prompt_ids) + rel_start
+    ends = tuple(min(c, n) for c in counts)
+    points = (start - 1, *[start + e - 1 for e in ends])
+    return TokenPositions(len(prompt_ids), start, n, tuple(counts), points, ends,
+                          tuple(n >= c for c in counts), start + ends[-1])
 
 
 def first_code_char(text: str) -> int | None:

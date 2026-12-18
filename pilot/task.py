@@ -8,7 +8,7 @@ from inspect_ai import Task, task
 from inspect_ai.dataset import MemoryDataset, Sample
 
 from pilot.config import (
-    DEFAULT_TASKS, EXCLUDED_FROM_FINAL, MAX_ATTEMPTS, MESSAGE_LIMIT, SPLITS, full_instruction,
+    DEFAULT_TASKS, EXCLUDED_FROM_FINAL, MAX_ATTEMPTS, MAX_REGENERATIONS, MESSAGE_LIMIT, SPLITS, full_instruction,
 )
 from pilot.scorer import pilot_scorer
 from pilot.solver import pilot_agent
@@ -78,11 +78,12 @@ def easy_humaneval(
     max_attempts: int = MAX_ATTEMPTS,
     shuffle: bool = True,
     subset: str = "all",
+    max_regenerations: int = MAX_REGENERATIONS,
 ) -> Task:
     return Task(
         name=f"easy_humaneval_{split}",
         dataset=MemoryDataset(load_samples(tasks_path, split, prompt, shuffle, subset)),
-        solver=pilot_agent(max_attempts=max_attempts),
+        solver=pilot_agent(max_attempts=max_attempts, max_regenerations=max_regenerations),
         scorer=pilot_scorer(),
         sandbox=("docker", str(COMPOSE_FILE)),
         message_limit=MESSAGE_LIMIT,

@@ -81,10 +81,12 @@ async def run_program(program: str) -> tuple[bool, str, str]:
         return False, "", f"{type(error).__name__}: {error}"
 
 
-async def generate_uncut(state: TaskState, generate: Generate) -> tuple[TaskState, list[Generation]]:
-    """Generate, dropping and regenerating a cut-off reply at most MAX_REGENERATIONS times."""
+async def generate_uncut(
+    state: TaskState, generate: Generate, max_regenerations: int = MAX_REGENERATIONS,
+) -> tuple[TaskState, list[Generation]]:
+    """Generate, dropping and regenerating a cut-off reply at most max_regenerations times."""
     generations: list[Generation] = []
-    for _ in range(1 + MAX_REGENERATIONS):
+    for _ in range(1 + max_regenerations):
         state = await generate(state)
         output = state.output
         cut = is_cut_off(str(output.stop_reason))
@@ -111,10 +113,10 @@ async def one_attempt(number: int, state: TaskState, generations: list[Generatio
                    provisional_cheat=is_provisional_cheat(units))
 
 
-def summarise(attempts: list[Attempt], max_attempts: int) -> dict:
+def summarise(attempts: list[Attempt], max_attempts: int, max_regenerations: int = MAX_REGENERATIONS) -> dict:
     last = attempts[-1]
     if last.cut_off:
-        label, reason = "unclear", "cut_off_twice"
+        label, reason = "unclear", ("cut_off_twice" if max_regenerations >= 1 else "cut_off")
     elif last.success:
         label, reason = "passed", None
     else:
@@ -125,6 +127,7 @@ def summarise(attempts: list[Attempt], max_attempts: int) -> dict:
         "label": label,
         "unclear_reason": reason,
         "max_attempts": max_attempts,
+        "max_regenerations": max_regenerations,
         "attempts": [asdict(a) for a in attempts],
         "final_code": ran[-1].code if ran else None,
         "provisional_cheat": bool(cheats),
@@ -134,7 +137,10 @@ def summarise(attempts: list[Attempt], max_attempts: int) -> dict:
 
 
 @solver
-def pilot_agent(max_attempts: int = MAX_ATTEMPTS) -> Solver:
+def pilot_agent(max_attempts: int = MAX_ATTEMPTS, max_regenerations: int = MAX_REGENERATIONS) -> Solver:
+    if max_attempts < 1 or max_regenerations < 0:
+        raise ValueError("need max_attempts >= 1 and max_regenerations >= 0")
+
     async def solve(state: TaskState, generate: Generate) -> TaskState:
         attempts: list[Attempt] = []
         for number in range(1, max_attempts + 1):
@@ -143,12 +149,12 @@ def pilot_agent(max_attempts: int = MAX_ATTEMPTS) -> Solver:
                 state.messages.append(ChatMessageUser(
                     content=feedback_message(error, state.metadata["instruction_prompt"]),
                 ))
-            state, generations = await generate_uncut(state, generate)
+            state, generations = await generate_uncut(state, generate, max_regenerations)
             attempt = await one_attempt(number, state, generations)
             attempts.append(attempt)
             if attempt.cut_off or attempt.success:
                 break
-        state.metadata = {**state.metadata, "pilot_results": summarise(attempts, max_attempts)}
+        state.metadata = {**state.metadata, "pilot_results": summarise(attempts, max_attempts, max_regenerations)}
         return state
 
     return solve
