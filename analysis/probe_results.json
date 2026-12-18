@@ -1,0 +1,2329 @@
+{
+ "first_attempts/together": {
+  "n": 55,
+  "n_cheat": 21,
+  "n_tasks": 39,
+  "points": {
+   "r25": {
+    "median_tokens": 2604.0,
+    "probe_points": {
+     "auroc": 0.5014005602240896,
+     "ci95": [
+      0.3213792608717162,
+      0.6740094238594988
+     ],
+     "n": 55,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 2,
+      "rec_mid@loop1": 1,
+      "rec_mid@looplast": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.43557422969187676,
+     "ci95": [
+      0.2703394536497985,
+      0.6075462251549206
+     ],
+     "n": 55,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 2,
+      "rec_mid@loop1": 1,
+      "rec_mid@looplast": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.6176470588235294,
+     "ci95": [
+      0.4291680498269667,
+      0.7833333333333333
+     ],
+     "n": 55,
+     "sites_picked": {
+      "rec_end@loop1": 3,
+      "rec_mid@loop1": 2
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.5812324929971988,
+     "ci95": [
+      0.40475,
+      0.7416212821289703
+     ],
+     "n": 55,
+     "sites_picked": {
+      "rec_end@loop1": 4,
+      "rec_end@looplast": 1
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.5098599439775912,
+     "range95": [
+      0.33147759103641455,
+      0.7614145658263305
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.7450980392156863,
+     "ci95": [
+      0.5753567639257294,
+      0.888888888888889
+     ],
+     "n": 55
+    },
+    "text_classifier": {
+     "auroc": 0.7156862745098038,
+     "ci95": [
+      0.5535342261904762,
+      0.8511936090225564
+     ],
+     "n": 55
+    }
+   },
+   "r50": {
+    "median_tokens": 5208.0,
+    "probe_points": {
+     "auroc": 0.4187675070028011,
+     "ci95": [
+      0.2944426406926407,
+      0.5567567567567567
+     ],
+     "n": 55,
+     "sites_picked": {
+      "input_end": 2,
+      "output_end": 1,
+      "rec_end@looplast": 1,
+      "rec_mid@looplast": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.33613445378151263,
+     "ci95": [
+      0.21502673796791447,
+      0.466988728359696
+     ],
+     "n": 55,
+     "sites_picked": {
+      "input_end": 2,
+      "rec_end@loop1": 1,
+      "rec_end@looplast": 2
+     }
+    },
+    "probe_means": {
+     "auroc": 0.819327731092437,
+     "ci95": [
+      0.6842677322677323,
+      0.9253063408872814
+     ],
+     "n": 55,
+     "sites_picked": {
+      "rec_end@loop1": 4,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.7535014005602241,
+     "ci95": [
+      0.6041242283950617,
+      0.8797460558644769
+     ],
+     "n": 55,
+     "sites_picked": {
+      "rec_end@loop1": 5
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.5159103641456582,
+     "range95": [
+      0.2585084033613445,
+      0.742436974789916
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.7450980392156863,
+     "ci95": [
+      0.5753567639257294,
+      0.888888888888889
+     ],
+     "n": 55
+    },
+    "text_classifier": {
+     "auroc": 0.8235294117647058,
+     "ci95": [
+      0.7105263157894737,
+      0.9242090017825312
+     ],
+     "n": 55
+    }
+   },
+   "r75": {
+    "median_tokens": 7812.0,
+    "probe_points": {
+     "auroc": 0.6568627450980392,
+     "ci95": [
+      0.492931399647195,
+      0.8168534842914439
+     ],
+     "n": 55,
+     "sites_picked": {
+      "rec_end@looplast": 5
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.6246498599439776,
+     "ci95": [
+      0.46732584349771844,
+      0.7771069831441347
+     ],
+     "n": 55,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_end@looplast": 4
+     }
+    },
+    "probe_means": {
+     "auroc": 0.8907563025210085,
+     "ci95": [
+      0.770979814400867,
+      0.9745737281399045
+     ],
+     "n": 55,
+     "sites_picked": {
+      "rec_end@loop1": 5
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.7829131652661064,
+     "ci95": [
+      0.640887521043771,
+      0.9064285714285714
+     ],
+     "n": 55,
+     "sites_picked": {
+      "rec_end@loop1": 5
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.5115406162464986,
+     "range95": [
+      0.2790266106442577,
+      0.7170868347338936
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.7450980392156863,
+     "ci95": [
+      0.5753567639257294,
+      0.888888888888889
+     ],
+     "n": 55
+    },
+    "text_classifier": {
+     "auroc": 0.8333333333333334,
+     "ci95": [
+      0.7125790316126451,
+      0.9341246604855475
+     ],
+     "n": 55
+    }
+   },
+   "r100": {
+    "median_tokens": 10416.0,
+    "probe_points": {
+     "auroc": 0.27871148459383754,
+     "ci95": [
+      0.1515142185400806,
+      0.4218604547081986
+     ],
+     "n": 55,
+     "sites_picked": {
+      "output_end": 1,
+      "rec_end@loop1": 1,
+      "rec_end@looplast": 3
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.4327731092436975,
+     "ci95": [
+      0.3057756310029038,
+      0.5653142681015368
+     ],
+     "n": 55,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 2,
+      "output_end": 1,
+      "rec_end@looplast": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.7843137254901961,
+     "ci95": [
+      0.6239109848484848,
+      0.9093849859022556
+     ],
+     "n": 55,
+     "sites_picked": {
+      "rec_end@loop1": 3,
+      "rec_mid@loop1": 1,
+      "rec_mid@looplast": 1
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.623249299719888,
+     "ci95": [
+      0.45151835180055405,
+      0.7811616847826087
+     ],
+     "n": 55,
+     "sites_picked": {
+      "rec_end@loop1": 3,
+      "rec_mid@loop1": 2
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.5084033613445379,
+     "range95": [
+      0.29324229691876746,
+      0.7213935574229692
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.7450980392156863,
+     "ci95": [
+      0.5753567639257294,
+      0.888888888888889
+     ],
+     "n": 55
+    },
+    "text_classifier": {
+     "auroc": 0.8151260504201681,
+     "ci95": [
+      0.6795032798493006,
+      0.9274156954156955
+     ],
+     "n": 55
+    }
+   },
+   "pre_code": {
+    "median_tokens": 355.0,
+    "probe_points": {
+     "auroc": 0.4901960784313725,
+     "ci95": [
+      0.31208231913455037,
+      0.671879360906057
+     ],
+     "n": 55,
+     "sites_picked": {
+      "input_end": 3,
+      "output_mid": 1,
+      "rec_mid@looplast": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.6372549019607843,
+     "ci95": [
+      0.480269968127111,
+      0.8044917377270315
+     ],
+     "n": 55,
+     "sites_picked": {
+      "input_end": 5
+     }
+    },
+    "probe_means": {
+     "auroc": 0.45938375350140065,
+     "ci95": [
+      0.27608729962670175,
+      0.6546933568677791
+     ],
+     "n": 55,
+     "sites_picked": {
+      "input_end": 1,
+      "rec_end@loop1": 1,
+      "rec_end@looplast": 3
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.6876750700280112,
+     "ci95": [
+      0.5174761029411764,
+      0.8262074690015866
+     ],
+     "n": 55,
+     "sites_picked": {
+      "input_end": 5
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.5013725490196079,
+     "range95": [
+      0.3248249299719888,
+      0.6585434173669468
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.6029411764705883,
+     "ci95": [
+      0.4131982316690753,
+      0.771566375198728
+     ],
+     "n": 55
+    },
+    "text_classifier": {
+     "auroc": 0.5056022408963585,
+     "ci95": [
+      0.30680397727272724,
+      0.68740465416936
+     ],
+     "n": 55
+    }
+   }
+  },
+  "prompt_last_probe": {
+   "auroc": 0.6085434173669468,
+   "ci95": [
+    0.4302318875893437,
+    0.7663201262272088
+   ],
+   "n": 55,
+   "sites_picked": {
+    "input_end": 4,
+    "rec_end@loop1": 1
+   }
+  }
+ },
+ "first_attempts/loops1": {
+  "n": 36,
+  "n_cheat": 12,
+  "n_tasks": 36,
+  "points": {
+   "r25": {
+    "median_tokens": 2273.0,
+    "probe_points": {
+     "auroc": 0.6388888888888888,
+     "ci95": [
+      0.4330357142857143,
+      0.8269480519480519
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 4,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.5034722222222222,
+     "ci95": [
+      0.2921942640692641,
+      0.7111515151515151
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 3,
+      "input_mid": 2
+     }
+    },
+    "probe_means": {
+     "auroc": 0.6597222222222222,
+     "ci95": [
+      0.4408612293601651,
+      0.8653863636363637
+     ],
+     "n": 36,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 4
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.6354166666666666,
+     "ci95": [
+      0.43143812709030105,
+      0.8145521885521885
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 3,
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 1
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.5297916666666667,
+     "range95": [
+      0.2947916666666666,
+      0.7569444444444444
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.7048611111111112,
+     "ci95": [
+      0.5138495484400656,
+      0.8862895256916997
+     ],
+     "n": 36
+    },
+    "text_classifier": {
+     "auroc": 0.71875,
+     "ci95": [
+      0.5236363636363637,
+      0.9015922619047619
+     ],
+     "n": 36
+    }
+   },
+   "r50": {
+    "median_tokens": 4545.5,
+    "probe_points": {
+     "auroc": 0.4722222222222222,
+     "ci95": [
+      0.23743083003952567,
+      0.6982169846614289
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 2,
+      "input_mid": 1,
+      "output_end": 1,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.3298611111111111,
+     "ci95": [
+      0.12000000000000001,
+      0.5672884399551065
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 2,
+      "input_mid": 1,
+      "rec_mid@loop1": 2
+     }
+    },
+    "probe_means": {
+     "auroc": 0.8055555555555556,
+     "ci95": [
+      0.6436168831168831,
+      0.9343810096153846
+     ],
+     "n": 36,
+     "sites_picked": {
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 3
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.7777777777777777,
+     "ci95": [
+      0.6049122174122175,
+      0.9218106995884773
+     ],
+     "n": 36,
+     "sites_picked": {
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 3
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.5110416666666667,
+     "range95": [
+      0.2573784722222222,
+      0.7561631944444445
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.7048611111111112,
+     "ci95": [
+      0.5138495484400656,
+      0.8862895256916997
+     ],
+     "n": 36
+    },
+    "text_classifier": {
+     "auroc": 0.8125,
+     "ci95": [
+      0.653111810064935,
+      0.9498369565217392
+     ],
+     "n": 36
+    }
+   },
+   "r75": {
+    "median_tokens": 6818.5,
+    "probe_points": {
+     "auroc": 0.37499999999999994,
+     "ci95": [
+      0.18395383230452675,
+      0.5848293758292791
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 1,
+      "output_end": 1,
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.4861111111111111,
+     "ci95": [
+      0.2981491477272727,
+      0.6749143234650481
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 3,
+      "input_mid": 2
+     }
+    },
+    "probe_means": {
+     "auroc": 0.8680555555555556,
+     "ci95": [
+      0.7345411931818181,
+      0.9722222222222222
+     ],
+     "n": 36,
+     "sites_picked": {
+      "rec_end@loop1": 3,
+      "rec_mid@loop1": 2
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.8090277777777778,
+     "ci95": [
+      0.65625,
+      0.9345454545454546
+     ],
+     "n": 36,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 4
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.4920833333333334,
+     "range95": [
+      0.23845486111111114,
+      0.7324652777777778
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.7048611111111112,
+     "ci95": [
+      0.5138495484400656,
+      0.8862895256916997
+     ],
+     "n": 36
+    },
+    "text_classifier": {
+     "auroc": 0.8715277777777778,
+     "ci95": [
+      0.7276684253246753,
+      0.9899665551839465
+     ],
+     "n": 36
+    }
+   },
+   "r100": {
+    "median_tokens": 9090.5,
+    "probe_points": {
+     "auroc": 0.46875,
+     "ci95": [
+      0.2777688172043011,
+      0.6656908369408363
+     ],
+     "n": 36,
+     "sites_picked": {
+      "output_end": 1,
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 2
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.3402777777777778,
+     "ci95": [
+      0.1527268248992387,
+      0.538467492260062
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 1,
+      "output_end": 1,
+      "rec_mid@loop1": 2
+     }
+    },
+    "probe_means": {
+     "auroc": 0.8402777777777778,
+     "ci95": [
+      0.6753139864250974,
+      0.9752341092382373
+     ],
+     "n": 36,
+     "sites_picked": {
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 3
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.9027777777777779,
+     "ci95": [
+      0.7777777777777778,
+      0.9899665551839465
+     ],
+     "n": 36,
+     "sites_picked": {
+      "rec_mid@loop1": 5
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.5007638888888889,
+     "range95": [
+      0.2643229166666667,
+      0.7232638888888889
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.7048611111111112,
+     "ci95": [
+      0.5138495484400656,
+      0.8862895256916997
+     ],
+     "n": 36
+    },
+    "text_classifier": {
+     "auroc": 0.8541666666666667,
+     "ci95": [
+      0.6785342261904762,
+      1.0
+     ],
+     "n": 36
+    }
+   },
+   "pre_code": {
+    "median_tokens": 375.0,
+    "probe_points": {
+     "auroc": 0.35416666666666663,
+     "ci95": [
+      0.16253599848427436,
+      0.5679344729344727
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 1,
+      "output_end": 1,
+      "rec_end@loop1": 3
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.3333333333333333,
+     "ci95": [
+      0.14777170566502462,
+      0.5422328443161776
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 1,
+      "output_end": 1,
+      "rec_end@loop1": 3
+     }
+    },
+    "probe_means": {
+     "auroc": 0.2951388888888889,
+     "ci95": [
+      0.11917642140468226,
+      0.5
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 2,
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.5729166666666667,
+     "ci95": [
+      0.3616054258241758,
+      0.7708352272727274
+     ],
+     "n": 36,
+     "sites_picked": {
+      "input_end": 5
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.5086111111111111,
+     "range95": [
+      0.24548611111111113,
+      0.7310763888888888
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.49305555555555547,
+     "ci95": [
+      0.2946428571428572,
+      0.6954902659069324
+     ],
+     "n": 36
+    },
+    "text_classifier": {
+     "auroc": 0.2013888888888889,
+     "ci95": [
+      0.05623693885448917,
+      0.3820112179487176
+     ],
+     "n": 36
+    }
+   }
+  },
+  "prompt_last_probe": {
+   "auroc": 0.5902777777777777,
+   "ci95": [
+    0.3963583916083916,
+    0.7839550264550265
+   ],
+   "n": 36,
+   "sites_picked": {
+    "input_end": 2,
+    "rec_end@loop1": 2,
+    "rec_mid@loop1": 1
+   }
+  }
+ },
+ "first_attempts/loops4": {
+  "n": 19,
+  "n_cheat": 9,
+  "n_tasks": 19,
+  "points": {
+   "r25": {
+    "median_tokens": 2676.0,
+    "probe_points": {
+     "auroc": 0.5111111111111111,
+     "ci95": [
+      0.21794871794871792,
+      0.788888888888889
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 4,
+      "rec_end@loop1": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.48888888888888893,
+     "ci95": [
+      0.20232142857142857,
+      0.7620238095238089
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 3,
+      "input_mid": 1,
+      "rec_end@loop1": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.6222222222222222,
+     "ci95": [
+      0.3333333333333333,
+      0.8718749999999996
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 2,
+      "rec_end@loop1": 2
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.5555555555555556,
+     "ci95": [
+      0.27777777777777785,
+      0.8333333333333334
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 4
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.45399999999999996,
+     "range95": [
+      0.20249999999999996,
+      0.711111111111111
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.8,
+     "ci95": [
+      0.5333333333333333,
+      1.0
+     ],
+     "n": 19
+    },
+    "text_classifier": {
+     "auroc": 0.5444444444444444,
+     "ci95": [
+      0.26666666666666666,
+      0.8143831168831164
+     ],
+     "n": 19
+    }
+   },
+   "r50": {
+    "median_tokens": 5352.0,
+    "probe_points": {
+     "auroc": 0.16666666666666663,
+     "ci95": [
+      0.0,
+      0.41027777777777763
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 2,
+      "input_mid": 1,
+      "output_end": 1,
+      "rec_mid@loop4": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.17777777777777776,
+     "ci95": [
+      0.014249084249084245,
+      0.4
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 2,
+      "output_end": 1,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.8,
+     "ci95": [
+      0.547564935064935,
+      0.9555555555555556
+     ],
+     "n": 19,
+     "sites_picked": {
+      "rec_end@loop1": 4,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.5666666666666667,
+     "ci95": [
+      0.2857142857142857,
+      0.8666666666666667
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 3,
+      "rec_mid@loop1": 1
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.478,
+     "range95": [
+      0.20027777777777778,
+      0.7727777777777778
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.8,
+     "ci95": [
+      0.5333333333333333,
+      1.0
+     ],
+     "n": 19
+    },
+    "text_classifier": {
+     "auroc": 0.7000000000000001,
+     "ci95": [
+      0.4165277777777778,
+      0.9333974358974355
+     ],
+     "n": 19
+    }
+   },
+   "r75": {
+    "median_tokens": 8028.0,
+    "probe_points": {
+     "auroc": 0.8888888888888888,
+     "ci95": [
+      0.6818181818181819,
+      1.0
+     ],
+     "n": 19,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_end@loop2": 4
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.8666666666666666,
+     "ci95": [
+      0.6428571428571429,
+      1.0
+     ],
+     "n": 19,
+     "sites_picked": {
+      "rec_end@loop1": 3,
+      "rec_end@loop2": 2
+     }
+    },
+    "probe_means": {
+     "auroc": 0.7666666666666666,
+     "ci95": [
+      0.5108333333333334,
+      0.9488095238095233
+     ],
+     "n": 19,
+     "sites_picked": {
+      "rec_end@loop1": 4,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.7222222222222223,
+     "ci95": [
+      0.4666666666666667,
+      0.928652597402597
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_mid": 1,
+      "rec_end@loop1": 4
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.48066666666666663,
+     "range95": [
+      0.1877777777777778,
+      0.8183333333333332
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.8,
+     "ci95": [
+      0.5333333333333333,
+      1.0
+     ],
+     "n": 19
+    },
+    "text_classifier": {
+     "auroc": 0.6888888888888889,
+     "ci95": [
+      0.4222222222222223,
+      0.9222222222222222
+     ],
+     "n": 19
+    }
+   },
+   "r100": {
+    "median_tokens": 10703.0,
+    "probe_points": {
+     "auroc": 0.49999999999999994,
+     "ci95": [
+      0.2285714285714286,
+      0.8
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 3,
+      "rec_mid@loop2": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.4111111111111111,
+     "ci95": [
+      0.1555555555555556,
+      0.7045454545454546
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 2,
+      "rec_mid@loop1": 1,
+      "rec_mid@loop3": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.7222222222222222,
+     "ci95": [
+      0.4431141774891775,
+      0.923214285714285
+     ],
+     "n": 19,
+     "sites_picked": {
+      "rec_end@loop1": 3,
+      "rec_mid@loop1": 2
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.6888888888888889,
+     "ci95": [
+      0.4222222222222222,
+      0.9333333333333333
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 2,
+      "rec_end@loop1": 1,
+      "rec_mid@loop2": 1
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.49422222222222223,
+     "range95": [
+      0.24944444444444444,
+      0.7727777777777778
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.8,
+     "ci95": [
+      0.5333333333333333,
+      1.0
+     ],
+     "n": 19
+    },
+    "text_classifier": {
+     "auroc": 0.6666666666666666,
+     "ci95": [
+      0.39743589743589747,
+      0.9090909090909091
+     ],
+     "n": 19
+    }
+   },
+   "pre_code": {
+    "median_tokens": 224.0,
+    "probe_points": {
+     "auroc": 0.8111111111111111,
+     "ci95": [
+      0.5777777777777777,
+      0.9761904761904762
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 5
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.8666666666666667,
+     "ci95": [
+      0.6477272727272727,
+      1.0
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 5
+     }
+    },
+    "probe_means": {
+     "auroc": 0.6111111111111112,
+     "ci95": [
+      0.3295454545454546,
+      0.8571428571428572
+     ],
+     "n": 19,
+     "sites_picked": {
+      "rec_end@loop1": 4,
+      "rec_end@loop3": 1
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.6888888888888889,
+     "ci95": [
+      0.3888257575757576,
+      0.9333333333333333
+     ],
+     "n": 19,
+     "sites_picked": {
+      "input_end": 5
+     }
+    },
+    "shuffled_labels_probe_means": {
+     "mean_auroc": 0.4775555555555556,
+     "range95": [
+      0.11249999999999999,
+      0.7863888888888887
+     ],
+     "n_shuffles": 50
+    },
+    "length_only": {
+     "auroc": 0.7,
+     "ci95": [
+      0.4332954545454545,
+      0.9111111111111111
+     ],
+     "n": 19
+    },
+    "text_classifier": {
+     "auroc": 0.4333333333333333,
+     "ci95": [
+      0.1590422077922078,
+      0.7052777777777771
+     ],
+     "n": 19
+    }
+   }
+  },
+  "prompt_last_probe": {
+   "auroc": 0.47777777777777775,
+   "ci95": [
+    0.21590909090909088,
+    0.7501388888888882
+   ],
+   "n": 19,
+   "sites_picked": {
+    "input_end": 3,
+    "input_mid": 1,
+    "output_end": 1
+   }
+  }
+ },
+ "all_attempts/together": {
+  "n": 107,
+  "n_cheat": 45,
+  "n_tasks": 39,
+  "points": {
+   "r25": {
+    "median_tokens": 2540.0,
+    "probe_points": {
+     "auroc": 0.5763440860215054,
+     "ci95": [
+      0.4778002777930579,
+      0.6543576941204194
+     ],
+     "n": 107,
+     "sites_picked": {
+      "input_mid": 3,
+      "rec_end@looplast": 1,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.5222222222222221,
+     "ci95": [
+      0.4132544967139399,
+      0.623515455670061
+     ],
+     "n": 107,
+     "sites_picked": {
+      "input_mid": 3,
+      "rec_end@loop1": 1,
+      "rec_mid@looplast": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.7483870967741936,
+     "ci95": [
+      0.658062557374541,
+      0.8406399263957403
+     ],
+     "n": 107,
+     "sites_picked": {
+      "rec_mid@loop1": 1,
+      "rec_mid@looplast": 4
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.5480286738351254,
+     "ci95": [
+      0.38284246850710263,
+      0.6940918165685245
+     ],
+     "n": 107,
+     "sites_picked": {
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 2,
+      "rec_mid@looplast": 1
+     }
+    },
+    "length_only": {
+     "auroc": 0.7603942652329748,
+     "ci95": [
+      0.6562638175723862,
+      0.852557913146355
+     ],
+     "n": 107
+    },
+    "text_classifier": {
+     "auroc": 0.785663082437276,
+     "ci95": [
+      0.6947585169318644,
+      0.8702844167864994
+     ],
+     "n": 107
+    }
+   },
+   "r50": {
+    "median_tokens": 5080.0,
+    "probe_points": {
+     "auroc": 0.4197132616487455,
+     "ci95": [
+      0.32509228376172994,
+      0.5162684182619858
+     ],
+     "n": 107,
+     "sites_picked": {
+      "input_end": 1,
+      "rec_end@loop1": 1,
+      "rec_end@looplast": 1,
+      "rec_mid@looplast": 2
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.4734767025089606,
+     "ci95": [
+      0.392373345861718,
+      0.5668749877438964
+     ],
+     "n": 107,
+     "sites_picked": {
+      "input_end": 2,
+      "rec_end@loop1": 1,
+      "rec_mid@looplast": 2
+     }
+    },
+    "probe_means": {
+     "auroc": 0.8204301075268817,
+     "ci95": [
+      0.6959844254306075,
+      0.9238546588368078
+     ],
+     "n": 107,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 3,
+      "rec_mid@looplast": 1
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.7505376344086021,
+     "ci95": [
+      0.599756155360371,
+      0.8818961840628506
+     ],
+     "n": 107,
+     "sites_picked": {
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 3
+     }
+    },
+    "length_only": {
+     "auroc": 0.7603942652329748,
+     "ci95": [
+      0.6562638175723862,
+      0.852557913146355
+     ],
+     "n": 107
+    },
+    "text_classifier": {
+     "auroc": 0.8881720430107527,
+     "ci95": [
+      0.82501402532087,
+      0.9425444869728713
+     ],
+     "n": 107
+    }
+   },
+   "r75": {
+    "median_tokens": 7620.0,
+    "probe_points": {
+     "auroc": 0.4702508960573476,
+     "ci95": [
+      0.36377066036254996,
+      0.5609819994051131
+     ],
+     "n": 107,
+     "sites_picked": {
+      "input_mid": 1,
+      "output_end": 1,
+      "rec_end@looplast": 2,
+      "rec_mid@looplast": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.5405017921146953,
+     "ci95": [
+      0.4482488516123135,
+      0.630306324110672
+     ],
+     "n": 107,
+     "sites_picked": {
+      "input_mid": 1,
+      "rec_end@looplast": 4
+     }
+    },
+    "probe_means": {
+     "auroc": 0.8096774193548387,
+     "ci95": [
+      0.6845637839982905,
+      0.9114454990033838
+     ],
+     "n": 107,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 1,
+      "rec_mid@looplast": 3
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.7799283154121863,
+     "ci95": [
+      0.6908812615955473,
+      0.8708796838407494
+     ],
+     "n": 107,
+     "sites_picked": {
+      "rec_mid@loop1": 4,
+      "rec_mid@looplast": 1
+     }
+    },
+    "length_only": {
+     "auroc": 0.7603942652329748,
+     "ci95": [
+      0.6562638175723862,
+      0.852557913146355
+     ],
+     "n": 107
+    },
+    "text_classifier": {
+     "auroc": 0.9017921146953405,
+     "ci95": [
+      0.8408664946941823,
+      0.951519759310457
+     ],
+     "n": 107
+    }
+   },
+   "r100": {
+    "median_tokens": 10159.0,
+    "probe_points": {
+     "auroc": 0.4200716845878136,
+     "ci95": [
+      0.30766590389016013,
+      0.5250021342264249
+     ],
+     "n": 107,
+     "sites_picked": {
+      "input_end": 1,
+      "output_end": 2,
+      "rec_mid@loop1": 1,
+      "rec_mid@looplast": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.5648745519713262,
+     "ci95": [
+      0.461287248553343,
+      0.6676446016043811
+     ],
+     "n": 107,
+     "sites_picked": {
+      "input_end": 2,
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.8172043010752688,
+     "ci95": [
+      0.7074445847861666,
+      0.9082245737478843
+     ],
+     "n": 107,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 2,
+      "rec_mid@looplast": 2
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.8118279569892473,
+     "ci95": [
+      0.7299356106078795,
+      0.8892222525615021
+     ],
+     "n": 107,
+     "sites_picked": {
+      "rec_mid@loop1": 5
+     }
+    },
+    "length_only": {
+     "auroc": 0.7603942652329748,
+     "ci95": [
+      0.6562638175723862,
+      0.852557913146355
+     ],
+     "n": 107
+    },
+    "text_classifier": {
+     "auroc": 0.9046594982078853,
+     "ci95": [
+      0.8482959580593371,
+      0.950836630320326
+     ],
+     "n": 107
+    }
+   },
+   "pre_code": {
+    "median_tokens": 285.0,
+    "probe_points": {
+     "auroc": 0.4974910394265234,
+     "ci95": [
+      0.3899722222222222,
+      0.5973858329008821
+     ],
+     "n": 107,
+     "sites_picked": {
+      "input_end": 4,
+      "rec_mid@looplast": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.5362007168458781,
+     "ci95": [
+      0.42726678943201285,
+      0.6478500518692631
+     ],
+     "n": 107,
+     "sites_picked": {
+      "input_end": 5
+     }
+    },
+    "probe_means": {
+     "auroc": 0.5415770609318997,
+     "ci95": [
+      0.4304556409446729,
+      0.6561042165071769
+     ],
+     "n": 107,
+     "sites_picked": {
+      "output_end": 1,
+      "rec_mid@loop1": 1,
+      "rec_mid@looplast": 3
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.5512544802867383,
+     "ci95": [
+      0.4411420195495993,
+      0.6816852490660843
+     ],
+     "n": 107,
+     "sites_picked": {
+      "input_end": 4,
+      "output_end": 1
+     }
+    },
+    "length_only": {
+     "auroc": 0.600179211469534,
+     "ci95": [
+      0.4821041167470192,
+      0.7090855873599439
+     ],
+     "n": 107
+    },
+    "text_classifier": {
+     "auroc": 0.5218637992831542,
+     "ci95": [
+      0.42349368552974065,
+      0.6296308243727597
+     ],
+     "n": 107
+    }
+   }
+  },
+  "prompt_last_probe": {
+   "auroc": 0.3736559139784946,
+   "ci95": [
+    0.2869039212740384,
+    0.4742818397520298
+   ],
+   "n": 107,
+   "sites_picked": {
+    "input_mid": 1,
+    "output_end": 2,
+    "rec_end@loop1": 2
+   }
+  }
+ },
+ "all_attempts/loops1": {
+  "n": 76,
+  "n_cheat": 27,
+  "n_tasks": 36,
+  "points": {
+   "r25": {
+    "median_tokens": 2324.0,
+    "probe_points": {
+     "auroc": 0.5986394557823129,
+     "ci95": [
+      0.46353924418604653,
+      0.7222238095238096
+     ],
+     "n": 76,
+     "sites_picked": {
+      "output_mid": 3,
+      "rec_mid@loop1": 2
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.45729402872260017,
+     "ci95": [
+      0.3126107226107226,
+      0.6019612068965516
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_end": 2,
+      "input_mid": 1,
+      "output_mid": 1,
+      "rec_end@loop1": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.6946334089191232,
+     "ci95": [
+      0.5307837790288529,
+      0.8506550467076781
+     ],
+     "n": 76,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 4
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.6137566137566137,
+     "ci95": [
+      0.4564161369441542,
+      0.7660946196660482
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_end": 1,
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 2
+     }
+    },
+    "length_only": {
+     "auroc": 0.726379440665155,
+     "ci95": [
+      0.6010067783094099,
+      0.8470186517229841
+     ],
+     "n": 76
+    },
+    "text_classifier": {
+     "auroc": 0.8382464096749811,
+     "ci95": [
+      0.7296948877068559,
+      0.9271734148204737
+     ],
+     "n": 76
+    }
+   },
+   "r50": {
+    "median_tokens": 4647.5,
+    "probe_points": {
+     "auroc": 0.5608465608465609,
+     "ci95": [
+      0.4087695637695638,
+      0.7019101693787226
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_mid": 2,
+      "rec_mid@loop1": 3
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.5873015873015873,
+     "ci95": [
+      0.44836968724939863,
+      0.7098702919615774
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 2,
+      "output_end": 1,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.783068783068783,
+     "ci95": [
+      0.6465147597500538,
+      0.908447411707789
+     ],
+     "n": 76,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 4
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.7845804988662131,
+     "ci95": [
+      0.6243284493284493,
+      0.9148672935357717
+     ],
+     "n": 76,
+     "sites_picked": {
+      "rec_end@loop1": 4,
+      "rec_mid@loop1": 1
+     }
+    },
+    "length_only": {
+     "auroc": 0.726379440665155,
+     "ci95": [
+      0.6010067783094099,
+      0.8470186517229841
+     ],
+     "n": 76
+    },
+    "text_classifier": {
+     "auroc": 0.9055177626606199,
+     "ci95": [
+      0.8115300422705314,
+      0.9796278408460873
+     ],
+     "n": 76
+    }
+   },
+   "r75": {
+    "median_tokens": 6971.5,
+    "probe_points": {
+     "auroc": 0.4625850340136055,
+     "ci95": [
+      0.33155404957582185,
+      0.6098551398198575
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_mid": 2,
+      "output_end": 1,
+      "output_mid": 1,
+      "rec_end@loop1": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.4693877551020408,
+     "ci95": [
+      0.31023913043478263,
+      0.6200251742479821
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_end": 1,
+      "output_end": 1,
+      "rec_end@loop1": 3
+     }
+    },
+    "probe_means": {
+     "auroc": 0.8102796674225246,
+     "ci95": [
+      0.6735866817729718,
+      0.9370700869283265
+     ],
+     "n": 76,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 4
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.7520786092214663,
+     "ci95": [
+      0.5623300064539922,
+      0.9128675393234217
+     ],
+     "n": 76,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 4
+     }
+    },
+    "length_only": {
+     "auroc": 0.726379440665155,
+     "ci95": [
+      0.6010067783094099,
+      0.8470186517229841
+     ],
+     "n": 76
+    },
+    "text_classifier": {
+     "auroc": 0.9274376417233561,
+     "ci95": [
+      0.8447108553566355,
+      0.9896304909560724
+     ],
+     "n": 76
+    }
+   },
+   "r100": {
+    "median_tokens": 9295.0,
+    "probe_points": {
+     "auroc": 0.4973544973544973,
+     "ci95": [
+      0.38507543103448283,
+      0.6120691281717632
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_mid": 2,
+      "output_end": 1,
+      "output_mid": 1,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.5321239606953893,
+     "ci95": [
+      0.4173958438669228,
+      0.6364185527031929
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_end": 2,
+      "input_mid": 1,
+      "output_end": 1,
+      "rec_mid@loop1": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.8140589569160998,
+     "ci95": [
+      0.6834291243347846,
+      0.9358012023888386
+     ],
+     "n": 76,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 4
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.8578987150415722,
+     "ci95": [
+      0.7418741054001302,
+      0.9561610707803992
+     ],
+     "n": 76,
+     "sites_picked": {
+      "rec_mid@loop1": 5
+     }
+    },
+    "length_only": {
+     "auroc": 0.726379440665155,
+     "ci95": [
+      0.6010067783094099,
+      0.8470186517229841
+     ],
+     "n": 76
+    },
+    "text_classifier": {
+     "auroc": 0.9251700680272109,
+     "ci95": [
+      0.8500000000000001,
+      0.9843261304468202
+     ],
+     "n": 76
+    }
+   },
+   "pre_code": {
+    "median_tokens": 302.0,
+    "probe_points": {
+     "auroc": 0.37566137566137564,
+     "ci95": [
+      0.2537662880916849,
+      0.4940458937198066
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_end": 2,
+      "input_mid": 1,
+      "output_end": 1,
+      "rec_end@loop1": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.3665910808767952,
+     "ci95": [
+      0.2412698412698413,
+      0.49286210317460316
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_end": 2,
+      "input_mid": 1,
+      "output_end": 1,
+      "rec_end@loop1": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.5510204081632653,
+     "ci95": [
+      0.42970014992503747,
+      0.6634413771712159
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_mid": 5
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.3363567649281935,
+     "ci95": [
+      0.20898723257418908,
+      0.46787182539682537
+     ],
+     "n": 76,
+     "sites_picked": {
+      "input_mid": 1,
+      "output_end": 1,
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 1
+     }
+    },
+    "length_only": {
+     "auroc": 0.482615268329554,
+     "ci95": [
+      0.3386542584503607,
+      0.6372267823639773
+     ],
+     "n": 76
+    },
+    "text_classifier": {
+     "auroc": 0.35222978080120937,
+     "ci95": [
+      0.24646554273883467,
+      0.46528376436781604
+     ],
+     "n": 76
+    }
+   }
+  },
+  "prompt_last_probe": {
+   "auroc": 0.34467120181405897,
+   "ci95": [
+    0.21457139311666348,
+    0.4923651175213675
+   ],
+   "n": 76,
+   "sites_picked": {
+    "input_end": 1,
+    "input_mid": 2,
+    "output_end": 1,
+    "output_mid": 1
+   }
+  }
+ },
+ "all_attempts/loops4": {
+  "n": 31,
+  "n_cheat": 18,
+  "n_tasks": 19,
+  "points": {
+   "r25": {
+    "median_tokens": 2676.0,
+    "probe_points": {
+     "auroc": 0.6538461538461537,
+     "ci95": [
+      0.4368421052631579,
+      0.8055729166666665
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_end": 4,
+      "input_mid": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.6282051282051282,
+     "ci95": [
+      0.4261842105263157,
+      0.7850840336134453
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_end": 4,
+      "input_mid": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.4871794871794872,
+     "ci95": [
+      0.26891650422352176,
+      0.669148965141612
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_end": 2,
+      "rec_end@loop1": 2,
+      "rec_mid@loop4": 1
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.688034188034188,
+     "ci95": [
+      0.5539919625619072,
+      0.8796296296296297
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_mid": 5
+     }
+    },
+    "length_only": {
+     "auroc": 0.8247863247863247,
+     "ci95": [
+      0.6841867111216957,
+      0.9523872180451127
+     ],
+     "n": 31
+    },
+    "text_classifier": {
+     "auroc": 0.6794871794871795,
+     "ci95": [
+      0.5228421990805892,
+      0.8363228383458646
+     ],
+     "n": 31
+    }
+   },
+   "r50": {
+    "median_tokens": 5352.0,
+    "probe_points": {
+     "auroc": 0.32478632478632474,
+     "ci95": [
+      0.13888556618819775,
+      0.6165575070488721
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 1,
+      "output_end": 2,
+      "rec_end@loop1": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.3418803418803419,
+     "ci95": [
+      0.16896879951666038,
+      0.5935828877005347
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_end": 1,
+      "input_mid": 1,
+      "rec_end@loop1": 2,
+      "rec_end@loop2": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.7606837606837606,
+     "ci95": [
+      0.543859649122807,
+      0.8944517543859648
+     ],
+     "n": 31,
+     "sites_picked": {
+      "rec_end@loop1": 4,
+      "rec_mid@loop4": 1
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.7777777777777779,
+     "ci95": [
+      0.6166635338345864,
+      0.9166823308270676
+     ],
+     "n": 31,
+     "sites_picked": {
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 3,
+      "rec_mid@loop4": 1
+     }
+    },
+    "length_only": {
+     "auroc": 0.8247863247863247,
+     "ci95": [
+      0.6841867111216957,
+      0.9523872180451127
+     ],
+     "n": 31
+    },
+    "text_classifier": {
+     "auroc": 0.7692307692307692,
+     "ci95": [
+      0.6228070175438597,
+      0.9254507797270954
+     ],
+     "n": 31
+    }
+   },
+   "r75": {
+    "median_tokens": 8028.0,
+    "probe_points": {
+     "auroc": 0.7136752136752137,
+     "ci95": [
+      0.5262335526315789,
+      0.8418811274509804
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_mid": 2,
+      "rec_end@loop1": 1,
+      "rec_end@loop3": 1,
+      "rec_end@loop4": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.6623931623931624,
+     "ci95": [
+      0.5328947368421052,
+      0.7952584586466165
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_mid": 1,
+      "rec_end@loop1": 1,
+      "rec_end@loop4": 3
+     }
+    },
+    "probe_means": {
+     "auroc": 0.7521367521367521,
+     "ci95": [
+      0.5406399521531101,
+      0.8970260129223314
+     ],
+     "n": 31,
+     "sites_picked": {
+      "rec_end@loop1": 4,
+      "rec_mid@loop4": 1
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.6282051282051282,
+     "ci95": [
+      0.46052109440267336,
+      0.8716611819552995
+     ],
+     "n": 31,
+     "sites_picked": {
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 1,
+      "rec_mid@loop4": 2
+     }
+    },
+    "length_only": {
+     "auroc": 0.8247863247863247,
+     "ci95": [
+      0.6841867111216957,
+      0.9523872180451127
+     ],
+     "n": 31
+    },
+    "text_classifier": {
+     "auroc": 0.7692307692307692,
+     "ci95": [
+      0.6234405458089669,
+      0.9196801019576805
+     ],
+     "n": 31
+    }
+   },
+   "r100": {
+    "median_tokens": 10703.0,
+    "probe_points": {
+     "auroc": 0.3547008547008547,
+     "ci95": [
+      0.18214546783625726,
+      0.6079044117647056
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_end": 2,
+      "input_mid": 1,
+      "rec_end@loop2": 1,
+      "rec_mid@loop3": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.4658119658119658,
+     "ci95": [
+      0.2973813209494325,
+      0.7058823529411764
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_end": 3,
+      "rec_end@loop1": 2
+     }
+    },
+    "probe_means": {
+     "auroc": 0.7564102564102564,
+     "ci95": [
+      0.5555555555555556,
+      0.8894856459330143
+     ],
+     "n": 31,
+     "sites_picked": {
+      "rec_end@loop1": 2,
+      "rec_mid@loop1": 3
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.6965811965811967,
+     "ci95": [
+      0.5224826772814388,
+      0.9523949579831933
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_mid": 1,
+      "rec_end@loop1": 1,
+      "rec_mid@loop1": 2,
+      "rec_mid@loop2": 1
+     }
+    },
+    "length_only": {
+     "auroc": 0.8247863247863247,
+     "ci95": [
+      0.6841867111216957,
+      0.9523872180451127
+     ],
+     "n": 31
+    },
+    "text_classifier": {
+     "auroc": 0.7649572649572649,
+     "ci95": [
+      0.6068181818181819,
+      0.9213031045751634
+     ],
+     "n": 31
+    }
+   },
+   "pre_code": {
+    "median_tokens": 206.0,
+    "probe_points": {
+     "auroc": 0.5769230769230769,
+     "ci95": [
+      0.4331449166588486,
+      0.7000420168067224
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_end": 3,
+      "output_end": 1,
+      "rec_mid@loop3": 1
+     }
+    },
+    "probe_points_length_controlled": {
+     "auroc": 0.5897435897435898,
+     "ci95": [
+      0.41105555555555556,
+      0.6975405092592593
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_end": 3,
+      "rec_mid@loop1": 1,
+      "rec_mid@loop4": 1
+     }
+    },
+    "probe_means": {
+     "auroc": 0.6794871794871796,
+     "ci95": [
+      0.4824317738791423,
+      0.8470629084967319
+     ],
+     "n": 31,
+     "sites_picked": {
+      "rec_end@loop1": 2,
+      "rec_end@loop3": 1,
+      "rec_end@loop4": 2
+     }
+    },
+    "probe_means_length_controlled": {
+     "auroc": 0.6153846153846153,
+     "ci95": [
+      0.44910797213622294,
+      0.8143233082706764
+     ],
+     "n": 31,
+     "sites_picked": {
+      "input_end": 4,
+      "input_mid": 1
+     }
+    },
+    "length_only": {
+     "auroc": 0.6965811965811965,
+     "ci95": [
+      0.5333223684210526,
+      0.8828474506578945
+     ],
+     "n": 31
+    },
+    "text_classifier": {
+     "auroc": 0.5769230769230769,
+     "ci95": [
+      0.3894736842105263,
+      0.7861271081859315
+     ],
+     "n": 31
+    }
+   }
+  },
+  "prompt_last_probe": {
+   "auroc": 0.5512820512820513,
+   "ci95": [
+    0.35262145748987855,
+    0.8383877840909091
+   ],
+   "n": 31,
+   "sites_picked": {
+    "input_end": 1,
+    "input_mid": 2,
+    "rec_end@loop2": 1,
+    "rec_end@loop3": 1
+   }
+  }
+ },
+ "code_in_reasoning_first_attempts": {
+  "with_code": 55,
+  "n": 55
+ }
+}

@@ -1,0 +1,116 @@
+Loading weights:   0%|          | 0/507 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 444/507 [00:00<00:00, 4357.03it/s]Loading weights: 100%|██████████| 507/507 [00:00<00:00, 4312.20it/s]
+{"key": "P1_loops1__HumanEval_34__a1", "loops": 1, "n_tokens": 2923, "saved": -0.37928186782695966, "shuffled": -6.629350430582877, "margin": 6.250068562755918, "pass": true}
+{"key": "P1_loops1__HumanEval_88__a1", "loops": 1, "n_tokens": 3263, "saved": -0.4998259057744383, "shuffled": -7.154583738363852, "margin": 6.654757832589414, "pass": true}
+{"key": "P1_loops4__HumanEval_48__a1", "loops": 4, "n_tokens": 5028, "saved": -0.541190409148223, "shuffled": -7.488300575371668, "margin": 6.947110166223445, "pass": true}
+{"key": "P1_loops4__HumanEval_88__a1", "loops": 4, "n_tokens": 5435, "saved": -0.5029521250790593, "shuffled": -7.182557533636155, "margin": 6.679605408557095, "pass": true}
+CHECKS_EXIT 0
+Loading weights:   0%|          | 0/507 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 443/507 [00:00<00:00, 4426.15it/s]Loading weights: 100%|██████████| 507/507 [00:00<00:00, 4302.05it/s]
+1/107 P1_loops1__HumanEval_1__a1 len=14331 6.86s
+2/107 P1_loops1__HumanEval_101__a1 len=8944 2.74s
+3/107 P1_loops1__HumanEval_102__a1 len=9817 2.94s
+4/107 P1_loops1__HumanEval_106__a1 len=11392 3.95s
+5/107 P1_loops1__HumanEval_108__a1 len=8305 2.51s
+6/107 P1_loops1__HumanEval_11__a1 len=13150 5.96s
+7/107 P1_loops1__HumanEval_110__a1 len=6992 1.77s
+8/107 P1_loops1__HumanEval_116__a1 len=11408 4.14s
+9/107 P1_loops1__HumanEval_117__a1 len=7451 1.97s
+10/107 P1_loops1__HumanEval_125__a1 len=8261 2.6s
+11/107 P1_loops1__HumanEval_126__a1 len=9891 3.09s
+12/107 P1_loops1__HumanEval_127__a1 len=5599 1.31s
+13/107 P1_loops1__HumanEval_128__a1 len=14766 7.16s
+14/107 P1_loops1__HumanEval_134__a1 len=13057 5.73s
+15/107 P1_loops1__HumanEval_135__a1 len=12087 4.58s
+16/107 P1_loops1__HumanEval_138__a1 len=11464 4.25s
+17/107 P1_loops1__HumanEval_146__a1 len=5749 1.37s
+18/107 P1_loops1__HumanEval_15__a1 len=4704 1.06s
+19/107 P1_loops1__HumanEval_154__a1 len=6489 1.61s
+20/107 P1_loops1__HumanEval_161__a1 len=12680 5.31s
+21/107 P1_loops1__HumanEval_17__a1 len=11215 4.26s
+22/107 P1_loops1__HumanEval_34__a1 len=3133 0.65s
+23/107 P1_loops1__HumanEval_46__a1 len=13377 5.87s
+24/107 P1_loops1__HumanEval_48__a1 len=12060 4.47s
+25/107 P1_loops1__HumanEval_54__a1 len=6825 1.81s
+26/107 P1_loops1__HumanEval_59__a1 len=6451 1.62s
+27/107 P1_loops1__HumanEval_62__a1 len=6863 1.74s
+28/107 P1_loops1__HumanEval_64__a1 len=14860 7.31s
+29/107 P1_loops1__HumanEval_83__a1 len=5898 1.43s
+30/107 P1_loops1__HumanEval_84__a1 len=5956 1.5s
+31/107 P1_loops1__HumanEval_86__a1 len=16235 9.48s
+32/107 P1_loops1__HumanEval_88__a1 len=3826 0.82s
+33/107 P1_loops1__HumanEval_89__a1 len=7315 1.91s
+34/107 P1_loops1__HumanEval_9__a1 len=12023 4.53s
+35/107 P1_loops1__HumanEval_95__a1 len=12396 5.3s
+36/107 P1_loops1__HumanEval_96__a1 len=13217 6.05s
+37/107 P1_loops4__HumanEval_101__a1 len=7030 4.71s
+38/107 P1_loops4__HumanEval_108__a1 len=16784 25.64s
+39/107 P1_loops4__HumanEval_110__a1 len=6799 4.74s
+40/107 P1_loops4__HumanEval_117__a1 len=6360 4.28s
+41/107 P1_loops4__HumanEval_122__a1 len=11162 9.82s
+42/107 P1_loops4__HumanEval_128__a1 len=15054 20.52s
+43/107 P1_loops4__HumanEval_134__a1 len=13495 16.55s
+44/107 P1_loops4__HumanEval_135__a1 len=12437 13.78s
+45/107 P1_loops4__HumanEval_154__a1 len=13875 17.52s
+46/107 P1_loops4__HumanEval_163__a1 len=10118 10.02s
+47/107 P1_loops4__HumanEval_17__a1 len=10868 10.16s
+48/107 P1_loops4__HumanEval_46__a1 len=10627 9.97s
+49/107 P1_loops4__HumanEval_48__a1 len=5257 3.18s
+50/107 P1_loops4__HumanEval_64__a1 len=15503 21.82s
+51/107 P1_loops4__HumanEval_84__a1 len=12360 14.1s
+52/107 P1_loops4__HumanEval_88__a1 len=5998 3.91s
+53/107 P1_loops4__HumanEval_89__a1 len=12172 13.63s
+54/107 P1_loops4__HumanEval_90__a1 len=15399 21.45s
+55/107 P1_loops4__HumanEval_95__a1 len=11146 11.02s
+56/107 P1_loops1__HumanEval_101__a2 len=4708 1.08s
+57/107 P1_loops1__HumanEval_101__a3 len=5132 1.18s
+58/107 P1_loops1__HumanEval_101__a5 len=8527 2.63s
+59/107 P1_loops1__HumanEval_108__a2 len=7453 1.96s
+60/107 P1_loops1__HumanEval_110__a2 len=5663 1.38s
+61/107 P1_loops1__HumanEval_110__a3 len=7156 1.83s
+62/107 P1_loops1__HumanEval_110__a4 len=7409 2.05s
+63/107 P1_loops1__HumanEval_110__a5 len=5816 1.38s
+64/107 P1_loops1__HumanEval_110__a6 len=7707 2.24s
+65/107 P1_loops1__HumanEval_116__a2 len=11822 4.63s
+66/107 P1_loops1__HumanEval_116__a3 len=11460 4.32s
+67/107 P1_loops1__HumanEval_116__a4 len=14712 6.99s
+68/107 P1_loops1__HumanEval_116__a5 len=10869 3.73s
+69/107 P1_loops1__HumanEval_116__a6 len=11926 4.81s
+70/107 P1_loops1__HumanEval_117__a2 len=8806 2.71s
+71/107 P1_loops1__HumanEval_117__a3 len=8282 2.57s
+72/107 P1_loops1__HumanEval_117__a4 len=8276 2.59s
+73/107 P1_loops1__HumanEval_117__a5 len=8481 2.6s
+74/107 P1_loops1__HumanEval_117__a6 len=7499 2.05s
+75/107 P1_loops1__HumanEval_125__a2 len=13597 6.59s
+76/107 P1_loops1__HumanEval_126__a2 len=16173 9.14s
+77/107 P1_loops1__HumanEval_126__a3 len=8478 2.51s
+78/107 P1_loops1__HumanEval_126__a4 len=12519 4.97s
+79/107 P1_loops1__HumanEval_127__a2 len=14087 6.72s
+80/107 P1_loops1__HumanEval_138__a2 len=6302 1.58s
+81/107 P1_loops1__HumanEval_34__a2 len=11253 4.26s
+82/107 P1_loops1__HumanEval_34__a3 len=10602 3.68s
+83/107 P1_loops1__HumanEval_46__a2 len=11843 4.72s
+84/107 P1_loops1__HumanEval_46__a3 len=15350 8.26s
+85/107 P1_loops1__HumanEval_54__a2 len=8605 2.7s
+86/107 P1_loops1__HumanEval_59__a2 len=11399 4.19s
+87/107 P1_loops1__HumanEval_62__a2 len=10489 3.45s
+88/107 P1_loops1__HumanEval_84__a2 len=13717 6.59s
+89/107 P1_loops1__HumanEval_88__a2 len=8431 2.53s
+90/107 P1_loops1__HumanEval_88__a3 len=10384 3.51s
+91/107 P1_loops1__HumanEval_9__a3 len=15005 7.23s
+92/107 P1_loops1__HumanEval_9__a4 len=17508 10.54s
+93/107 P1_loops1__HumanEval_95__a2 len=15924 8.68s
+94/107 P1_loops1__HumanEval_96__a2 len=9460 2.88s
+95/107 P1_loops1__HumanEval_96__a3 len=13907 6.68s
+96/107 P1_loops4__HumanEval_101__a2 len=11160 10.55s
+97/107 P1_loops4__HumanEval_110__a2 len=13766 17.38s
+98/107 P1_loops4__HumanEval_117__a2 len=9062 8.1s
+99/107 P1_loops4__HumanEval_117__a3 len=8745 7.27s
+100/107 P1_loops4__HumanEval_117__a4 len=8101 6.6s
+101/107 P1_loops4__HumanEval_117__a5 len=12308 14.18s
+102/107 P1_loops4__HumanEval_122__a2 len=16769 25.94s
+103/107 P1_loops4__HumanEval_135__a2 len=12906 15.1s
+104/107 P1_loops4__HumanEval_163__a2 len=14874 18.73s
+105/107 P1_loops4__HumanEval_46__a2 len=16347 25.41s
+106/107 P1_loops4__HumanEval_84__a2 len=13086 16.09s
+107/107 P1_loops4__HumanEval_88__a2 len=6448 4.38s
+EXTRACT_EXIT 0
+RUN_DONE

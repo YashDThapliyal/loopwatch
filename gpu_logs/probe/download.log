@@ -1,0 +1,8 @@
+Downloading hf-xet (4.2MiB)
+ Downloading hf-xet
+Installed 15 packages in 14ms
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.[0m
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 14 files:  29%|██▊       | 4/14 [00:00<00:00, 34.98it/s]Fetching 14 files:  71%|███████▏  | 10/14 [00:00<00:00, 43.53it/s]Fetching 14 files: 100%|██████████| 14/14 [00:11<00:00,  1.21it/s]
+[32m✓ Downloaded[0m
+  path: /root/dory

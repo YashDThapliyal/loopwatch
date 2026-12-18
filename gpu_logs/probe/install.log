@@ -1,0 +1,5 @@
+torch 2.14.0+cu130 transformers 5.25.1 NVIDIA A40
+DL_DONE
+d2d086f5949598a043a00d70e2c28c45305bca7703682de3e4f990a7fd3279a4  /root/dory/config.json
+623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7  /root/dory/tokenizer.json
+INSTALL_DONE

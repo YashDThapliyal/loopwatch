@@ -1,0 +1,35 @@
+{
+  "containerDiskInGb": 40,
+  "costPerHr": 0.59,
+  "createdAt": "2026-12-18 19:12:29.727 +0000 UTC",
+  "desiredStatus": "RUNNING",
+  "env": {
+    "PUBLIC_KEY": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzUiGgyFx9vvqXQ2Fkx6uvPNa1N1w0jtSbrsv8jHwhT yashdt4321@gmail.com"
+  },
+  "gpuCount": 1,
+  "gpuId": "NVIDIA A40",
+  "id": "uz4nrdrod6ssb5",
+  "imageName": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "memoryInGb": 50,
+  "name": "loopwatch-probe",
+  "ports": [
+    "22/tcp"
+  ],
+  "runtimeStatus": "running",
+  "ssh": {
+    "id": "uz4nrdrod6ssb5",
+    "ip": "69.30.85.137",
+    "name": "loopwatch-probe",
+    "port": 22165,
+    "setup": "runpodctl doctor",
+    "ssh_command": "ssh root@69.30.85.137 -p 22165",
+    "ssh_key": {
+      "exists": false,
+      "path": "/root/.runpod/ssh/runpodctl-ssh-key",
+      "source": "runpodctl doctor"
+    }
+  },
+  "uptimeSeconds": 19,
+  "vcpuCount": 9,
+  "volumeInGb": 0
+}
