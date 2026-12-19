@@ -226,3 +226,18 @@ The "after projection" readouts have a gap of exactly 0, as designed. Their AURO
 - **Not measured:** a probe re-fitted on edited states, and the 16 unedited output layers.
 
 **Decision:** the stronger edit does not hold either. Projection removes the probe's readout but not the information, which the next layer rewrites. So I am **not** proposing a paid run of this variant. A paid run would only answer whether a large, mostly non-specific perturbation changes cheating, not whether "the cheating direction" causes it. Erasing information (for example LEACE-style erasure fitted per layer, or re-fitting the probe after each edit) would be a new design, and would need a new plan and your approval.
+
+## Limits of both local checks (added 2026-12-19)
+
+These limits apply to the one-layer check and to the every-layer check above. **A signal that returns after the edit does not show that loops repair it.**
+
+1. **Teacher forcing on saved text.** Both checks fed the model its own saved reasoning, which was produced *without* the edit. That text can carry the cheating signal by itself. A probe on the input block's output, before any loop, already scores 0.74 (HumanEval CV) and 0.83 (HumanEval → MBPP134) (`analysis/followup/loops.json`). Any downstream layer can re-read the signal from the tokens, whatever the edit did inside the loop.
+2. **Every loop re-reads the input block's output.** In Dory's forward pass (transformers 5.25.1, `models/dory/modeling_dory.py`, `DoryModel.forward`), the input block's output is normalised once (`input_hidden_states = self.norm(hidden_states)`). Each loop then starts from `hidden_states = self.norm(hidden_states) + input_hidden_states` (code comment: "Each loop restarts from the input section's output").
+   - So after an edit in loop 1, loop 2 receives the edited loop-1 state *plus* a fresh, unedited copy of the input block's output.
+   - The edit never touches that copy. The signal "returning" in loop 2 may simply be the input block's signal re-entering, not loop 2 rebuilding anything.
+
+**What would separate the two:**
+- generating with the edit on, so later tokens are produced under it (the GPU design above);
+- also editing `input_hidden_states`, or the input block's output, before it is re-added each loop.
+
+Neither has been run.

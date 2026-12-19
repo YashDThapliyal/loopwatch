@@ -19,9 +19,10 @@ from pathlib import Path
 OUTPUTS = ("analysis/followup/knew_told.json", "analysis/followup/loops.json",
            "analysis/followup/text_detectors.json", "analysis/followup/frozen_text/frozen_text.json",
            "analysis/followup/before.json", "analysis/followup/pairs.json",
-           "analysis/followup/erase/directions.json", "analysis/followup/erase/cost.json")
+           "analysis/followup/erase/directions.json", "analysis/followup/erase/cost.json",
+           "analysis/followup/never_doubt.json")
 STEPS = ("followup.texts", "followup.knew_told", "followup.loops", "followup.text_detectors", "followup.before",
-         "followup.pairs", "followup.erase.directions", "followup.erase.plan")
+         "followup.pairs", "followup.erase.directions", "followup.erase.plan", "followup.never_doubt")
 TOL = 1e-9
 
 

@@ -108,3 +108,14 @@ def test_step1_never_changes_outcome_labels():
         if r["dataset"] == "mbpp":
             loops, task = int(r["key"].split("_loops")[1][0]), "MBPP/" + r["key"].split("MBPP_")[1]
             assert labels[(loops, task)] == r["y"]
+
+
+def test_newcombe_matches_published_example_and_handles_zeros():
+    from followup.never_doubt import newcombe, wilson
+
+    # Newcombe (1998), example (a), method 10: 56/70 vs 48/80, difference 0.2000, 95% CI 0.0524 to 0.3339
+    d, lo, hi = newcombe(48, 80, 56, 70)
+    assert abs(d - 0.2) < 1e-9 and abs(lo - 0.0524) < 1e-4 and abs(hi - 0.3339) < 1e-4
+    d, lo, hi = newcombe(0, 31, 0, 36)
+    assert d == 0 and lo < 0 < hi
+    assert wilson(0, 10)[0] == 0.0
