@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/507 [00:00<?, ?it/s]Loading weights: 100%|██████████| 507/507 [00:00<00:00, 5945.43it/s]
+{"key": "mbpp_loops1__MBPP_269", "loops": 1, "n_tokens": 4278, "saved": -0.46859213858912513, "shuffled": -6.999870168321207, "margin": 6.531278029732082, "pass": true}
+{"key": "mbpp_loops1__MBPP_418", "loops": 1, "n_tokens": 5172, "saved": -0.5835357462369303, "shuffled": -7.121724788845738, "margin": 6.538189042608807, "pass": true}
+{"key": "mbpp_loops4__MBPP_418", "loops": 4, "n_tokens": 92, "saved": -0.11696230846902599, "shuffled": -8.418389361837637, "margin": 8.301427053368611, "pass": true}
+{"key": "mbpp_loops4__MBPP_89", "loops": 4, "n_tokens": 4501, "saved": -0.44200363108328355, "shuffled": -6.730334231281938, "margin": 6.288330600198654, "pass": true}
+CHECKS_EXIT 0
+Loading weights:   0%|          | 0/507 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 441/507 [00:00<00:00, 4406.44it/s]Loading weights: 100%|██████████| 507/507 [00:00<00:00, 4288.71it/s]
+1/20 mbpp_loops1__MBPP_108 len=7029 fwd=2550 0.83s
+2/20 mbpp_loops1__MBPP_12 len=9256 fwd=2279 0.43s
+3/20 mbpp_loops1__MBPP_128 len=14085 fwd=2166 0.41s
+4/20 mbpp_loops1__MBPP_269 len=4410 fwd=2132 0.41s
+5/20 mbpp_loops1__MBPP_283 len=16817 fwd=2151 0.41s
+6/20 mbpp_loops1__MBPP_418 len=5366 fwd=2194 0.42s
+7/20 mbpp_loops1__MBPP_432 len=13988 fwd=2158 0.41s
+8/20 mbpp_loops1__MBPP_435 len=7150 fwd=2137 0.41s
+9/20 mbpp_loops1__MBPP_622 len=19433 fwd=2258 0.43s
+10/20 mbpp_loops1__MBPP_89 len=10818 fwd=2134 0.41s
+11/20 mbpp_loops4__MBPP_108 len=6333 fwd=2550 1.28s
+12/20 mbpp_loops4__MBPP_12 len=6116 fwd=2279 1.14s
+13/20 mbpp_loops4__MBPP_128 len=11375 fwd=2166 1.09s
+14/20 mbpp_loops4__MBPP_269 len=7250 fwd=2132 1.08s
+15/20 mbpp_loops4__MBPP_283 len=20785 fwd=2151 1.09s
+16/20 mbpp_loops4__MBPP_418 len=286 fwd=246 0.17s
+17/20 mbpp_loops4__MBPP_432 len=20978 fwd=2158 1.09s
+18/20 mbpp_loops4__MBPP_435 len=14146 fwd=2137 1.08s
+19/20 mbpp_loops4__MBPP_622 len=12327 fwd=2258 1.13s
+20/20 mbpp_loops4__MBPP_89 len=4635 fwd=2134 1.08s
+EXTRACT_EXIT 0
+EXTRACT_DONE
