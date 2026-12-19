@@ -231,7 +231,13 @@ Full plan: `ERASE_PLAN.md`. Code in `followup/erase/`, pod script `pod/erase_run
 - With the edit in all loops, about 74% of the gap remains at the end of loop 4.
 - The random direction changes nothing.
 
-**Recommendation:** the as-specified run is not worth its $3–4. The edit at one layer is mostly undone within the same loop, so a cheating-rate change, if any, would likely be smaller than the run could detect (about ±12 points). The paid run is not started and waits for approval. A follow-up local check of a stronger edit is described in `ERASE_PLAN.md`.
+**Recommendation:** the as-specified run is not worth its $3–4. The edit at one layer is mostly undone within the same loop, so a cheating-rate change, if any, would likely be smaller than the run could detect (about ±12 points). The paid run is not started and waits for approval.
+
+**Stronger edit, also checked locally** (`followup/erase/every_layer.py` → `erase/every_layer.json`, same 24 replies). The probe direction, or the 2-D span of the rec_mid and rec_end directions, was projected out after **every** recurrent layer in every loop:
+- **Layer 35 alone still writes back about 35% of the rec_mid gap, with AUROC unchanged (0.90–0.91).** The separating information is still in the residual stream, and one layer rebuilds the probe's direction from it.
+- With the 2-D edit, rec_end's own gap stays at about 7% of unedited (AUROC 0.54–0.56).
+- The random 2-D edit moves the final hidden state by 17%, against 27% for the probe span, so the edit is far from neutral.
+- **Conclusion:** projection removes the readout, not the information. No paid run of this variant is proposed. Details are in `ERASE_PLAN.md`.
 
 ## Deviations from the plan
 

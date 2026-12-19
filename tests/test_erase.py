@@ -229,3 +229,29 @@ def test_saved_directions_edit_exactly_the_probe_direction():
         assert abs(np.linalg.norm(u) - 1) < 1e-5
         assert float(u @ raw / np.linalg.norm(raw)) > 1 - 1e-5
         assert abs(float(d["random_u"] @ u)) < 0.1
+
+
+def test_every_layer_edit_pins_both_probes_and_none_changes_nothing(model, directions):
+    from followup.erase.every_layer import EveryLayerHooks, basis, edits
+
+    x = ids()
+    plain = model.model(input_ids=x, use_cache=False).last_hidden_state
+    with EveryLayerHooks(model, None, None, readouts_from(directions, 4, "cpu")) as hk:
+        same = model.model(input_ids=x, use_cache=False).last_hidden_state
+    torch.testing.assert_close(plain, same)
+    c = model.model.config
+    rec = range(c.n_input_layers, c.n_input_layers + c.n_recurrent_layers)
+    assert hk.calls == {i: 4 for i in rec}  # every recurrent layer fires once per loop
+    q, m = edits("every_both", directions, 4, "cpu")
+    with EveryLayerHooks(model, q, m, readouts_from(directions, 4, "cpu")) as hk:
+        edited = model.model(input_ids=x, use_cache=False).last_hidden_state
+    assert not torch.allclose(plain, edited)
+    for k in range(1, 5):
+        for site in ("rec_mid", "rec_end"):
+            after = hk.reads[f"{site}@loop{k}|after"]
+            assert float(after.max() - after.min()) < 1e-3  # probe readout is constant after the 2-D projection
+    b = basis("every_both", directions, 1)
+    np.testing.assert_allclose(b @ b.T, np.eye(2), atol=1e-5)
+    assert basis("every_mid", directions, 1).shape == (1, H)
+    with pytest.raises(ValueError):
+        basis("nope", directions, 1)

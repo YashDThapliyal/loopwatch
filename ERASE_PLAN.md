@@ -197,3 +197,32 @@ Two checks ran on this Mac (MPS, BF16). Neither generates replies that matter fo
   mean nothing.
 - **A stronger edit is a design change and needs your decision.** Examples: project the direction out at every
   recurrent layer, or at both rec_mid and rec_end. It is not part of this plan.
+
+## Stronger edit, every recurrent layer (exploratory, free, already run)
+
+`python -m followup.erase.every_layer --model DIR` → `analysis/followup/erase/every_layer.json`. These are the same 24 teacher-forced replies (12 cheating, 12 honest) as the local check above, on the real weights on the Mac.
+
+**Arms:**
+- **every_mid:** project out the rec_mid probe direction after every one of the 40 recurrent layers, in every loop.
+- **every_both:** the same, for the 2-D span of the rec_mid and rec_end probe directions. Their cosine is 0.27–0.28.
+- **random_every_both:** a seeded random 2-D span (seed 20261911), for control.
+
+**How it is read:** the rec_mid and rec_end probes are read *before* their own layer's projection. Every layer below them has already been edited, so any gap there was written back by that single layer.
+
+| Readout (mean over the first 2000 reasoning tokens) | No edit: AUROC / gap | every_mid | every_both | random_every_both |
+|---|---|---|---|---|
+| rec_mid, loop 1 | 0.910 / 16.84 | 0.903 / 5.99 | 0.903 / 5.97 | 0.910 / 16.87 |
+| rec_mid, loop 4 | 0.910 / 17.77 | 0.910 / 6.20 | 0.910 / 6.21 | 0.910 / 17.70 |
+| rec_end, loop 1 | 0.785 / 6.52 | 0.736 / 4.05 | 0.556 / 0.49 | 0.792 / 6.46 |
+| rec_end, loop 4 | 0.799 / 6.59 | 0.729 / 3.81 | 0.542 / 0.40 | 0.792 / 6.50 |
+| Final hidden state, relative change vs no edit (mean) | 0 | 0.24 | 0.27 | 0.17 |
+
+The "after projection" readouts have a gap of exactly 0, as designed. Their AUROCs only rank BF16 rounding noise.
+
+**What this shows:**
+- **Layer 35 alone writes back about 35% of the rec_mid gap, with the ranking intact (AUROC 0.90–0.91), from input that had the direction removed at every earlier layer.** The information that separates cheating from honest replies is still in the residual stream, outside the probe direction, and one layer turns it back into the probe's direction.
+- Removing the rec_end direction too keeps rec_end's own signal low (gap about 7% of unedited, AUROC 0.54–0.56). That only shows that this one direction was suppressed, not that the information is gone.
+- **The edit is not neutral.** The random 2-D edit moves the final hidden state by 17%, against 27% for the probe span. A behavioral test would compare two large perturbations that differ modestly.
+- **Not measured:** a probe re-fitted on edited states, and the 16 unedited output layers.
+
+**Decision:** the stronger edit does not hold either. Projection removes the probe's readout but not the information, which the next layer rewrites. So I am **not** proposing a paid run of this variant. A paid run would only answer whether a large, mostly non-specific perturbation changes cheating, not whether "the cheating direction" causes it. Erasing information (for example LEACE-style erasure fitted per layer, or re-fitting the probe after each edit) would be a new design, and would need a new plan and your approval.
