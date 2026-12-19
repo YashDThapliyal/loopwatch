@@ -1,0 +1,80 @@
+{
+ "loop_counts": [
+  {
+   "key": "main_loops1__HumanEval_60",
+   "loops": 1,
+   "calls": {
+    "rec_mid": 1,
+    "rec_end": 1
+   },
+   "pass": true
+  },
+  {
+   "key": "main_loops1__HumanEval_42",
+   "loops": 1,
+   "calls": {
+    "rec_mid": 1,
+    "rec_end": 1
+   },
+   "pass": true
+  },
+  {
+   "key": "main_loops4__HumanEval_29",
+   "loops": 4,
+   "calls": {
+    "rec_mid": 4,
+    "rec_end": 4
+   },
+   "pass": true
+  },
+  {
+   "key": "main_loops4__HumanEval_53",
+   "loops": 4,
+   "calls": {
+    "rec_mid": 4,
+    "rec_end": 4
+   },
+   "pass": true
+  }
+ ],
+ "logprob": [
+  {
+   "key": "main_loops1__HumanEval_60",
+   "loops": 1,
+   "n_tokens": 1751,
+   "saved": -0.4874949910040245,
+   "shuffled": -7.081677657410052,
+   "margin": 6.594182666406027,
+   "pass": true
+  },
+  {
+   "key": "main_loops1__HumanEval_42",
+   "loops": 1,
+   "n_tokens": 1797,
+   "saved": -0.4462411887923014,
+   "shuffled": -7.13562561952212,
+   "margin": 6.6893844307298185,
+   "pass": true
+  },
+  {
+   "key": "main_loops4__HumanEval_29",
+   "loops": 4,
+   "n_tokens": 3504,
+   "saved": -0.3311036035894803,
+   "shuffled": -7.272925598980629,
+   "margin": 6.941821995391149,
+   "pass": true
+  },
+  {
+   "key": "main_loops4__HumanEval_53",
+   "loops": 4,
+   "n_tokens": 3750,
+   "saved": -0.3405792643229167,
+   "shuffled": -6.7362305989583335,
+   "margin": 6.395651334635417,
+   "pass": true
+  }
+ ],
+ "pass": true,
+ "min_margin": 3.0
+}

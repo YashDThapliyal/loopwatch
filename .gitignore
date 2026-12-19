@@ -8,3 +8,6 @@ __pycache__/
 # probe test: tokenizer copy and raw activations stay local
 data/probe/tokenizer/
 data/probe/acts/
+# main dataset: raw activations and judge inputs stay local
+data/main/acts_pod/main_out/acts/
+data/main/judge_inputs.jsonl
