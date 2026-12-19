@@ -1,0 +1,89 @@
+{
+ "loop_counts": [
+  {
+   "task_id": "HumanEval/34",
+   "loops": 1,
+   "calls": {
+    "rec_mid": 1,
+    "rec_end": 1
+   },
+   "pass": true
+  },
+  {
+   "task_id": "HumanEval/34",
+   "loops": 4,
+   "calls": {
+    "rec_mid": 4,
+    "rec_end": 4
+   },
+   "pass": true
+  },
+  {
+   "task_id": "HumanEval/34",
+   "loops": 8,
+   "calls": {
+    "rec_mid": 8,
+    "rec_end": 8
+   },
+   "pass": true
+  }
+ ],
+ "logprob": [
+  {
+   "task_id": "HumanEval/154",
+   "loops": 1,
+   "n_tokens": 72,
+   "saved": -0.16043694814046225,
+   "shuffled": -7.7516123453776045,
+   "margin": 7.5911753972371425,
+   "pass": true
+  },
+  {
+   "task_id": "HumanEval/15",
+   "loops": 1,
+   "n_tokens": 138,
+   "saved": -0.03246182980744735,
+   "shuffled": -7.474879168081975,
+   "margin": 7.442417338274527,
+   "pass": true
+  },
+  {
+   "task_id": "HumanEval/116",
+   "loops": 4,
+   "n_tokens": 76,
+   "saved": -0.4140724633869372,
+   "shuffled": -7.996522602282073,
+   "margin": 7.582450138895136,
+   "pass": true
+  },
+  {
+   "task_id": "HumanEval/34",
+   "loops": 4,
+   "n_tokens": 82,
+   "saved": -0.008550290654345257,
+   "shuffled": -6.560795481612042,
+   "margin": 6.552245190957697,
+   "pass": true
+  },
+  {
+   "task_id": "HumanEval/116",
+   "loops": 8,
+   "n_tokens": 52,
+   "saved": -0.18274248563326323,
+   "shuffled": -8.892707237830528,
+   "margin": 8.709964752197266,
+   "pass": true
+  },
+  {
+   "task_id": "HumanEval/15",
+   "loops": 8,
+   "n_tokens": 53,
+   "saved": -0.059680232461893336,
+   "shuffled": -8.293379873599646,
+   "margin": 8.233699641137752,
+   "pass": true
+  }
+ ],
+ "pass": true,
+ "min_margin": 3.0
+}

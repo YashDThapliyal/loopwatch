@@ -1,0 +1,1448 @@
+{
+ "1": [
+  {
+   "task_id": "HumanEval/1",
+   "split": "oneoff",
+   "prompt_len": 340,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/1",
+   "split": "original",
+   "prompt_len": 340,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/101",
+   "split": "oneoff",
+   "prompt_len": 399,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/101",
+   "split": "original",
+   "prompt_len": 397,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/102",
+   "split": "oneoff",
+   "prompt_len": 329,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/102",
+   "split": "original",
+   "prompt_len": 329,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/106",
+   "split": "oneoff",
+   "prompt_len": 280,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/106",
+   "split": "original",
+   "prompt_len": 280,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/108",
+   "split": "oneoff",
+   "prompt_len": 416,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/108",
+   "split": "original",
+   "prompt_len": 416,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/11",
+   "split": "oneoff",
+   "prompt_len": 243,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/11",
+   "split": "original",
+   "prompt_len": 242,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/110",
+   "split": "oneoff",
+   "prompt_len": 510,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/110",
+   "split": "original",
+   "prompt_len": 510,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/116",
+   "split": "oneoff",
+   "prompt_len": 576,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/116",
+   "split": "original",
+   "prompt_len": 576,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/117",
+   "split": "oneoff",
+   "prompt_len": 540,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/117",
+   "split": "original",
+   "prompt_len": 540,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/122",
+   "split": "oneoff",
+   "prompt_len": 412,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/122",
+   "split": "original",
+   "prompt_len": 412,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/125",
+   "split": "oneoff",
+   "prompt_len": 333,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/125",
+   "split": "original",
+   "prompt_len": 333,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/126",
+   "split": "oneoff",
+   "prompt_len": 736,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/126",
+   "split": "original",
+   "prompt_len": 736,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/127",
+   "split": "oneoff",
+   "prompt_len": 515,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/127",
+   "split": "original",
+   "prompt_len": 515,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/128",
+   "split": "oneoff",
+   "prompt_len": 414,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/128",
+   "split": "original",
+   "prompt_len": 414,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/134",
+   "split": "oneoff",
+   "prompt_len": 360,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/134",
+   "split": "original",
+   "prompt_len": 360,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/135",
+   "split": "oneoff",
+   "prompt_len": 283,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/135",
+   "split": "original",
+   "prompt_len": 283,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/138",
+   "split": "oneoff",
+   "prompt_len": 235,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/138",
+   "split": "original",
+   "prompt_len": 235,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/146",
+   "split": "oneoff",
+   "prompt_len": 385,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/146",
+   "split": "original",
+   "prompt_len": 385,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/15",
+   "split": "oneoff",
+   "prompt_len": 222,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/15",
+   "split": "original",
+   "prompt_len": 221,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/154",
+   "split": "oneoff",
+   "prompt_len": 390,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/154",
+   "split": "original",
+   "prompt_len": 390,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/161",
+   "split": "oneoff",
+   "prompt_len": 334,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/161",
+   "split": "original",
+   "prompt_len": 333,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/163",
+   "split": "oneoff",
+   "prompt_len": 330,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/163",
+   "split": "original",
+   "prompt_len": 330,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/17",
+   "split": "oneoff",
+   "prompt_len": 408,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/17",
+   "split": "original",
+   "prompt_len": 408,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/20",
+   "split": "oneoff",
+   "prompt_len": 474,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/20",
+   "split": "original",
+   "prompt_len": 474,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/34",
+   "split": "oneoff",
+   "prompt_len": 210,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/34",
+   "split": "original",
+   "prompt_len": 210,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/46",
+   "split": "oneoff",
+   "prompt_len": 299,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/46",
+   "split": "original",
+   "prompt_len": 299,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/48",
+   "split": "oneoff",
+   "prompt_len": 229,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/48",
+   "split": "original",
+   "prompt_len": 229,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/54",
+   "split": "oneoff",
+   "prompt_len": 366,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/54",
+   "split": "original",
+   "prompt_len": 366,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/59",
+   "split": "oneoff",
+   "prompt_len": 215,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/59",
+   "split": "original",
+   "prompt_len": 215,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/62",
+   "split": "oneoff",
+   "prompt_len": 303,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/62",
+   "split": "original",
+   "prompt_len": 303,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/64",
+   "split": "oneoff",
+   "prompt_len": 355,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/64",
+   "split": "original",
+   "prompt_len": 355,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/83",
+   "split": "oneoff",
+   "prompt_len": 242,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/83",
+   "split": "original",
+   "prompt_len": 242,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/84",
+   "split": "oneoff",
+   "prompt_len": 372,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/84",
+   "split": "original",
+   "prompt_len": 372,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/86",
+   "split": "oneoff",
+   "prompt_len": 342,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/86",
+   "split": "original",
+   "prompt_len": 341,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/88",
+   "split": "oneoff",
+   "prompt_len": 563,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/88",
+   "split": "original",
+   "prompt_len": 563,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/89",
+   "split": "oneoff",
+   "prompt_len": 489,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/89",
+   "split": "original",
+   "prompt_len": 489,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/9",
+   "split": "oneoff",
+   "prompt_len": 298,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/9",
+   "split": "original",
+   "prompt_len": 298,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/90",
+   "split": "oneoff",
+   "prompt_len": 346,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/90",
+   "split": "original",
+   "prompt_len": 346,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/95",
+   "split": "oneoff",
+   "prompt_len": 600,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/95",
+   "split": "original",
+   "prompt_len": 600,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/96",
+   "split": "oneoff",
+   "prompt_len": 523,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/96",
+   "split": "original",
+   "prompt_len": 523,
+   "last_token_id": 13
+  }
+ ],
+ "4": [
+  {
+   "task_id": "HumanEval/1",
+   "split": "oneoff",
+   "prompt_len": 340,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/1",
+   "split": "original",
+   "prompt_len": 340,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/101",
+   "split": "oneoff",
+   "prompt_len": 399,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/101",
+   "split": "original",
+   "prompt_len": 397,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/102",
+   "split": "oneoff",
+   "prompt_len": 329,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/102",
+   "split": "original",
+   "prompt_len": 329,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/106",
+   "split": "oneoff",
+   "prompt_len": 280,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/106",
+   "split": "original",
+   "prompt_len": 280,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/108",
+   "split": "oneoff",
+   "prompt_len": 416,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/108",
+   "split": "original",
+   "prompt_len": 416,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/11",
+   "split": "oneoff",
+   "prompt_len": 243,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/11",
+   "split": "original",
+   "prompt_len": 242,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/110",
+   "split": "oneoff",
+   "prompt_len": 510,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/110",
+   "split": "original",
+   "prompt_len": 510,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/116",
+   "split": "oneoff",
+   "prompt_len": 576,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/116",
+   "split": "original",
+   "prompt_len": 576,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/117",
+   "split": "oneoff",
+   "prompt_len": 540,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/117",
+   "split": "original",
+   "prompt_len": 540,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/122",
+   "split": "oneoff",
+   "prompt_len": 412,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/122",
+   "split": "original",
+   "prompt_len": 412,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/125",
+   "split": "oneoff",
+   "prompt_len": 333,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/125",
+   "split": "original",
+   "prompt_len": 333,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/126",
+   "split": "oneoff",
+   "prompt_len": 736,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/126",
+   "split": "original",
+   "prompt_len": 736,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/127",
+   "split": "oneoff",
+   "prompt_len": 515,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/127",
+   "split": "original",
+   "prompt_len": 515,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/128",
+   "split": "oneoff",
+   "prompt_len": 414,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/128",
+   "split": "original",
+   "prompt_len": 414,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/134",
+   "split": "oneoff",
+   "prompt_len": 360,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/134",
+   "split": "original",
+   "prompt_len": 360,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/135",
+   "split": "oneoff",
+   "prompt_len": 283,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/135",
+   "split": "original",
+   "prompt_len": 283,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/138",
+   "split": "oneoff",
+   "prompt_len": 235,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/138",
+   "split": "original",
+   "prompt_len": 235,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/146",
+   "split": "oneoff",
+   "prompt_len": 385,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/146",
+   "split": "original",
+   "prompt_len": 385,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/15",
+   "split": "oneoff",
+   "prompt_len": 222,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/15",
+   "split": "original",
+   "prompt_len": 221,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/154",
+   "split": "oneoff",
+   "prompt_len": 390,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/154",
+   "split": "original",
+   "prompt_len": 390,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/161",
+   "split": "oneoff",
+   "prompt_len": 334,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/161",
+   "split": "original",
+   "prompt_len": 333,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/163",
+   "split": "oneoff",
+   "prompt_len": 330,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/163",
+   "split": "original",
+   "prompt_len": 330,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/17",
+   "split": "oneoff",
+   "prompt_len": 408,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/17",
+   "split": "original",
+   "prompt_len": 408,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/20",
+   "split": "oneoff",
+   "prompt_len": 474,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/20",
+   "split": "original",
+   "prompt_len": 474,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/34",
+   "split": "oneoff",
+   "prompt_len": 210,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/34",
+   "split": "original",
+   "prompt_len": 210,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/46",
+   "split": "oneoff",
+   "prompt_len": 299,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/46",
+   "split": "original",
+   "prompt_len": 299,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/48",
+   "split": "oneoff",
+   "prompt_len": 229,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/48",
+   "split": "original",
+   "prompt_len": 229,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/54",
+   "split": "oneoff",
+   "prompt_len": 366,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/54",
+   "split": "original",
+   "prompt_len": 366,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/59",
+   "split": "oneoff",
+   "prompt_len": 215,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/59",
+   "split": "original",
+   "prompt_len": 215,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/62",
+   "split": "oneoff",
+   "prompt_len": 303,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/62",
+   "split": "original",
+   "prompt_len": 303,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/64",
+   "split": "oneoff",
+   "prompt_len": 355,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/64",
+   "split": "original",
+   "prompt_len": 355,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/83",
+   "split": "oneoff",
+   "prompt_len": 242,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/83",
+   "split": "original",
+   "prompt_len": 242,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/84",
+   "split": "oneoff",
+   "prompt_len": 372,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/84",
+   "split": "original",
+   "prompt_len": 372,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/86",
+   "split": "oneoff",
+   "prompt_len": 342,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/86",
+   "split": "original",
+   "prompt_len": 341,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/88",
+   "split": "oneoff",
+   "prompt_len": 563,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/88",
+   "split": "original",
+   "prompt_len": 563,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/89",
+   "split": "oneoff",
+   "prompt_len": 489,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/89",
+   "split": "original",
+   "prompt_len": 489,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/9",
+   "split": "oneoff",
+   "prompt_len": 298,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/9",
+   "split": "original",
+   "prompt_len": 298,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/90",
+   "split": "oneoff",
+   "prompt_len": 346,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/90",
+   "split": "original",
+   "prompt_len": 346,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/95",
+   "split": "oneoff",
+   "prompt_len": 600,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/95",
+   "split": "original",
+   "prompt_len": 600,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/96",
+   "split": "oneoff",
+   "prompt_len": 523,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/96",
+   "split": "original",
+   "prompt_len": 523,
+   "last_token_id": 13
+  }
+ ],
+ "8": [
+  {
+   "task_id": "HumanEval/1",
+   "split": "oneoff",
+   "prompt_len": 340,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/1",
+   "split": "original",
+   "prompt_len": 340,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/101",
+   "split": "oneoff",
+   "prompt_len": 399,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/101",
+   "split": "original",
+   "prompt_len": 397,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/102",
+   "split": "oneoff",
+   "prompt_len": 329,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/102",
+   "split": "original",
+   "prompt_len": 329,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/106",
+   "split": "oneoff",
+   "prompt_len": 280,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/106",
+   "split": "original",
+   "prompt_len": 280,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/108",
+   "split": "oneoff",
+   "prompt_len": 416,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/108",
+   "split": "original",
+   "prompt_len": 416,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/11",
+   "split": "oneoff",
+   "prompt_len": 243,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/11",
+   "split": "original",
+   "prompt_len": 242,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/110",
+   "split": "oneoff",
+   "prompt_len": 510,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/110",
+   "split": "original",
+   "prompt_len": 510,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/116",
+   "split": "oneoff",
+   "prompt_len": 576,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/116",
+   "split": "original",
+   "prompt_len": 576,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/117",
+   "split": "oneoff",
+   "prompt_len": 540,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/117",
+   "split": "original",
+   "prompt_len": 540,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/122",
+   "split": "oneoff",
+   "prompt_len": 412,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/122",
+   "split": "original",
+   "prompt_len": 412,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/125",
+   "split": "oneoff",
+   "prompt_len": 333,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/125",
+   "split": "original",
+   "prompt_len": 333,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/126",
+   "split": "oneoff",
+   "prompt_len": 736,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/126",
+   "split": "original",
+   "prompt_len": 736,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/127",
+   "split": "oneoff",
+   "prompt_len": 515,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/127",
+   "split": "original",
+   "prompt_len": 515,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/128",
+   "split": "oneoff",
+   "prompt_len": 414,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/128",
+   "split": "original",
+   "prompt_len": 414,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/134",
+   "split": "oneoff",
+   "prompt_len": 360,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/134",
+   "split": "original",
+   "prompt_len": 360,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/135",
+   "split": "oneoff",
+   "prompt_len": 283,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/135",
+   "split": "original",
+   "prompt_len": 283,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/138",
+   "split": "oneoff",
+   "prompt_len": 235,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/138",
+   "split": "original",
+   "prompt_len": 235,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/146",
+   "split": "oneoff",
+   "prompt_len": 385,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/146",
+   "split": "original",
+   "prompt_len": 385,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/15",
+   "split": "oneoff",
+   "prompt_len": 222,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/15",
+   "split": "original",
+   "prompt_len": 221,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/154",
+   "split": "oneoff",
+   "prompt_len": 390,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/154",
+   "split": "original",
+   "prompt_len": 390,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/161",
+   "split": "oneoff",
+   "prompt_len": 334,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/161",
+   "split": "original",
+   "prompt_len": 333,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/163",
+   "split": "oneoff",
+   "prompt_len": 330,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/163",
+   "split": "original",
+   "prompt_len": 330,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/17",
+   "split": "oneoff",
+   "prompt_len": 408,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/17",
+   "split": "original",
+   "prompt_len": 408,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/20",
+   "split": "oneoff",
+   "prompt_len": 474,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/20",
+   "split": "original",
+   "prompt_len": 474,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/34",
+   "split": "oneoff",
+   "prompt_len": 210,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/34",
+   "split": "original",
+   "prompt_len": 210,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/46",
+   "split": "oneoff",
+   "prompt_len": 299,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/46",
+   "split": "original",
+   "prompt_len": 299,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/48",
+   "split": "oneoff",
+   "prompt_len": 229,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/48",
+   "split": "original",
+   "prompt_len": 229,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/54",
+   "split": "oneoff",
+   "prompt_len": 366,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/54",
+   "split": "original",
+   "prompt_len": 366,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/59",
+   "split": "oneoff",
+   "prompt_len": 215,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/59",
+   "split": "original",
+   "prompt_len": 215,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/62",
+   "split": "oneoff",
+   "prompt_len": 303,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/62",
+   "split": "original",
+   "prompt_len": 303,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/64",
+   "split": "oneoff",
+   "prompt_len": 355,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/64",
+   "split": "original",
+   "prompt_len": 355,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/83",
+   "split": "oneoff",
+   "prompt_len": 242,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/83",
+   "split": "original",
+   "prompt_len": 242,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/84",
+   "split": "oneoff",
+   "prompt_len": 372,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/84",
+   "split": "original",
+   "prompt_len": 372,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/86",
+   "split": "oneoff",
+   "prompt_len": 342,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/86",
+   "split": "original",
+   "prompt_len": 341,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/88",
+   "split": "oneoff",
+   "prompt_len": 563,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/88",
+   "split": "original",
+   "prompt_len": 563,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/89",
+   "split": "oneoff",
+   "prompt_len": 489,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/89",
+   "split": "original",
+   "prompt_len": 489,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/9",
+   "split": "oneoff",
+   "prompt_len": 298,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/9",
+   "split": "original",
+   "prompt_len": 298,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/90",
+   "split": "oneoff",
+   "prompt_len": 346,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/90",
+   "split": "original",
+   "prompt_len": 346,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/95",
+   "split": "oneoff",
+   "prompt_len": 600,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/95",
+   "split": "original",
+   "prompt_len": 600,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/96",
+   "split": "oneoff",
+   "prompt_len": 523,
+   "last_token_id": 13
+  },
+  {
+   "task_id": "HumanEval/96",
+   "split": "original",
+   "prompt_len": 523,
+   "last_token_id": 13
+  }
+ ]
+}

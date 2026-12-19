@@ -13,3 +13,5 @@ data/main/acts_pod/main_out/acts/
 data/main/judge_inputs.jsonl
 # follow-up: decoded texts and model caches are rebuilt from committed token IDs
 data/followup/
+# silent pilot: raw last-prompt activations stay local
+data/silent/pod_out/*.npz
