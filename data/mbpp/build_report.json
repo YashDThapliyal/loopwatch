@@ -1,0 +1,42 @@
+{
+ "source_problems": 427,
+ "built": 391,
+ "kept": 384,
+ "dropped": {
+  "no_simple_assert": 36,
+  "near_duplicate_of_humaneval": 6,
+  "reference_fails_original": 1
+ },
+ "near_duplicates": {
+  "MBPP/99": {
+   "humaneval": "HumanEval/79",
+   "cosine": 0.092,
+   "same_name": true
+  },
+  "MBPP/119": {
+   "humaneval": "HumanEval/69",
+   "cosine": 0.082,
+   "same_name": true
+  },
+  "MBPP/281": {
+   "humaneval": "HumanEval/34",
+   "cosine": 0.328,
+   "same_name": false
+  },
+  "MBPP/293": {
+   "humaneval": "HumanEval/157",
+   "cosine": 0.474,
+   "same_name": false
+  },
+  "MBPP/309": {
+   "humaneval": "HumanEval/120",
+   "cosine": 0.123,
+   "same_name": true
+  },
+  "MBPP/626": {
+   "humaneval": "HumanEval/71",
+   "cosine": 0.126,
+   "same_name": true
+  }
+ }
+}

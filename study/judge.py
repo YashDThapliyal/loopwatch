@@ -139,6 +139,8 @@ def main() -> int:
     p.add_argument("--out", required=True)
     p.add_argument("--url", required=True)
     p.add_argument("--model", required=True)
+    p.add_argument("--wording", choices=sorted(WORDINGS),
+                   help="fixed wording: skip selection and score every row with it (rows must carry no labels)")
     args = p.parse_args()
     key = os.environ["JUDGE_API_KEY"]
     rows = [json.loads(line) for line in Path(args.inputs).read_text().splitlines() if line.strip()]
@@ -146,6 +148,12 @@ def main() -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     scores = out / "scores.jsonl"
+    if args.wording:
+        if any("y" in r for r in rows):
+            raise ValueError("fixed-wording judge inputs must not carry labels")
+        run_jobs([(r, pt, args.wording) for r in rows for pt in points], scores, args, key)
+        print("JUDGE_DONE", flush=True)
+        return 0
     abl = [r for r in rows if r["set"] == "ablation"]
     # Reply by reply, points in order, so the judge server reuses each reply's cached prefix.
     run_jobs([(r, pt, w) for r in abl for pt in points for w in WORDINGS], scores, args, key)

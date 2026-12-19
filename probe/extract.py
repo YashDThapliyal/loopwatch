@@ -23,8 +23,12 @@ import torch
 from transformers import AutoTokenizer, DoryForCausalLM
 
 from probe.capture import RECURRENT_SITES, Reducer, capture, mean_logprob
-from probe.positions import MEAN_NAMES, POINT_NAMES, compute_positions, compute_token_positions
-
+from probe.positions import (
+    MEAN_NAMES,
+    POINT_NAMES,
+    compute_positions,
+    compute_token_positions,
+)
 from study.config import TOKEN_POINTS as TOKEN_COUNTS  # MAIN_PLAN.md step 5
 
 MIN_MARGIN = 3.0  # nats per token between saved and shuffled tokens
@@ -61,14 +65,15 @@ def positions_for(row: dict, tok):
     return compute_positions(row["prompt_token_ids"], row["output_token_ids"], decode, *think_ids(tok))
 
 
-def token_positions_for(row: dict, tok):
-    return compute_token_positions(row["prompt_token_ids"], row["output_token_ids"], *think_ids(tok), TOKEN_COUNTS)
+def token_positions_for(row: dict, tok, counts: tuple[int, ...] = TOKEN_COUNTS):
+    return compute_token_positions(row["prompt_token_ids"], row["output_token_ids"], *think_ids(tok), counts)
 
 
-def run_capture(row: dict, tok, model, layout: str = "fractions") -> tuple[Reducer, object]:
+def run_capture(row: dict, tok, model, layout: str = "fractions",
+                counts: tuple[int, ...] = TOKEN_COUNTS) -> tuple[Reducer, object]:
     full = row["prompt_token_ids"] + row["output_token_ids"]
     if layout == "tokens":
-        pos = token_positions_for(row, tok)
+        pos = token_positions_for(row, tok, counts)
         full = full[: pos.forward_len]  # causal: states up to the last point never see later tokens
     else:
         pos = positions_for(row, tok)
@@ -77,17 +82,18 @@ def run_capture(row: dict, tok, model, layout: str = "fractions") -> tuple[Reduc
     return capture(model, ids, row["loops"], reducer), pos
 
 
-def checks(rows: list[dict], tok, model, out: Path, layout: str = "fractions") -> bool:
+def checks(rows: list[dict], tok, model, out: Path, layout: str = "fractions",
+           counts: tuple[int, ...] = TOKEN_COUNTS) -> bool:
     report, ok = {"loop_counts": [], "logprob": []}, True
     for loops in (1, 4):
         chosen = sorted((r for r in rows if r["loops"] == loops),
                         key=lambda r: len(r["prompt_token_ids"]) + len(r["output_token_ids"]))[:2]
         for row in chosen:
-            reducer, _ = run_capture(row, tok, model, layout)
-            counts = {s: reducer.calls.get(s, 0) for s in RECURRENT_SITES}
-            passed = all(c == loops for c in counts.values())
+            reducer, _ = run_capture(row, tok, model, layout, counts)
+            calls = {s: reducer.calls.get(s, 0) for s in RECURRENT_SITES}
+            passed = all(c == loops for c in calls.values())
             ok &= passed
-            report["loop_counts"].append({"key": attempt_key(row), "loops": loops, "calls": counts, "pass": passed})
+            report["loop_counts"].append({"key": attempt_key(row), "loops": loops, "calls": calls, "pass": passed})
             shuffled = list(row["output_token_ids"])
             random.Random(0).shuffle(shuffled)
             real = mean_logprob(model, row["prompt_token_ids"], row["output_token_ids"], loops)
@@ -116,7 +122,8 @@ def position_meta(pos, layout: str) -> dict:
 META_FIELDS = ("run", "loops", "task_id", "attempt", "group", "outcome", "y", "set")
 
 
-def extract(rows: list[dict], tok, model, out: Path, layout: str = "fractions") -> None:
+def extract(rows: list[dict], tok, model, out: Path, layout: str = "fractions",
+            counts: tuple[int, ...] = TOKEN_COUNTS) -> None:
     acts = out / "acts"
     acts.mkdir(parents=True, exist_ok=True)
     for i, row in enumerate(rows):
@@ -124,7 +131,7 @@ def extract(rows: list[dict], tok, model, out: Path, layout: str = "fractions") 
         if (acts / f"{key}.json").exists():
             continue
         t0 = time.time()
-        reducer, pos = run_capture(row, tok, model, layout)
+        reducer, pos = run_capture(row, tok, model, layout, counts)
         arrays = {}
         for site, r in reducer.results.items():
             arrays[f"{site}|points"] = r["points"].numpy().astype(np.float32)
@@ -147,7 +154,12 @@ def main() -> int:
     parser.add_argument("--out", required=True)
     parser.add_argument("--limit", type=int, default=0, help="only the first N attempts (local tests)")
     parser.add_argument("--layout", choices=["fractions", "tokens"], default="fractions")
+    parser.add_argument("--counts", default=",".join(map(str, TOKEN_COUNTS)),
+                        help="reasoning-token points for --layout tokens, e.g. 2000")
     args = parser.parse_args()
+    counts = tuple(int(c) for c in args.counts.split(","))
+    if not counts or any(c <= 0 for c in counts) or list(counts) != sorted(set(counts)):
+        raise SystemExit("--counts must be increasing positive integers")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     tok, model = load(args.model)
@@ -155,8 +167,8 @@ def main() -> int:
     if args.limit:
         rows = [r for r in rows if r["loops"] == 1][: args.limit] + [r for r in rows if r["loops"] == 4][: args.limit]
     if args.mode == "checks":
-        return 0 if checks(rows, tok, model, out, args.layout) else 1
-    extract(rows, tok, model, out, args.layout)
+        return 0 if checks(rows, tok, model, out, args.layout, counts) else 1
+    extract(rows, tok, model, out, args.layout, counts)
     return 0
 
 

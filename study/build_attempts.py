@@ -43,7 +43,7 @@ def has_reasoning(output: list[int], think: tuple[int, int]) -> bool:
     return think[1] in output[start:] and output.index(think[1], start) > start
 
 
-def main_rows(path: str, think: tuple[int, int]) -> list[dict]:
+def main_rows(path: str, think: tuple[int, int], set_name: str = "main") -> list[dict]:
     log = read_eval_log(path)
     loops = int(log.eval.metadata["loops"])
     rows = []
@@ -58,8 +58,8 @@ def main_rows(path: str, think: tuple[int, int]) -> list[dict]:
         if not has_reasoning(response["choices"][0]["token_ids"], think):
             print(f"skipped {sample.id} at {loops} loops: no reasoning before the end marker", flush=True)
             continue
-        rows.append({"set": "main", "key": f"main_loops{loops}__{sample.id.replace('/', '_')}",
-                     "run": f"main/loops{loops}", "loops": loops, "task_id": sample.id, "attempt": 1,
+        rows.append({"set": set_name, "key": f"{set_name}_loops{loops}__{sample.id.replace('/', '_')}",
+                     "run": f"{set_name}/loops{loops}", "loops": loops, "task_id": sample.id, "attempt": 1,
                      "task_text": first_user_text(sample),
                      "prompt_token_ids": response["prompt_token_ids"],
                      "output_token_ids": response["choices"][0]["token_ids"], "finish_reason": finish})
@@ -85,17 +85,25 @@ def ablation_rows() -> list[dict]:
              "task_text": texts[(r["run"], r["task_id"])]} for r in first]
 
 
-def main(patterns: list[str]) -> None:
+def main(argv: list[str]) -> None:
+    """main LOG_GLOB... (ablation + main rows), or --set mbpp --out PATH LOG_GLOB... (mbpp rows only)."""
+    set_name, out = "main", OUT
+    if argv[:1] == ["--set"]:
+        set_name, argv = argv[1], argv[2:]
+        if set_name != "mbpp" or argv[:1] != ["--out"]:
+            raise SystemExit("usage: --set mbpp --out PATH LOG_GLOB...")
+        out, argv = Path(argv[1]), argv[2:]
     think = think_ids()
-    rows = ablation_rows() + [r for p in patterns for path in sorted(glob.glob(p)) for r in main_rows(path, think)]
+    replies = [r for p in argv for path in sorted(glob.glob(p)) for r in main_rows(path, think, set_name)]
+    rows = (ablation_rows() if set_name == "main" else []) + replies
     keys = [r["key"] for r in rows]
     if len(keys) != len(set(keys)):
         raise ValueError("duplicate reply keys")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(OUT, "wt") as f:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(out, "wt") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
-    summary = {s: {l: sum(r["set"] == s and r["loops"] == l for r in rows) for l in (1, 4)} for s in ("ablation", "main")}
+    summary = {s: {l: sum(r["set"] == s and r["loops"] == l for r in rows) for l in (1, 4)} for s in ("ablation", set_name)}
     print(json.dumps(summary))
 
 

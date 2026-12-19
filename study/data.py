@@ -56,7 +56,8 @@ def load_labels(path: Path) -> dict[tuple[int, str], int | None]:
     return {(r["loops"], r["task_id"]): r["y"] for r in rows}
 
 
-def load_replies(acts: Path, attempts: Path, tokenizer_dir: str, labels: dict | None) -> list[Reply]:
+def load_replies(acts: Path, attempts: Path, tokenizer_dir: str, labels: dict | None,
+                 counts: tuple[int, ...] = TOKEN_POINTS) -> list[Reply]:
     """Replies with a label (ablation rows carry theirs; main rows take theirs from `labels`)."""
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(tokenizer_dir)
@@ -65,7 +66,7 @@ def load_replies(acts: Path, attempts: Path, tokenizer_dir: str, labels: dict | 
     replies = []
     for meta_path in sorted(acts.glob("*.json")):
         meta = json.loads(meta_path.read_text())
-        if meta.get("layout") != "tokens" or list(meta["counts"]) != list(TOKEN_POINTS):
+        if meta.get("layout") != "tokens" or list(meta["counts"]) != list(counts):
             raise ValueError(f"{meta_path} was not extracted at the planned token points")
         row = rows[meta["key"]]
         y = row.get("y") if row["set"] == "ablation" else (labels or {}).get((row["loops"], row["task_id"]))

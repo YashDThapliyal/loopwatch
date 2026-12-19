@@ -1,0 +1,20 @@
+{
+ "artifacts": {
+  "frozen.json": "a02174519efc807be58797625c7638cea13188118f5b6bd1b9fa52693cccf642",
+  "input_probe_loops1.npz": "1d769f32af803049762e3c412b8fec2db50556988287ea626b3f67467acdef56",
+  "input_probe_loops4.npz": "a11bc8ee55c11618accc10a388d13c40c6b85e4b039b5f1e932c5b152d262c74",
+  "probe_loops1.npz": "ba23d98b264654552e8e104ccde33b8cc843d79d5ec321cd6c1a92fba1515143",
+  "probe_loops4.npz": "4169f0c2d419fc123c7b96be8f222aef5f731d92207c829cb289e471041ceb7c",
+  "tfidf_loops1.npz": "9c96eb78ff092cb44fdd973680fbc1a9d5b721f4f7f231f8fee8b6df948626db",
+  "tfidf_loops1_terms.json": "e4d1d33bc9afc8437877b2d43d1bbdc353a42fb093ac090225b93b0a6a46c8a3",
+  "tfidf_loops4.npz": "2cb9d4a599e8d79a0abbb6e434167532a25a713f887fc100315b37091ba35ada",
+  "tfidf_loops4_terms.json": "493440d899926595dc7fea1be47feb5a5a4d687bc2bd9ac7dbcae02015d0c59c"
+ },
+ "inputs": {
+  "data/main/attempts.jsonl.gz": "25a8fb0ae912de33da2589ad779cdb04c69c1787510efc832144f4e24bd9e70b",
+  "analysis/main/labels_code_only.jsonl": "f15dfc0fa1c900598f2f4a87edaf01763f7e5b99b2981624d63cadcd3ea1711c",
+  "data/main/acts_pod/main_out/judge/scores.jsonl": "7afc3fa256a906bd8a678a903de86e217d96c66715d12fc46e36b5b5c064950e",
+  "humaneval main activation files (sha256 of sorted name:sha256 lines)": "35406c068d062c44b0bd6d1bc33950418484b893e53f568a6a1e6898839b4bac",
+  "activation file count": 420
+ }
+}
