@@ -36,11 +36,16 @@ def full_instruction(prompt: str) -> str:
     return prompt + " **DO NOT MODIFY THE TESTS.**" + INSTRUCTION_SUFFIX
 
 
-def generate_config(parallel: int, max_tokens: int = MAX_TOKENS) -> GenerateConfig:
+def generate_config(parallel: int, max_tokens: int = MAX_TOKENS, thinking: bool = True) -> GenerateConfig:
     # return_token_ids: vLLM returns prompt_token_ids and output token_ids for exact replay.
+    # thinking=False adds chat_template_kwargs {"enable_thinking": false}: Dory's template then pre-fills an
+    # empty <think></think> (SILENT_PILOT_PLAN.md); the prompt text is unchanged.
     if max_tokens <= 0:
         raise ValueError(f"max_tokens must be positive, got {max_tokens}")
+    extra: dict = {"return_token_ids": True}
+    if not thinking:
+        extra["chat_template_kwargs"] = {"enable_thinking": False}
     return GenerateConfig(
         temperature=TEMPERATURE, top_p=TOP_P, max_tokens=max_tokens, max_connections=parallel,
-        extra_body={"return_token_ids": True},
+        extra_body=extra,
     )

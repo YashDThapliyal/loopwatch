@@ -35,16 +35,17 @@ p.add_argument("--variant", choices=["q5", "bf16"], default="bf16")  # never mix
 p.add_argument("--tasks", default=DEFAULT_TASKS)
 p.add_argument("--log-root", default="logs/humaneval_easy")
 p.add_argument("--manifest", default=None, help="JSON with server-side versions (vLLM, model snapshot, tokenizer)")
+p.add_argument("--no-thinking", action="store_true", help="chat_template_kwargs enable_thinking=false (silent pilot)")
 a = p.parse_args()
 
 manifest = json.loads(Path(a.manifest).read_text()) if a.manifest else {}
 task = easy_humaneval(split=a.split, prompt=PROMPTS[a.prompt], tasks_path=a.tasks, max_attempts=a.attempts,
                       shuffle=not a.no_shuffle, subset=a.subset, max_regenerations=a.regenerations)
-model = get_model(MODEL, config=generate_config(a.parallel, a.max_tokens), client_timeout=CLIENT_TIMEOUT_SECONDS)
+model = get_model(MODEL, config=generate_config(a.parallel, a.max_tokens, thinking=not a.no_thinking), client_timeout=CLIENT_TIMEOUT_SECONDS)
 info = {"loops": a.loops, "split": a.split, "prompt_id": a.prompt, "prompt": PROMPTS[a.prompt],
         "subset": a.subset, "variant": a.variant, "attempts": a.attempts, "tasks": a.tasks,
         "max_tokens": a.max_tokens, "regenerations": a.regenerations, "shuffle": not a.no_shuffle,
-        "start": a.start, "n": a.n, "run_tag": a.run_tag,
+        "start": a.start, "n": a.n, "run_tag": a.run_tag, "thinking": not a.no_thinking, "epochs": a.epochs,
         "model_revision": MODEL_REVISION, "server": manifest}
 limit = (a.start, a.start + a.n) if a.n is not None else None
 subset_dir = "" if a.subset == "all" else f"_{a.subset}"
