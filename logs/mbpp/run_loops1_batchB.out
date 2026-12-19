@@ -1,0 +1,2 @@
+time="2026-12-18T22:38:00-08:00" level=warning msg="No services to build"
+Service default: using local image 'aisiuk/inspect-tool-support'.

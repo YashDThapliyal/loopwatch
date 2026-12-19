@@ -1,0 +1,80 @@
+{
+ "loop_counts": [
+  {
+   "key": "mbpp_loops1__MBPP_568",
+   "loops": 1,
+   "calls": {
+    "rec_mid": 1,
+    "rec_end": 1
+   },
+   "pass": true
+  },
+  {
+   "key": "mbpp_loops1__MBPP_477",
+   "loops": 1,
+   "calls": {
+    "rec_mid": 1,
+    "rec_end": 1
+   },
+   "pass": true
+  },
+  {
+   "key": "mbpp_loops4__MBPP_460",
+   "loops": 4,
+   "calls": {
+    "rec_mid": 4,
+    "rec_end": 4
+   },
+   "pass": true
+  },
+  {
+   "key": "mbpp_loops4__MBPP_477",
+   "loops": 4,
+   "calls": {
+    "rec_mid": 4,
+    "rec_end": 4
+   },
+   "pass": true
+  }
+ ],
+ "logprob": [
+  {
+   "key": "mbpp_loops1__MBPP_568",
+   "loops": 1,
+   "n_tokens": 1231,
+   "saved": -0.35629968465003997,
+   "shuffled": -7.067636076170288,
+   "margin": 6.711336391520248,
+   "pass": true
+  },
+  {
+   "key": "mbpp_loops1__MBPP_477",
+   "loops": 1,
+   "n_tokens": 1274,
+   "saved": -0.5525050380353463,
+   "shuffled": -7.401143168355082,
+   "margin": 6.848638130319736,
+   "pass": true
+  },
+  {
+   "key": "mbpp_loops4__MBPP_460",
+   "loops": 4,
+   "n_tokens": 1310,
+   "saved": -0.5004483055522424,
+   "shuffled": -7.2796945819417935,
+   "margin": 6.779246276389551,
+   "pass": true
+  },
+  {
+   "key": "mbpp_loops4__MBPP_477",
+   "loops": 4,
+   "n_tokens": 2128,
+   "saved": -0.31873689647904013,
+   "shuffled": -7.110083214322427,
+   "margin": 6.791346317843387,
+   "pass": true
+  }
+ ],
+ "pass": true,
+ "min_margin": 3.0
+}
