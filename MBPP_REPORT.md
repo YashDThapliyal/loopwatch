@@ -106,7 +106,7 @@ The change in (judge+probe − judge) from 1 to 4 loops is +0.016 [−0.071, 0.1
 
 - **Call-rewrite regex fixed before review.** The rewrite of the MBPP function name to `candidate` first missed calls written as `name (...)`. It was fixed to `\bname\s*\(` and the tasks were rebuilt. This was before review and before any generation, and the kept set and changed asserts were unaffected.
 - **Near-duplicate rule chosen by me.** The goal did not define near-duplicates. I chose "same function name, or description–docstring TF-IDF cosine ≥ 0.30" before generation and wrote it in the plan.
-- **Batch B was cut to 114 tasks by the planned estimator.** It scales batch A's wall time linearly and turned out conservative: batch B ran faster per task with more requests at once. The real cost was about $2.09, so the dropped 66 tasks might have fit under the cap. Per the plan, they were not added back.
+- **Batch B was cut to 114 tasks by the planned estimator.** It scales batch A's wall time linearly and turned out conservative: batch B ran faster per task with more requests at once. The real cost was about $2.09, so the dropped 66 tasks might have fit under the cap. Per the plan, they were not added back. For the record, the same estimator put all 180 batch B tasks at $4.25, above the $3.20 hard cap itself and not only above the $3.00 working limit. So dropping tasks was required by the goal's rule, and only the number dropped depended on the conservative estimate.
 - **SSH key.** The RunPod account had no SSH keys registered, so the new pod started without one. I added my public key to the pod's `authorized_keys` with exec-pod. Results are unaffected.
 - **Missing manifest file.** The first batch A launch failed at once because the server manifest file did not exist yet. No request was sent. I generated the manifest on the pod, confirmed it is identical to the main run's, and relaunched.
 - **Spend measured from pod time, not the balance drop.** The account balance was topped up during the run, so the planned "balance drop" measure could not be used. Spend comes from pod time, checked against the balance change after the top-up.
@@ -116,6 +116,7 @@ The change in (judge+probe − judge) from 1 to 4 loops is +0.016 [−0.071, 0.1
 - **Pod:** one A40 (Secure Cloud, EU-SE-1, $0.59/hr), id 8ellusn0mdgozz.
 - **Time:** created 04:08:08Z, deleted 07:33:53Z, 3.43 h. That is $2.02 of GPU time, about **$2.09** with disk.
 - **Within the $3.20 hard cap.** A delete timer was set for 09:05:44Z, plus a stopAt of 09:10Z.
+- **Delete timer:** the pod was deleted by hand at 07:33:53Z, before the delete timer (09:05:44Z) would have fired.
 - **Confirmed deleted:** after the delete, get-pod returns 404 and list-pods is empty.
 
 ## Limits
