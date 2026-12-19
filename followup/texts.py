@@ -63,7 +63,10 @@ def build(tokenizer_dir: str = TOKENIZER) -> list[dict]:
             ids = r["output_token_ids"]
             end = ids.index(end_think) if end_think in ids else None
             reasoning_ids = ids[:end] if end is not None else ids
-            dec = lambda t: tok.decode(t, skip_special_tokens=True)
+
+            def dec(t: list[int]) -> str:
+                return tok.decode(t, skip_special_tokens=True)
+
             locked = dataset == "humaneval" or task not in extra
             out.append({"key": r["key"], "dataset": dataset, "loops": loops, "task": task,
                         "outcome": lab["outcome"], "y": lab["y"], "locked": locked, "task_text": r["task_text"],

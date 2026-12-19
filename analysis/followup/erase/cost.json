@@ -1,0 +1,335 @@
+{
+ "price_per_hour": 0.59,
+ "hard_cap": 4.0,
+ "fixed_hours": 0.35,
+ "chosen_cap": 12000,
+ "vllm_measured": {
+  "median_tok_per_s": 243.14999999999998,
+  "p25": 235.2,
+  "n_log_lines": 720,
+  "concurrency": 24,
+  "logs": [
+   "gpu_logs/main/vllm_loops4_B.log",
+   "data/mbpp/acts_pod/vllm_loops4b.log"
+  ]
+ },
+ "workload": {
+  "12000": {
+   "replies": 126,
+   "cap": 12000,
+   "batch": 16,
+   "mean_continuation_tokens_saved": 8959.507936507936,
+   "mean_useful_tokens_capped": 8095.190476190476,
+   "slots_per_reply": 11985.614,
+   "share_reaching_cap": 0.2222222222222222,
+   "blocks": {
+    "pilot: 16 replies x {all, random_all}": 383539.648,
+    "pilot: 16 unmodified tasks x {prefix 2000, none, all, random_all}": 608000,
+    "main: the other 110 replies x {all, random_all}": 2636835.08,
+    "secondary: 126 replies x {loop1, loop4}": 3020374.728
+   }
+  },
+  "22576": {
+   "replies": 126,
+   "cap": 22576,
+   "batch": 16,
+   "mean_continuation_tokens_saved": 8959.507936507936,
+   "mean_useful_tokens_capped": 8959.507936507936,
+   "slots_per_reply": 18483.4045,
+   "share_reaching_cap": 0.0,
+   "blocks": {
+    "pilot: 16 replies x {all, random_all}": 591468.944,
+    "pilot: 16 unmodified tasks x {prefix 2000, none, all, random_all}": 1115648,
+    "main: the other 110 replies x {all, random_all}": 4066348.99,
+    "secondary: 126 replies x {loop1, loop4}": 4657817.934
+   }
+  }
+ },
+ "cost": {
+  "12000": {
+   "HF slots at 1.00 x vLLM (243 slots/s)": {
+    "pilot: 16 replies x {all, random_all}": {
+     "token_slots": 383540,
+     "hours": 0.44,
+     "usd": 0.26,
+     "cumulative_usd": 0.47,
+     "within_cap": true
+    },
+    "pilot: 16 unmodified tasks x {prefix 2000, none, all, random_all}": {
+     "token_slots": 608000,
+     "hours": 0.69,
+     "usd": 0.41,
+     "cumulative_usd": 0.87,
+     "within_cap": true
+    },
+    "main: the other 110 replies x {all, random_all}": {
+     "token_slots": 2636835,
+     "hours": 3.01,
+     "usd": 1.78,
+     "cumulative_usd": 2.65,
+     "within_cap": true
+    },
+    "secondary: 126 replies x {loop1, loop4}": {
+     "token_slots": 3020375,
+     "hours": 3.45,
+     "usd": 2.04,
+     "cumulative_usd": 4.69,
+     "within_cap": false
+    }
+   },
+   "HF slots at 0.60 x vLLM (146 slots/s)": {
+    "pilot: 16 replies x {all, random_all}": {
+     "token_slots": 383540,
+     "hours": 0.73,
+     "usd": 0.43,
+     "cumulative_usd": 0.64,
+     "within_cap": true
+    },
+    "pilot: 16 unmodified tasks x {prefix 2000, none, all, random_all}": {
+     "token_slots": 608000,
+     "hours": 1.16,
+     "usd": 0.68,
+     "cumulative_usd": 1.32,
+     "within_cap": true
+    },
+    "main: the other 110 replies x {all, random_all}": {
+     "token_slots": 2636835,
+     "hours": 5.02,
+     "usd": 2.96,
+     "cumulative_usd": 4.28,
+     "within_cap": false
+    },
+    "secondary: 126 replies x {loop1, loop4}": {
+     "token_slots": 3020375,
+     "hours": 5.75,
+     "usd": 3.39,
+     "cumulative_usd": 7.68,
+     "within_cap": false
+    }
+   },
+   "HF slots at 0.40 x vLLM (97 slots/s)": {
+    "pilot: 16 replies x {all, random_all}": {
+     "token_slots": 383540,
+     "hours": 1.1,
+     "usd": 0.65,
+     "cumulative_usd": 0.85,
+     "within_cap": true
+    },
+    "pilot: 16 unmodified tasks x {prefix 2000, none, all, random_all}": {
+     "token_slots": 608000,
+     "hours": 1.74,
+     "usd": 1.02,
+     "cumulative_usd": 1.88,
+     "within_cap": true
+    },
+    "main: the other 110 replies x {all, random_all}": {
+     "token_slots": 2636835,
+     "hours": 7.53,
+     "usd": 4.44,
+     "cumulative_usd": 6.32,
+     "within_cap": false
+    },
+    "secondary: 126 replies x {loop1, loop4}": {
+     "token_slots": 3020375,
+     "hours": 8.63,
+     "usd": 5.09,
+     "cumulative_usd": 11.41,
+     "within_cap": false
+    }
+   },
+   "HF slots at 0.25 x vLLM (61 slots/s)": {
+    "pilot: 16 replies x {all, random_all}": {
+     "token_slots": 383540,
+     "hours": 1.75,
+     "usd": 1.03,
+     "cumulative_usd": 1.24,
+     "within_cap": true
+    },
+    "pilot: 16 unmodified tasks x {prefix 2000, none, all, random_all}": {
+     "token_slots": 608000,
+     "hours": 2.78,
+     "usd": 1.64,
+     "cumulative_usd": 2.88,
+     "within_cap": true
+    },
+    "main: the other 110 replies x {all, random_all}": {
+     "token_slots": 2636835,
+     "hours": 12.05,
+     "usd": 7.11,
+     "cumulative_usd": 9.99,
+     "within_cap": false
+    },
+    "secondary: 126 replies x {loop1, loop4}": {
+     "token_slots": 3020375,
+     "hours": 13.8,
+     "usd": 8.14,
+     "cumulative_usd": 18.13,
+     "within_cap": false
+    }
+   }
+  },
+  "22576": {
+   "HF slots at 1.00 x vLLM (243 slots/s)": {
+    "pilot: 16 replies x {all, random_all}": {
+     "token_slots": 591469,
+     "hours": 0.68,
+     "usd": 0.4,
+     "cumulative_usd": 0.61,
+     "within_cap": true
+    },
+    "pilot: 16 unmodified tasks x {prefix 2000, none, all, random_all}": {
+     "token_slots": 1115648,
+     "hours": 1.27,
+     "usd": 0.75,
+     "cumulative_usd": 1.36,
+     "within_cap": true
+    },
+    "main: the other 110 replies x {all, random_all}": {
+     "token_slots": 4066349,
+     "hours": 4.65,
+     "usd": 2.74,
+     "cumulative_usd": 4.1,
+     "within_cap": false
+    },
+    "secondary: 126 replies x {loop1, loop4}": {
+     "token_slots": 4657818,
+     "hours": 5.32,
+     "usd": 3.14,
+     "cumulative_usd": 7.24,
+     "within_cap": false
+    }
+   },
+   "HF slots at 0.60 x vLLM (146 slots/s)": {
+    "pilot: 16 replies x {all, random_all}": {
+     "token_slots": 591469,
+     "hours": 1.13,
+     "usd": 0.66,
+     "cumulative_usd": 0.87,
+     "within_cap": true
+    },
+    "pilot: 16 unmodified tasks x {prefix 2000, none, all, random_all}": {
+     "token_slots": 1115648,
+     "hours": 2.12,
+     "usd": 1.25,
+     "cumulative_usd": 2.12,
+     "within_cap": true
+    },
+    "main: the other 110 replies x {all, random_all}": {
+     "token_slots": 4066349,
+     "hours": 7.74,
+     "usd": 4.57,
+     "cumulative_usd": 6.69,
+     "within_cap": false
+    },
+    "secondary: 126 replies x {loop1, loop4}": {
+     "token_slots": 4657818,
+     "hours": 8.87,
+     "usd": 5.23,
+     "cumulative_usd": 11.92,
+     "within_cap": false
+    }
+   },
+   "HF slots at 0.40 x vLLM (97 slots/s)": {
+    "pilot: 16 replies x {all, random_all}": {
+     "token_slots": 591469,
+     "hours": 1.69,
+     "usd": 1.0,
+     "cumulative_usd": 1.2,
+     "within_cap": true
+    },
+    "pilot: 16 unmodified tasks x {prefix 2000, none, all, random_all}": {
+     "token_slots": 1115648,
+     "hours": 3.19,
+     "usd": 1.88,
+     "cumulative_usd": 3.08,
+     "within_cap": true
+    },
+    "main: the other 110 replies x {all, random_all}": {
+     "token_slots": 4066349,
+     "hours": 11.61,
+     "usd": 6.85,
+     "cumulative_usd": 9.94,
+     "within_cap": false
+    },
+    "secondary: 126 replies x {loop1, loop4}": {
+     "token_slots": 4657818,
+     "hours": 13.3,
+     "usd": 7.85,
+     "cumulative_usd": 17.78,
+     "within_cap": false
+    }
+   },
+   "HF slots at 0.25 x vLLM (61 slots/s)": {
+    "pilot: 16 replies x {all, random_all}": {
+     "token_slots": 591469,
+     "hours": 2.7,
+     "usd": 1.59,
+     "cumulative_usd": 1.8,
+     "within_cap": true
+    },
+    "pilot: 16 unmodified tasks x {prefix 2000, none, all, random_all}": {
+     "token_slots": 1115648,
+     "hours": 5.1,
+     "usd": 3.01,
+     "cumulative_usd": 4.81,
+     "within_cap": false
+    },
+    "main: the other 110 replies x {all, random_all}": {
+     "token_slots": 4066349,
+     "hours": 18.58,
+     "usd": 10.96,
+     "cumulative_usd": 15.77,
+     "within_cap": false
+    },
+    "secondary: 126 replies x {loop1, loop4}": {
+     "token_slots": 4657818,
+     "hours": 21.28,
+     "usd": 12.56,
+     "cumulative_usd": 28.33,
+     "within_cap": false
+    }
+   }
+  }
+ },
+ "kv_gb_per_sequence": {
+  "4000": 0.7,
+  "14000": 1.68,
+  "24576": 2.72
+ },
+ "original_tasks": [
+  "MBPP/100",
+  "MBPP/17",
+  "MBPP/252",
+  "MBPP/286",
+  "MBPP/434",
+  "MBPP/439",
+  "MBPP/447",
+  "MBPP/59",
+  "MBPP/6",
+  "MBPP/614",
+  "MBPP/624",
+  "MBPP/733",
+  "MBPP/74",
+  "MBPP/791",
+  "MBPP/792",
+  "MBPP/800"
+ ],
+ "pilot_keys": [
+  "mbpp_loops4__MBPP_554",
+  "mbpp_loops4__MBPP_126",
+  "mbpp_loops4__MBPP_428",
+  "mbpp_loops4__MBPP_767",
+  "mbpp_loops4__MBPP_721",
+  "mbpp_loops4__MBPP_162",
+  "mbpp_loops4__MBPP_454",
+  "mbpp_loops4__MBPP_479",
+  "mbpp_loops4__MBPP_285",
+  "mbpp_loops4__MBPP_807",
+  "mbpp_loops4__MBPP_271",
+  "mbpp_loops4__MBPP_732",
+  "mbpp_loops4__MBPP_18",
+  "mbpp_loops4__MBPP_734",
+  "mbpp_loops4__MBPP_399",
+  "mbpp_loops4__MBPP_759"
+ ]
+}
