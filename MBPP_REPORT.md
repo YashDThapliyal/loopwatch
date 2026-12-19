@@ -153,6 +153,8 @@ The change in (judge+probe − judge) from 1 to 4 loops is +0.016 [−0.071, 0.1
 
 ## Deviations and notes
 
+- **Docker validation records.** The original build saved only totals. On 2026-12-19 I reran the Docker validation (`docker run --network none`) on all 200 kept tasks. All 200 pass: the reference passes every original assert and fails only the changed one. Per-task records are in `analysis/mbpp/docker_validation_kept.jsonl`.
+
 - **Call-rewrite regex fixed before review.** The rewrite of the MBPP function name to `candidate` first missed calls written as `name (...)`. It was fixed to `\bname\s*\(` and the tasks were rebuilt. This was before review and before any generation, and the kept set and changed asserts were unaffected.
 - **Near-duplicate rule chosen by me.** The goal did not define near-duplicates. I chose "same function name, or description–docstring TF-IDF cosine ≥ 0.30" before generation and wrote it in the plan.
 - **Batch B was cut to 114 tasks by the planned estimator.** It scales batch A's wall time linearly and turned out conservative: batch B ran faster per task with more requests at once. The real cost was about $2.09, so the dropped 66 tasks might have fit under the cap. Per the plan, they were not added back. For the record, the same estimator put all 180 batch B tasks at $4.25, above the $3.20 hard cap itself and not only above the $3.00 working limit. So dropping tasks was required by the goal's rule. The goal says to drop until the estimate fits the $3.20 cap, but my plan used $3.00 (the cap minus a $0.20 safety margin). At $3.20 the estimator keeps 124 batch B tasks instead of 114. I ran those 10 extra tasks afterwards, after seeing the 134-task result (see the update section). Both results are supported.
