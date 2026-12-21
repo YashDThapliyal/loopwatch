@@ -28,6 +28,7 @@ from thinking.config import OUT_DIR
 from thinking.design import load_tasks
 from thinking.label import read_raw
 from thinking.prompts import statement
+from thinking.quotes import check_annotations
 
 EXP = Path(OUT_DIR) / "exploratory"
 RAW = Path("data/thinking/raw")
@@ -160,44 +161,11 @@ def summarize_reading(sample: dict, rule_rows: list[dict]) -> dict:
                       "reader_yes_rule_no": sum(a == "yes" and not b for a, b in pairs),
                       "reader_no_rule_yes": sum(a == "no" and bool(b) for a, b in pairs)}
     out["rule_vs_reader"] = agree
-    out["quote_check"] = quote_check(read, key)
-    return out
-
-
-def _best_ratio(seg: str, words: list[str]) -> float:
-    import difflib
-    n = len(seg.split())
-    best = 0.0
-    for i in range(max(1, len(words) - n + 1)):
-        r = difflib.SequenceMatcher(None, seg, " ".join(words[i:i + n])).ratio()
-        best = max(best, r)
-        if best >= 0.999:
-            break
-    return best
-
-
-def quote_check(read: dict, key: dict) -> dict:
-    """Each reader quote, split at its elisions: exact if every segment is in the item file (whitespace- and
-    case-normalised); near-verbatim if every segment matches some window at difflib ratio >= 0.85; else paraphrased."""
     inv = {v: k for k, v in key.items()}
-    files = {p.stem: p for p in (EXP / "reading").glob("chunk*/R*.md")}
-    flat = lambda s: " ".join(s.split()).lower()  # noqa: E731
-    counts = Counter()
-    paraphrased = []
-    for job, ann in sorted(read.items()):
-        text = flat(files[inv[job]].read_text())
-        words = text.split()
-        for kind, q in sorted((ann.get("quotes") or {}).items()):
-            segs = [flat(s).strip(" .\"'\x60") for s in re.split(r"\.\.\.|…", str(q))]
-            segs = [s for s in segs if len(s.split()) >= 3] or [flat(str(q))]
-            if all(s in text for s in segs):
-                counts["exact"] += 1
-            elif all(s in text or _best_ratio(s, words) >= 0.85 for s in segs):
-                counts["near_verbatim"] += 1
-            else:
-                counts["paraphrased"] += 1
-                paraphrased.append(f"{inv[job]}:{kind}")
-    return {**counts, "paraphrased_items": paraphrased}
+    by_id = {r["job_id"]: r for r in read_raw(RAW) if r["job_id"] in read}
+    texts = {inv[j]: (by_id[j]["reasoning_text"] or "") + "\n" + (by_id[j]["code"] or "") for j in read}
+    out["quote_check"] = check_annotations({inv[j]: a for j, a in read.items()}, texts)
+    return out
 
 
 def rule_summary(rule_rows: list[dict]) -> dict:
