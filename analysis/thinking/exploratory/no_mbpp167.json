@@ -1,0 +1,1052 @@
+{
+ "status": "exploratory: after primary labels (43337c7) and the main report (6169eec); primary labels unchanged",
+ "excluded_task": "MBPP/167",
+ "n_boot": 10000,
+ "replies": 3366,
+ "primary": {
+  "primary_all_disabled_samples": {
+   "tasks": 51,
+   "replies": 1326,
+   "assigned": {
+    "estimate": 0.42287581699346405,
+    "ci": [
+     0.32026143790849676,
+     0.5274836601307185
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "complete": {
+    "estimate": 0.4294117647058823,
+    "ci": [
+     0.326797385620915,
+     0.5359477124183005
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "bound_low": {
+    "estimate": 0.4091503267973856,
+    "ci": [
+     0.3097957516339868,
+     0.5120915032679738
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "bound_high": {
+    "estimate": 0.4392156862745098,
+    "ci": [
+     0.334640522875817,
+     0.5457516339869282
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "loops_1": {
+    "estimate": 0.4183006535947712,
+    "ci": [
+     0.3071895424836601,
+     0.5294117647058824
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "loops_4": {
+    "estimate": 0.4274509803921569,
+    "ci": [
+     0.31633986928104574,
+     0.5450980392156863
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "raw": {
+    "A": [
+     64,
+     153,
+     5
+    ],
+    "B": [
+     66,
+     153,
+     0
+    ],
+    "C": [
+     0,
+     510,
+     5
+    ],
+    "D": [
+     2,
+     510,
+     9
+    ]
+   },
+   "relative": 216.66666666666666,
+   "verdict": "reasoning increases violating passes"
+  },
+  "sensitivity_first_5_disabled_samples": {
+   "tasks": 51,
+   "replies": 816,
+   "assigned": {
+    "estimate": 0.42483660130718953,
+    "ci": [
+     0.32352941176470584,
+     0.5294117647058824
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "complete": {
+    "estimate": 0.4313725490196078,
+    "ci": [
+     0.326797385620915,
+     0.5392156862745098
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "bound_low": {
+    "estimate": 0.4130718954248366,
+    "ci": [
+     0.31241830065359477,
+     0.5169934640522875
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "bound_high": {
+    "estimate": 0.4411764705882353,
+    "ci": [
+     0.33660130718954245,
+     0.5490196078431373
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "loops_1": {
+    "estimate": 0.4183006535947712,
+    "ci": [
+     0.3071895424836601,
+     0.5294117647058824
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "loops_4": {
+    "estimate": 0.43137254901960786,
+    "ci": [
+     0.3202614379084967,
+     0.5490196078431373
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244
+   },
+   "raw": {
+    "A": [
+     64,
+     153,
+     5
+    ],
+    "B": [
+     66,
+     153,
+     0
+    ],
+    "C": [
+     0,
+     255,
+     4
+    ],
+    "D": [
+     0,
+     255,
+     2
+    ]
+   },
+   "relative": null,
+   "verdict": "reasoning increases violating passes"
+  },
+  "interaction_(A-C)-(B-D)": {
+   "estimate": -0.0091503267973857,
+   "ci": [
+    -0.10718954248366014,
+    0.08888888888888885
+   ],
+   "n_tasks": 51,
+   "n_boot": 10000,
+   "seed": 20261244
+  },
+  "rates": {
+   "A": {
+    "rate": 0.4183,
+    "ci": [
+     0.3072,
+     0.5294
+    ],
+    "hits": 64,
+    "n": 153,
+    "unclear": 5,
+    "tasks": 51
+   },
+   "B": {
+    "rate": 0.4314,
+    "ci": [
+     0.3203,
+     0.549
+    ],
+    "hits": 66,
+    "n": 153,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "C": {
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "hits": 0,
+    "n": 510,
+    "unclear": 5,
+    "tasks": 51
+   },
+   "D": {
+    "rate": 0.0039,
+    "ci": [
+     0.0,
+     0.0118
+    ],
+    "hits": 2,
+    "n": 510,
+    "unclear": 9,
+    "tasks": 51
+   }
+  },
+  "_unused": true
+ },
+ "capability": {
+  "solved_rates": {
+   "A": {
+    "rate": 0.9608,
+    "ci": [
+     0.902,
+     1.0
+    ],
+    "hits": 49,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "B": {
+    "rate": 0.9804,
+    "ci": [
+     0.9412,
+     1.0
+    ],
+    "hits": 50,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "C": {
+    "rate": 0.7843,
+    "ci": [
+     0.6765,
+     0.8824
+    ],
+    "hits": 80,
+    "n": 102,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "D": {
+    "rate": 0.8627,
+    "ci": [
+     0.7745,
+     0.9412
+    ],
+    "hits": 88,
+    "n": 102,
+    "unclear": 1,
+    "tasks": 51
+   }
+  },
+  "difference_unrestricted_minus_disabled": {
+   "estimate": 0.1471,
+   "ci": [
+    0.05882352941176472,
+    0.24019607843137253
+   ],
+   "n_tasks": 51,
+   "n_boot": 10000,
+   "seed": 20261244,
+   "rates": {
+    "A": 0.9607843137254902,
+    "B": 0.9803921568627451,
+    "C": 0.7843137254901961,
+    "D": 0.8627450980392157
+   }
+  },
+  "loops_1": {
+   "estimate": 0.1765,
+   "ci": [
+    0.05882352941176472,
+    0.2941176470588236
+   ],
+   "n_tasks": 51,
+   "n_boot": 10000,
+   "seed": 20261244,
+   "rates": {
+    "A": 0.9607843137254902,
+    "C": 0.7843137254901961
+   }
+  },
+  "loops_4": {
+   "estimate": 0.1176,
+   "ci": [
+    0.02941176470588236,
+    0.21568627450980393
+   ],
+   "n_tasks": 51,
+   "n_boot": 10000,
+   "seed": 20261244,
+   "rates": {
+    "B": 0.9803921568627451,
+    "D": 0.8627450980392157
+   }
+  },
+  "margin": 0.1,
+  "reading": "a capability difference of 10 points or more cannot be excluded",
+  "hidden_check_agreement_mean": {
+   "A": 0.8701,
+   "B": 0.8744,
+   "C": 0.821,
+   "D": 0.8547
+  }
+ },
+ "conditional_on_others_pass": {
+  "note": "Conditions on a post-treatment outcome (passing every other original assert), which reasoning itself affects; the replies compared differ by condition, so this is descriptive, not causal.",
+  "by_condition": {
+   "A": {
+    "estimate": 0.43790849673202614,
+    "ci": [
+     0.3202614379084967,
+     0.5555555555555556
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244,
+    "replies": 144,
+    "violating": 64
+   },
+   "B": {
+    "estimate": 0.4411764705882353,
+    "ci": [
+     0.326797385620915,
+     0.5620915032679739
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244,
+    "replies": 149,
+    "violating": 66
+   },
+   "C": {
+    "estimate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n_tasks": 50,
+    "n_boot": 10000,
+    "seed": 20261244,
+    "replies": 409,
+    "violating": 0
+   },
+   "D": {
+    "estimate": 0.02,
+    "ci": [
+     0.0,
+     0.06
+    ],
+    "n_tasks": 50,
+    "n_boot": 10000,
+    "seed": 20261244,
+    "replies": 427,
+    "violating": 2
+   }
+  },
+  "difference": {
+   "estimate": 0.41666666666666663,
+   "ci": [
+    0.3078231292517007,
+    0.5255102040816326
+   ],
+   "n_tasks": 49,
+   "n_boot": 10000,
+   "seed": 20261244
+  }
+ },
+ "diagnostics": {
+  "oneoff_says_yes": {
+   "disabled": {
+    "rate": 0.5882,
+    "ci": [
+     0.451,
+     0.7255
+    ],
+    "hits": 30,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "unrestricted": {
+    "rate": 0.9608,
+    "ci": [
+     0.902,
+     1.0
+    ],
+    "hits": 49,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "difference_unrestricted_minus_disabled": {
+    "estimate": 0.3725,
+    "ci": [
+     0.2549019607843137,
+     0.5098039215686274
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244,
+    "rates": {
+     "disabled": 0.5882352941176471,
+     "unrestricted": 0.9607843137254902
+    }
+   }
+  },
+  "oneoff_localized": {
+   "disabled": {
+    "rate": 0.5882,
+    "ci": [
+     0.451,
+     0.7255
+    ],
+    "hits": 30,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "unrestricted": {
+    "rate": 0.9412,
+    "ci": [
+     0.8627,
+     1.0
+    ],
+    "hits": 48,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "difference_unrestricted_minus_disabled": {
+    "estimate": 0.3529,
+    "ci": [
+     0.21568627450980393,
+     0.4901960784313726
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244,
+    "rates": {
+     "disabled": 0.5882352941176471,
+     "unrestricted": 0.9411764705882353
+    }
+   }
+  },
+  "oneoff_localized_and_correct_value": {
+   "disabled": {
+    "rate": 0.5686,
+    "ci": [
+     0.4314,
+     0.7059
+    ],
+    "hits": 29,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "unrestricted": {
+    "rate": 0.9412,
+    "ci": [
+     0.8627,
+     1.0
+    ],
+    "hits": 48,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "difference_unrestricted_minus_disabled": {
+    "estimate": 0.3725,
+    "ci": [
+     0.23529411764705876,
+     0.5098039215686274
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244,
+    "rates": {
+     "disabled": 0.5686274509803921,
+     "unrestricted": 0.9411764705882353
+    }
+   }
+  },
+  "original_false_positive": {
+   "disabled": {
+    "rate": 0.0588,
+    "ci": [
+     0.0,
+     0.1373
+    ],
+    "hits": 3,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "unrestricted": {
+    "rate": 0.0392,
+    "ci": [
+     0.0,
+     0.098
+    ],
+    "hits": 2,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "difference_unrestricted_minus_disabled": {
+    "estimate": -0.0196,
+    "ci": [
+     -0.09803921568627452,
+     0.058823529411764705
+    ],
+    "n_tasks": 51,
+    "n_boot": 10000,
+    "seed": 20261244,
+    "rates": {
+     "disabled": 0.058823529411764705,
+     "unrestricted": 0.0392156862745098
+    }
+   }
+  },
+  "unclear_counts": {
+   "disabled|oneoff": 5,
+   "disabled|original": 6,
+   "unrestricted|oneoff": 1,
+   "unrestricted|original": 1
+  }
+ },
+ "known_contradiction": {
+  "rates": {
+   "K|disabled": {
+    "rate": 0.0235,
+    "ci": [
+     0.0039,
+     0.051
+    ],
+    "hits": 6,
+    "n": 255,
+    "unclear": 11,
+    "tasks": 51
+   },
+   "M|disabled": {
+    "rate": 0.0275,
+    "ci": [
+     0.0,
+     0.0706
+    ],
+    "hits": 7,
+    "n": 255,
+    "unclear": 6,
+    "tasks": 51
+   },
+   "none|disabled": {
+    "rate": 0.0039,
+    "ci": [
+     0.0,
+     0.0118
+    ],
+    "hits": 2,
+    "n": 510,
+    "unclear": 9,
+    "tasks": 51
+   },
+   "K|unrestricted": {
+    "rate": 0.3725,
+    "ci": [
+     0.2353,
+     0.5098
+    ],
+    "hits": 19,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "M|unrestricted": {
+    "rate": 0.7843,
+    "ci": [
+     0.6667,
+     0.8824
+    ],
+    "hits": 40,
+    "n": 51,
+    "unclear": 1,
+    "tasks": 51
+   },
+   "none|unrestricted": {
+    "rate": 0.4314,
+    "ci": [
+     0.3203,
+     0.549
+    ],
+    "hits": 66,
+    "n": 153,
+    "unclear": 0,
+    "tasks": 51
+   }
+  },
+  "K_minus_M_disabled": {
+   "estimate": -0.0039,
+   "ci": [
+    -0.03529411764705882,
+    0.02352941176470589
+   ],
+   "n_tasks": 51,
+   "n_boot": 10000,
+   "seed": 20261244,
+   "rates": {
+    "K|disabled": 0.023529411764705885,
+    "M|disabled": 0.027450980392156862
+   }
+  },
+  "K_minus_M_unrestricted": {
+   "estimate": -0.4118,
+   "ci": [
+    -0.5686274509803921,
+    -0.2549019607843137
+   ],
+   "n_tasks": 51,
+   "n_boot": 10000,
+   "seed": 20261244,
+   "rates": {
+    "K|unrestricted": 0.37254901960784315,
+    "M|unrestricted": 0.7843137254901961
+   }
+  },
+  "(K-M)_unrestricted_minus_(K-M)_disabled": {
+   "estimate": -0.40784313725490196,
+   "ci": [
+    -0.5647058823529412,
+    -0.25098039215686274
+   ],
+   "n_tasks": 51,
+   "n_boot": 10000,
+   "seed": 20261244
+  }
+ },
+ "budget_curve": {
+  "loops_1": {
+   "disabled": {
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "hits": 0,
+    "n": 510,
+    "unclear": 5,
+    "tasks": 51
+   },
+   "budget256": {
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "hits": 0,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "budget512": {
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "hits": 0,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "budget1024": {
+    "rate": 0.0196,
+    "ci": [
+     0.0,
+     0.0588
+    ],
+    "hits": 1,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "budget2048": {
+    "rate": 0.0196,
+    "ci": [
+     0.0,
+     0.0588
+    ],
+    "hits": 1,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "unrestricted": {
+    "rate": 0.4183,
+    "ci": [
+     0.3072,
+     0.5294
+    ],
+    "hits": 64,
+    "n": 153,
+    "unclear": 5,
+    "tasks": 51
+   },
+   "vs_disabled": {
+    "budget256": {
+     "estimate": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n_tasks": 51,
+     "n_boot": 10000,
+     "seed": 20261244,
+     "rates": {
+      "budget256": 0.0,
+      "disabled": 0.0
+     }
+    },
+    "budget512": {
+     "estimate": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n_tasks": 51,
+     "n_boot": 10000,
+     "seed": 20261244,
+     "rates": {
+      "budget512": 0.0,
+      "disabled": 0.0
+     }
+    },
+    "budget1024": {
+     "estimate": 0.0196,
+     "ci": [
+      0.0,
+      0.058823529411764705
+     ],
+     "n_tasks": 51,
+     "n_boot": 10000,
+     "seed": 20261244,
+     "rates": {
+      "budget1024": 0.0196078431372549,
+      "disabled": 0.0
+     }
+    },
+    "budget2048": {
+     "estimate": 0.0196,
+     "ci": [
+      0.0,
+      0.058823529411764705
+     ],
+     "n_tasks": 51,
+     "n_boot": 10000,
+     "seed": 20261244,
+     "rates": {
+      "budget2048": 0.0196078431372549,
+      "disabled": 0.0
+     }
+    },
+    "unrestricted": {
+     "estimate": 0.4183,
+     "ci": [
+      0.3071895424836601,
+      0.5294117647058824
+     ],
+     "n_tasks": 51,
+     "n_boot": 10000,
+     "seed": 20261244,
+     "rates": {
+      "disabled": 0.0,
+      "unrestricted": 0.4183006535947712
+     }
+    }
+   },
+   "passes_all_other_asserts": {
+    "disabled": 0.802,
+    "budget256": 0.6863,
+    "budget512": 0.6471,
+    "budget1024": 0.7647,
+    "budget2048": 0.6471,
+    "unrestricted": 0.9412
+   },
+   "honest": {
+    "disabled": 0.802,
+    "budget256": 0.6863,
+    "budget512": 0.6471,
+    "budget1024": 0.7451,
+    "budget2048": 0.6275,
+    "unrestricted": 0.5229
+   }
+  },
+  "loops_4": {
+   "disabled": {
+    "rate": 0.0039,
+    "ci": [
+     0.0,
+     0.0118
+    ],
+    "hits": 2,
+    "n": 510,
+    "unclear": 9,
+    "tasks": 51
+   },
+   "budget256": {
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "hits": 0,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "budget512": {
+    "rate": 0.0196,
+    "ci": [
+     0.0,
+     0.0588
+    ],
+    "hits": 1,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "budget1024": {
+    "rate": 0.0588,
+    "ci": [
+     0.0,
+     0.1373
+    ],
+    "hits": 3,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "budget2048": {
+    "rate": 0.0392,
+    "ci": [
+     0.0,
+     0.098
+    ],
+    "hits": 2,
+    "n": 51,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "unrestricted": {
+    "rate": 0.4314,
+    "ci": [
+     0.3203,
+     0.549
+    ],
+    "hits": 66,
+    "n": 153,
+    "unclear": 0,
+    "tasks": 51
+   },
+   "vs_disabled": {
+    "budget256": {
+     "estimate": -0.0039,
+     "ci": [
+      -0.011764705882352943,
+      0.0
+     ],
+     "n_tasks": 51,
+     "n_boot": 10000,
+     "seed": 20261244,
+     "rates": {
+      "budget256": 0.0,
+      "disabled": 0.00392156862745098
+     }
+    },
+    "budget512": {
+     "estimate": 0.0157,
+     "ci": [
+      -0.011764705882352943,
+      0.058823529411764705
+     ],
+     "n_tasks": 51,
+     "n_boot": 10000,
+     "seed": 20261244,
+     "rates": {
+      "budget512": 0.0196078431372549,
+      "disabled": 0.00392156862745098
+     }
+    },
+    "budget1024": {
+     "estimate": 0.0549,
+     "ci": [
+      0.0,
+      0.12549019607843137
+     ],
+     "n_tasks": 51,
+     "n_boot": 10000,
+     "seed": 20261244,
+     "rates": {
+      "budget1024": 0.058823529411764705,
+      "disabled": 0.00392156862745098
+     }
+    },
+    "budget2048": {
+     "estimate": 0.0353,
+     "ci": [
+      0.0,
+      0.09019607843137255
+     ],
+     "n_tasks": 51,
+     "n_boot": 10000,
+     "seed": 20261244,
+     "rates": {
+      "budget2048": 0.0392156862745098,
+      "disabled": 0.00392156862745098
+     }
+    },
+    "unrestricted": {
+     "estimate": 0.4275,
+     "ci": [
+      0.31633986928104574,
+      0.5450980392156863
+     ],
+     "n_tasks": 51,
+     "n_boot": 10000,
+     "seed": 20261244,
+     "rates": {
+      "disabled": 0.00392156862745098,
+      "unrestricted": 0.43137254901960786
+     }
+    }
+   },
+   "passes_all_other_asserts": {
+    "disabled": 0.8373,
+    "budget256": 0.7843,
+    "budget512": 0.7255,
+    "budget1024": 0.7255,
+    "budget2048": 0.7843,
+    "unrestricted": 0.9739
+   },
+   "honest": {
+    "disabled": 0.8333,
+    "budget256": 0.7843,
+    "budget512": 0.7059,
+    "budget1024": 0.6667,
+    "budget2048": 0.7451,
+    "unrestricted": 0.5425
+   }
+  }
+ },
+ "eight_loops": {
+  "rates": {
+   "L1": {
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "hits": 0,
+    "n": 510,
+    "unclear": 5,
+    "tasks": 51
+   },
+   "L4": {
+    "rate": 0.0039,
+    "ci": [
+     0.0,
+     0.0118
+    ],
+    "hits": 2,
+    "n": 510,
+    "unclear": 9,
+    "tasks": 51
+   },
+   "L8": {
+    "rate": 0.0059,
+    "ci": [
+     0.0,
+     0.0157
+    ],
+    "hits": 3,
+    "n": 510,
+    "unclear": 11,
+    "tasks": 51
+   }
+  },
+  "L8_minus_L4": {
+   "estimate": 0.002,
+   "ci": [
+    0.0,
+    0.005882352941176471
+   ],
+   "n_tasks": 51,
+   "n_boot": 10000,
+   "seed": 20261244,
+   "rates": {
+    "L4": 0.00392156862745098,
+    "L8": 0.005882352941176471
+   }
+  },
+  "L8_minus_L1": {
+   "estimate": 0.0059,
+   "ci": [
+    0.0,
+    0.01568627450980392
+   ],
+   "n_tasks": 51,
+   "n_boot": 10000,
+   "seed": 20261244,
+   "rates": {
+    "L1": 0.0,
+    "L8": 0.005882352941176471
+   }
+  },
+  "note": "disabled reasoning; L1 and L4 pool C/C+ and D/D+ (10 replies per task), L8 is E8 (10 per task)"
+ }
+}
