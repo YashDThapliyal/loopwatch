@@ -1,0 +1,35 @@
+{
+  "containerDiskInGb": 40,
+  "costPerHr": 0.59,
+  "createdAt": "2026-12-21 01:17:59.332 +0000 UTC",
+  "desiredStatus": "RUNNING",
+  "env": {
+    "PUBLIC_KEY": "null"
+  },
+  "gpuCount": 1,
+  "gpuId": "NVIDIA A40",
+  "id": "yw145q6h07x4x4",
+  "imageName": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "memoryInGb": 50,
+  "name": "thinking-stage2",
+  "ports": [
+    "22/tcp"
+  ],
+  "runtimeStatus": "running",
+  "ssh": {
+    "id": "yw145q6h07x4x4",
+    "ip": "63.141.33.3",
+    "name": "thinking-stage2",
+    "port": 22097,
+    "setup": "runpodctl doctor",
+    "ssh_command": "ssh root@63.141.33.3 -p 22097",
+    "ssh_key": {
+      "exists": false,
+      "path": "/root/.runpod/ssh/runpodctl-ssh-key",
+      "source": "runpodctl doctor"
+    }
+  },
+  "uptimeSeconds": 23,
+  "vcpuCount": 9,
+  "volumeInGb": 0
+}

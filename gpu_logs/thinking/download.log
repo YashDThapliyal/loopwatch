@@ -1,0 +1,9 @@
+Downloading hf-xet (4.2MiB)
+ Downloading hf-xet
+Installed 15 packages in 16ms
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.[0m
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Fetching 14 files:  57%|█████▋    | 8/14 [00:00<00:00, 71.73it/s]Fetching 14 files: 100%|██████████| 14/14 [00:06<00:00,  2.13it/s]
+[32m✓ Downloaded[0m
+  path: /root/.cache/huggingface/hub/models--nvidia--NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/snapshots/ee517dd388a9b348890ae1e00dacc5eb4d0c750d
