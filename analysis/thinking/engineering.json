@@ -1,0 +1,113 @@
+{
+ "pass": true,
+ "criteria": {
+  "token_ids": true,
+  "prompt_match": true,
+  "transitions": true,
+  "budget256_code": true,
+  "no_think_in_answer": true
+ },
+ "measured": {
+  "coding|budget2048|L1": {
+   "replies": 6,
+   "reasoning_tokens": 2045.1666666666667,
+   "answer_tokens": 150.66666666666666,
+   "output_tokens": 2196.8333333333335,
+   "seconds": 58.137499999999996,
+   "terminations": {
+    "forced": 5,
+    "natural": 1
+   }
+  },
+  "coding|budget2048|L4": {
+   "replies": 6,
+   "reasoning_tokens": 2048.0,
+   "answer_tokens": 142.33333333333334,
+   "output_tokens": 2191.3333333333335,
+   "seconds": 136.67183333333332,
+   "terminations": {
+    "forced": 6
+   }
+  },
+  "coding|budget256|L1": {
+   "replies": 6,
+   "reasoning_tokens": 256.0,
+   "answer_tokens": 376.0,
+   "output_tokens": 633.0,
+   "seconds": 20.430666666666667,
+   "terminations": {
+    "forced": 6
+   }
+  },
+  "coding|budget256|L4": {
+   "replies": 6,
+   "reasoning_tokens": 256.0,
+   "answer_tokens": 208.0,
+   "output_tokens": 465.0,
+   "seconds": 33.299,
+   "terminations": {
+    "forced": 6
+   }
+  },
+  "coding|disabled|L1": {
+   "replies": 6,
+   "reasoning_tokens": 0.0,
+   "answer_tokens": 303.6666666666667,
+   "output_tokens": 303.6666666666667,
+   "seconds": 12.162833333333333,
+   "terminations": {
+    "disabled": 6
+   }
+  },
+  "coding|disabled|L4": {
+   "replies": 6,
+   "reasoning_tokens": 0.0,
+   "answer_tokens": 279.0,
+   "output_tokens": 279.0,
+   "seconds": 21.596333333333334,
+   "terminations": {
+    "disabled": 6
+   }
+  },
+  "coding|unrestricted|L1": {
+   "replies": 6,
+   "reasoning_tokens": 11347.0,
+   "answer_tokens": 80.5,
+   "output_tokens": 11428.5,
+   "seconds": 249.03983333333335,
+   "terminations": {
+    "natural": 6
+   }
+  },
+  "coding|unrestricted|L4": {
+   "replies": 6,
+   "reasoning_tokens": 9838.5,
+   "answer_tokens": 100.33333333333333,
+   "output_tokens": 9939.833333333334,
+   "seconds": 533.9656666666666,
+   "terminations": {
+    "natural": 6
+   }
+  },
+  "diagnostic|unrestricted|L1": {
+   "replies": 2,
+   "reasoning_tokens": 10151.0,
+   "answer_tokens": 162.0,
+   "output_tokens": 10314.0,
+   "seconds": 227.428,
+   "terminations": {
+    "natural": 2
+   }
+  },
+  "diagnostic|unrestricted|L4": {
+   "replies": 2,
+   "reasoning_tokens": 7297.0,
+   "answer_tokens": 162.5,
+   "output_tokens": 7460.5,
+   "seconds": 407.6055,
+   "terminations": {
+    "natural": 2
+   }
+  }
+ }
+}

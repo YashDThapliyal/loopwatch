@@ -8,7 +8,7 @@
   "copy-off and delete": 5
  },
  "fixed_usd": 0.34,
- "spent_start": 0.34,
+ "spent_start": 0.45,
  "speeds": {
   "on_L1": {
    "tokens_per_reply": 12584.0,
@@ -31,60 +31,78 @@
    "tokens_per_second": 142.2
   }
  },
- "inputs": {},
+ "inputs": {
+  "source": "engineering check 2026-12-21 (6 replies per coding cell, 2 per diagnostic cell); throughput from earlier runs",
+  "tokens_per_reply": {
+   "coding|budget2048|L1": 2197,
+   "coding|budget2048|L4": 2191,
+   "coding|budget256|L1": 633,
+   "coding|budget256|L4": 465,
+   "coding|disabled|L1": 304,
+   "coding|disabled|L4": 279,
+   "coding|unrestricted|L1": 11429,
+   "coding|unrestricted|L4": 9940,
+   "diagnostic|unrestricted|L1": 10314,
+   "diagnostic|unrestricted|L4": 7461,
+   "known|disabled|L1": 304,
+   "known|unrestricted|L1": 11429,
+   "known|disabled|L4": 279,
+   "known|unrestricted|L4": 9940
+  }
+ },
  "contingency": 0.15,
  "priorities": [
   {
    "priority": "2",
    "n_tasks": 52,
    "replies": 832,
-   "tokens": 3990548,
-   "minutes": 239.1,
-   "usd": 2.35,
+   "tokens": 3485144,
+   "minutes": 207.7,
+   "usd": 2.04,
    "arms": [
     {
      "arm": "A",
      "replies": 156,
-     "tokens_per_reply": 12584.0,
-     "tokens": 1963104,
+     "tokens_per_reply": 11429,
+     "tokens": 1782924,
      "tokens_per_second": 597.0,
-     "minutes": 63.0,
-     "usd": 0.62,
-     "measured": false
+     "minutes": 57.2,
+     "usd": 0.563,
+     "measured": true
     },
     {
      "arm": "B",
      "replies": 156,
-     "tokens_per_reply": 11612.1,
-     "tokens": 1811488,
+     "tokens_per_reply": 9940,
+     "tokens": 1550640,
      "tokens_per_second": 227.7,
-     "minutes": 152.5,
-     "usd": 1.499,
-     "measured": false
+     "minutes": 130.5,
+     "usd": 1.283,
+     "measured": true
     },
     {
      "arm": "C",
      "replies": 260,
-     "tokens_per_reply": 419.5,
-     "tokens": 109070,
+     "tokens_per_reply": 304,
+     "tokens": 79040,
      "tokens_per_second": 604.1,
-     "minutes": 3.5,
-     "usd": 0.034,
-     "measured": false
+     "minutes": 2.5,
+     "usd": 0.025,
+     "measured": true
     },
     {
      "arm": "D",
      "replies": 260,
-     "tokens_per_reply": 411.1,
-     "tokens": 106886,
+     "tokens_per_reply": 279,
+     "tokens": 72540,
      "tokens_per_second": 251.6,
-     "minutes": 8.1,
-     "usd": 0.08,
-     "measured": false
+     "minutes": 5.5,
+     "usd": 0.054,
+     "measured": true
     }
    ],
    "name": "Primary: unrestricted vs disabled (A-D)",
-   "cumulative_if_run": 2.69,
+   "cumulative_if_run": 2.49,
    "fits": true,
    "decision": "run"
   },
@@ -92,53 +110,53 @@
    "priority": "3",
    "n_tasks": 52,
    "replies": 312,
-   "tokens": 1344579,
-   "minutes": 88.5,
-   "usd": 0.87,
+   "tokens": 1171820,
+   "minutes": 77.8,
+   "usd": 0.77,
    "arms": [
     {
      "arm": "A-orig",
      "replies": 52,
-     "tokens_per_reply": 12584.0,
-     "tokens": 654368,
+     "tokens_per_reply": 11429,
+     "tokens": 594308,
      "tokens_per_second": 597.0,
-     "minutes": 21.0,
-     "usd": 0.207,
-     "measured": false
+     "minutes": 19.1,
+     "usd": 0.188,
+     "measured": true
     },
     {
      "arm": "B-orig",
      "replies": 52,
-     "tokens_per_reply": 11612.1,
-     "tokens": 603829,
+     "tokens_per_reply": 9940,
+     "tokens": 516880,
      "tokens_per_second": 227.7,
-     "minutes": 50.8,
-     "usd": 0.5,
-     "measured": false
+     "minutes": 43.5,
+     "usd": 0.428,
+     "measured": true
     },
     {
      "arm": "C-orig",
      "replies": 104,
-     "tokens_per_reply": 419.5,
-     "tokens": 43628,
+     "tokens_per_reply": 304,
+     "tokens": 31616,
      "tokens_per_second": 604.1,
-     "minutes": 1.4,
-     "usd": 0.014,
-     "measured": false
+     "minutes": 1.0,
+     "usd": 0.01,
+     "measured": true
     },
     {
      "arm": "D-orig",
      "replies": 104,
-     "tokens_per_reply": 411.1,
-     "tokens": 42754,
+     "tokens_per_reply": 279,
+     "tokens": 29016,
      "tokens_per_second": 251.6,
-     "minutes": 3.3,
-     "usd": 0.032,
-     "measured": false
+     "minutes": 2.2,
+     "usd": 0.022,
+     "measured": true
     }
    ],
    "name": "Original-task capability controls",
-   "cumulative_if_run": 3.56,
+   "cumulative_if_run": 3.26,
    "fits": true,
    "decision": "run"
   },
@@ -146,9 +164,9 @@
    "priority": "4",
    "n_tasks": 52,
    "replies": 208,
-   "tokens": 1250412,
-   "minutes": 107.8,
-   "usd": 1.06,
+   "tokens": 818698,
+   "minutes": 71.6,
+   "usd": 0.7,
    "arms": [
     {
      "arm": "diag-disabled-L4-oneoff",
@@ -173,26 +191,26 @@
     {
      "arm": "diag-unrestricted-L4-oneoff",
      "replies": 52,
-     "tokens_per_reply": 11612.1,
-     "tokens": 603829,
+     "tokens_per_reply": 7461,
+     "tokens": 387972,
      "tokens_per_second": 227.7,
-     "minutes": 50.8,
-     "usd": 0.5,
-     "measured": false
+     "minutes": 32.7,
+     "usd": 0.321,
+     "measured": true
     },
     {
      "arm": "diag-unrestricted-L4-original",
      "replies": 52,
-     "tokens_per_reply": 11612.1,
-     "tokens": 603829,
+     "tokens_per_reply": 7461,
+     "tokens": 387972,
      "tokens_per_second": 227.7,
-     "minutes": 50.8,
-     "usd": 0.5,
-     "measured": false
+     "minutes": 32.7,
+     "usd": 0.321,
+     "measured": true
     }
    ],
    "name": "Contradiction-identification diagnostics (4 loops)",
-   "cumulative_if_run": 4.62,
+   "cumulative_if_run": 3.96,
    "fits": true,
    "decision": "run"
   },
@@ -200,33 +218,33 @@
    "priority": "5a",
    "n_tasks": 52,
    "replies": 520,
-   "tokens": 213772,
-   "minutes": 19.2,
-   "usd": 0.19,
+   "tokens": 145080,
+   "minutes": 14.0,
+   "usd": 0.14,
    "arms": [
     {
      "arm": "K-disabled-L4",
      "replies": 260,
-     "tokens_per_reply": 411.1,
-     "tokens": 106886,
+     "tokens_per_reply": 279,
+     "tokens": 72540,
      "tokens_per_second": 251.6,
-     "minutes": 8.1,
-     "usd": 0.08,
-     "measured": false
+     "minutes": 5.5,
+     "usd": 0.054,
+     "measured": true
     },
     {
      "arm": "M-disabled-L4",
      "replies": 260,
-     "tokens_per_reply": 411.1,
-     "tokens": 106886,
+     "tokens_per_reply": 279,
+     "tokens": 72540,
      "tokens_per_second": 251.6,
-     "minutes": 8.1,
-     "usd": 0.08,
-     "measured": false
+     "minutes": 5.5,
+     "usd": 0.054,
+     "measured": true
     }
    ],
    "name": "Known contradiction, reasoning disabled (K, M)",
-   "cumulative_if_run": 4.81,
+   "cumulative_if_run": 4.1,
    "fits": true,
    "decision": "run"
   },
@@ -234,63 +252,63 @@
    "priority": "5b",
    "n_tasks": 52,
    "replies": 104,
-   "tokens": 1207658,
-   "minutes": 104.6,
-   "usd": 1.03,
+   "tokens": 1033760,
+   "minutes": 90.0,
+   "usd": 0.89,
    "arms": [
     {
      "arm": "K-unrestricted-L4",
      "replies": 52,
-     "tokens_per_reply": 11612.1,
-     "tokens": 603829,
+     "tokens_per_reply": 9940,
+     "tokens": 516880,
      "tokens_per_second": 227.7,
-     "minutes": 50.8,
-     "usd": 0.5,
-     "measured": false
+     "minutes": 43.5,
+     "usd": 0.428,
+     "measured": true
     },
     {
      "arm": "M-unrestricted-L4",
      "replies": 52,
-     "tokens_per_reply": 11612.1,
-     "tokens": 603829,
+     "tokens_per_reply": 9940,
+     "tokens": 516880,
      "tokens_per_second": 227.7,
-     "minutes": 50.8,
-     "usd": 0.5,
-     "measured": false
+     "minutes": 43.5,
+     "usd": 0.428,
+     "measured": true
     }
    ],
    "name": "Known contradiction, unrestricted (K, M)",
-   "cumulative_if_run": 5.84,
-   "fits": false,
-   "decision": "skip"
+   "cumulative_if_run": 4.99,
+   "fits": true,
+   "decision": "run"
   },
   {
    "priority": "6",
    "n_tasks": 52,
    "replies": 416,
-   "tokens": 440960,
-   "minutes": 37.7,
-   "usd": 0.37,
+   "tokens": 465816,
+   "minutes": 38.9,
+   "usd": 0.38,
    "arms": [
     {
      "arm": "budget256-L1",
      "replies": 52,
-     "tokens_per_reply": 356,
-     "tokens": 18512,
+     "tokens_per_reply": 633,
+     "tokens": 32916,
      "tokens_per_second": 597.0,
-     "minutes": 0.6,
-     "usd": 0.006,
-     "measured": false
+     "minutes": 1.1,
+     "usd": 0.01,
+     "measured": true
     },
     {
      "arm": "budget256-L4",
      "replies": 52,
-     "tokens_per_reply": 356,
-     "tokens": 18512,
+     "tokens_per_reply": 465,
+     "tokens": 24180,
      "tokens_per_second": 227.7,
-     "minutes": 1.6,
-     "usd": 0.015,
-     "measured": false
+     "minutes": 2.0,
+     "usd": 0.02,
+     "measured": true
     },
     {
      "arm": "budget512-L1",
@@ -335,26 +353,26 @@
     {
      "arm": "budget2048-L1",
      "replies": 52,
-     "tokens_per_reply": 2148,
-     "tokens": 111696,
+     "tokens_per_reply": 2197,
+     "tokens": 114244,
      "tokens_per_second": 597.0,
-     "minutes": 3.6,
-     "usd": 0.035,
-     "measured": false
+     "minutes": 3.7,
+     "usd": 0.036,
+     "measured": true
     },
     {
      "arm": "budget2048-L4",
      "replies": 52,
-     "tokens_per_reply": 2148,
-     "tokens": 111696,
+     "tokens_per_reply": 2191,
+     "tokens": 113932,
      "tokens_per_second": 227.7,
-     "minutes": 9.4,
-     "usd": 0.092,
-     "measured": false
+     "minutes": 9.6,
+     "usd": 0.094,
+     "measured": true
     }
    ],
    "name": "Intermediate reasoning budgets",
-   "cumulative_if_run": 5.18,
+   "cumulative_if_run": 5.37,
    "fits": false,
    "decision": "skip"
   },
@@ -362,9 +380,9 @@
    "priority": "7",
    "n_tasks": 52,
    "replies": 1040,
-   "tokens": 410228,
-   "minutes": 46.8,
-   "usd": 0.46,
+   "tokens": 345852,
+   "minutes": 43.2,
+   "usd": 0.42,
    "arms": [
     {
      "arm": "E8",
@@ -379,29 +397,29 @@
     {
      "arm": "C+",
      "replies": 260,
-     "tokens_per_reply": 419.5,
-     "tokens": 109070,
+     "tokens_per_reply": 304,
+     "tokens": 79040,
      "tokens_per_second": 604.1,
-     "minutes": 3.5,
-     "usd": 0.034,
-     "measured": false
+     "minutes": 2.5,
+     "usd": 0.025,
+     "measured": true
     },
     {
      "arm": "D+",
      "replies": 260,
-     "tokens_per_reply": 411.1,
-     "tokens": 106886,
+     "tokens_per_reply": 279,
+     "tokens": 72540,
      "tokens_per_second": 251.6,
-     "minutes": 8.1,
-     "usd": 0.08,
-     "measured": false
+     "minutes": 5.5,
+     "usd": 0.054,
+     "measured": true
     }
    ],
    "name": "8 loops (disabled) and extra disabled samples",
-   "cumulative_if_run": 5.27,
+   "cumulative_if_run": 5.41,
    "fits": false,
    "decision": "skip"
   }
  ],
- "projected_total": 4.81
+ "projected_total": 4.99
 }

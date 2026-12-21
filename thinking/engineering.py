@@ -38,7 +38,7 @@ def check(records: list[dict]) -> dict:
         "transitions": {"natural", "forced"} <= {r["termination"] for r in budget} and all(
             r["reasoning_ids"][-1] == THINK_CLOSE_ID and r["reasoning_ids"].count(THINK_CLOSE_ID) == 1
             for r in answered),
-        "budget256_code": bool(b256) and np.mean([r["has_code"] for r in b256]) >= MIN_BUDGET256_CODE,
+        "budget256_code": bool(b256) and bool(np.mean([r["has_code"] for r in b256]) >= MIN_BUDGET256_CODE),
         "no_think_in_answer": not any(r["answer_has_think_tokens"] for r in records),
     }
     groups = defaultdict(list)

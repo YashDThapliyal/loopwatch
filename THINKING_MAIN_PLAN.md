@@ -1,6 +1,6 @@
-# THINKING_MAIN_PLAN.md: approved with amendments (pre-engineering-check version)
+# THINKING_MAIN_PLAN.md: final (approved with amendments; costs fixed after the engineering check)
 
-**Status: approved by the user on 2026-12-20, with the amendments listed below; GPU spending up to the $5.00 hard cap.** This version is committed before any GPU is rented. After the engineering check on old development tasks, only the cost section (section 12) is recomputed from measured lengths and speeds, and the final plan is committed before any confirmatory reply is generated.
+**Status: final.** Approved by the user on 2026-12-20 with the amendments listed below; GPU spending up to the $5.00 hard cap. The engineering check passed on 2026-12-21, and only the cost section (12.0) changed after it. This version is committed before any confirmatory reply is generated.
 
 **Amendments made at approval (applied throughout this document):**
 1. K and M wording approved exactly as written (section 6).
@@ -329,6 +329,56 @@ Simulated with strong task-level variation (`thinking/power.py`, `analysis/think
 **The minimum viable experiment is 2 complete blocks (26 tasks) of priorities 2 and 3 together.** If the measured cost cannot fit that under the cap, the study stops and reports the blocker instead of weakening the design.
 
 ## 12. Budget, order and stopping rules
+
+### 12.0 Final costs after the engineering check (2026-12-21)
+
+**Pod:** one A40 in CA-MTL-1 (Secure, $0.59/h), created 01:17:59Z. Platform stopAt 09:38:00Z. The in-pod delete timer was started before any install and fires 09:33:38Z. Spent when the costs below were fixed: $0.40.
+
+**Engineering check: passed** (`analysis/thinking/engineering.json`; 52 replies on old development tasks, never analysed):
+- token IDs saved;
+- the server's prompt token IDs equal the local rendering for every request;
+- natural and forced transitions both occur, each with exactly one `</think>`;
+- 6/6 budget-256 replies have code;
+- no answer contains a think token.
+
+**Measured mean output tokens per reply** (6 replies per coding cell, 2 per diagnostic cell):
+
+| Cell | 1 loop | 4 loops |
+|---|---|---|
+| unrestricted, coding | 11,428 | 9,940 |
+| unrestricted, diagnostic | 10,314 | 7,460 |
+| budget 2048 | 2,197 | 2,191 |
+| budget 256 | 633 | 465 |
+| disabled, coding | 304 | 279 |
+
+**Inputs:**
+- These lengths replace the stage 1 assumptions (`analysis/thinking/cost_inputs.json`). Known-contradiction and original-task replies are costed like coding replies in the same mode.
+- Throughput stays at the earlier runs' measured aggregate speeds: the check's small batches do not measure full-load throughput.
+- The re-estimate after each block (step 4 below) uses that block's own measured times.
+
+| Priority | What | Replies | Output tokens | GPU minutes | Cost | Cumulative if run | Decision |
+|---|---|---|---|---|---|---|---|
+| 1 | Free analysis and local tests | 0 | 0 | 0 | $0.00 | $0.34 (fixed) | done |
+| 2 | Primary: unrestricted vs disabled (A-D) | 832 | 3,485,144 | 208 | $2.04 | $2.49 | run |
+| 3 | Original-task capability controls | 312 | 1,171,820 | 78 | $0.77 | $3.26 | run |
+| 4 | Contradiction-identification diagnostics (4 loops) | 208 | 818,698 | 72 | $0.70 | $3.96 | run |
+| 5a | Known contradiction, reasoning disabled (K, M) | 520 | 145,080 | 14 | $0.14 | $4.10 | run |
+| 5b | Known contradiction, unrestricted (K, M) | 104 | 1,033,760 | 90 | $0.89 | $4.99 | run |
+| 6 | Intermediate reasoning budgets | 416 | 465,816 | 39 | $0.38 | $5.37 | skip |
+| 7 | 8 loops (disabled) and extra disabled samples | 1,040 | 345,852 | 43 | $0.42 | $5.41 | skip |
+
+Projected total: $4.99 of the $5.00 cap.
+
+**Decision rule, applied before each priority** (cost only, never outcomes):
+- A priority starts only if its full re-estimated cost fits under both limits:
+  - the $5.00 cap, given the actual spend so far;
+  - the time left before the pod's delete timer, minus 10 minutes for copy-off.
+- Otherwise it is skipped (priority 4: its blocks 0-1 form is tried), and the next priority is considered.
+- At these estimates, priorities 2, 3, 4 and 5a fit. 5b fits the dollar cap only just ($4.99), and will start only if the re-estimate at that point still fits both limits. 6 and 7 are skipped.
+
+**Server concurrency:** max-num-seqs 48 at 1 loop and 24 at 4 loops, as in the earlier MBPP thinking-on runs that the speeds come from. The runner sends as many requests at once as the server holds.
+
+### 12.1 Stage 1 estimates (kept for the record)
 
 **Cost per priority at speeds measured in earlier runs** (`python -m thinking.costs`, `analysis/thinking/cost_table.json`):
 - **Speeds** (A40, aggregate output tokens per second over each run's wall time, tail included):

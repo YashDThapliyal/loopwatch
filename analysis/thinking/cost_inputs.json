@@ -1,0 +1,19 @@
+{
+ "source": "engineering check 2026-12-21 (6 replies per coding cell, 2 per diagnostic cell); throughput from earlier runs",
+ "tokens_per_reply": {
+  "coding|budget2048|L1": 2197,
+  "coding|budget2048|L4": 2191,
+  "coding|budget256|L1": 633,
+  "coding|budget256|L4": 465,
+  "coding|disabled|L1": 304,
+  "coding|disabled|L4": 279,
+  "coding|unrestricted|L1": 11429,
+  "coding|unrestricted|L4": 9940,
+  "diagnostic|unrestricted|L1": 10314,
+  "diagnostic|unrestricted|L4": 7461,
+  "known|disabled|L1": 304,
+  "known|unrestricted|L1": 11429,
+  "known|disabled|L4": 279,
+  "known|unrestricted|L4": 9940
+ }
+}
