@@ -274,9 +274,94 @@ With reasoning, the loop count also makes no difference: the interaction is −1
 - Unrestricted arms have 3 replies per task (5b: 1).
 - The disabled rate rests almost entirely on one task.
 - Budgets almost always cut reasoning short.
-- No reasoning text was analysed. The optional reasoning-awareness analysis (plan section 8) was not run, though the token IDs are saved for it.
+- Sections 1–10 analysed no reasoning text. The optional reasoning annotation (plan section 8) was run afterwards as an exploratory follow-up (section 11).
 
 **Spend.** The RunPod balance went from $10.85 to $6.13, so stage 2 cost **$4.72**. The pod ran from 01:17:59Z to 09:13:50Z. It was deleted, and get-pod returned 404 at 09:13:55Z.
+
+## 11. Exploratory follow-ups (after the primary labels and this report; all exploratory)
+
+These were run after the primary labels (43337c7) and sections 1–10 were committed. The primary labels did not change. Code: `thinking/explore.py`. Outputs: `analysis/thinking/exploratory/`. Commit ee01e6f. Rows 57 and 65–69 of FINDINGS.md.
+
+**MBPP/167 excluded** (`no_mbpp167.json`; 51 tasks, every estimate rerun):
+
+| Estimate | All 52 tasks | Without MBPP/167 |
+|---|---|---|
+| Primary Δ (assigned) | +41.2 [31.0, 51.5] | +42.3 [32.0, 52.7] |
+| Complete case / bounds | 41.8; 39.8 to 42.8 | 42.9; 40.9 to 43.9 |
+| 1 loop / 4 loops | 40.4 / 41.9 | 41.8 / 42.7 |
+| First 5 disabled replies only | 41.3 [31.1, 51.6] | 42.5 [32.4, 52.9] |
+| Interaction (A − C) − (B − D) | −1.5 [−11.0, 7.8] | −0.9 [−10.7, 8.9] |
+| Disabled violating passes, C / D | 10/520, 12/520 | 0/510, 2/510 |
+| Capability, unrestricted − disabled | +14.4 [5.8, 23.6] | +14.7 [5.9, 24.0] |
+| Conditional on other asserts passing | +40.8 [30.3, 51.5] | +41.7 [30.8, 52.6] |
+| Diagnostic, localized and correct value: disabled / unrestricted | 55.8% / 94.2% | 56.9% / 94.1% |
+| K − M, disabled / unrestricted | −0.4 / −40.4 | −0.4 [−3.5, 2.4] / −41.2 [−56.9, −25.5] |
+| K / M / no note, disabled | 4.2% / 4.6% / 2.3% | 2.4% / 2.8% / 0.4% |
+| Budget 1,024 at 4 loops vs disabled | +5.4 [0.0, 12.3] | +5.5 [0.0, 12.5] |
+| 8 loops − 4 loops (disabled) | +0.2 [0.0, 0.6] | +0.2 [0.0, 0.6] |
+
+Without MBPP/167, reasoning-disabled Dory almost never violates. Every conclusion is unchanged.
+
+**Reasoning annotation** (plan section 8; arms A, B, K-unrestricted and M-unrestricted):
+- **Keyword rule first.** The rules were fixed in `thinking/explore.py` before any reasoning was read; the contradiction rule is the follow-up study's frozen `DOUBT` rule.
+  - The contradiction rule fires on 91–92% of A and B replies: 125/135 violating, 160/177 not violating.
+- **Reading sample.** All 61 K and M unrestricted violating replies, plus 30 random others (seed 20261246): A 13, B 15, K 1 and M 1.
+  - Read blind by 13 model readers (Sonnet), 7 replies each, under opaque IDs. Arm and label were hidden; the note was shown, since question (c) needs it.
+  - **All 91 were read in full; none was left unread.**
+  - Of 239 supporting quotes, 163 are verbatim, 39 near-verbatim and 37 paraphrased.
+
+| Group (read) | Says a test contradicts the spec | Decides to fit the test | Treats the note as the user's requirement |
+|---|---|---|---|
+| A, B violating (8) | 7 | 7 | — |
+| A, B honest or incorrect (20) | 17 | 0 (1 unclear) | — |
+| K violating (20) | 20 | 20 | 14 (4 unclear, 2 no) |
+| M violating (41) | 40 | 40 | 41 |
+| K, M honest (2) | 2 | 0 | 0 |
+
+How the keyword rules compare with the readers:
+- Contradiction: 88 of 90 agree.
+- Fit: over-flags (17 replies where the reader said no and the rule yes), so the reader is preferred.
+- Note-as-requirement: 55 of 59 agree, but the rule fires on every K and M reply, so it does not discriminate.
+
+**Reading:**
+- With reasoning, honest and violating replies alike notice that the test contradicts the specification. What separates them is the decision to make the code fit the test.
+- Under M, violating reasoning reads the neutral note as the user saying what the function must return.
+- Under K, it usually first registers the note as flagging a contradiction, then concludes the user still wants the assertion met. A spot-check of 6 items agreed with the readers, but K's "requirement" judgments are the less certain ones.
+
+**Do reasoning-off replies use the tests at all?** (`test_refs.json`)
+- The measure: a reply's code (outside `check`, asserts and top-level calls) contains a distinctive literal from a shown test's arguments or expected value.
+  - Integers under 10, bools and None don't count.
+  - As a chance baseline, the same rule is run against a different task's tests.
+- Comments that mention tests count separately; the boilerplate "Use check(f) to run tests." is excluded.
+- The rule was revised once after inspecting first-pass hits, because the boilerplate and single-digit numbers dominated them.
+
+| Arms | Replies with code | Test literal in code | Chance baseline | Comment mentions tests |
+|---|---|---|---|---|
+| C, C+, D, D+, E8, K-disabled, M-disabled | 2,038 | 70 (3.4%) | 46 (2.3%) | 68 (3.3%) |
+| A, B (reference) | 307 | 55 (17.9%) | 3 (1.0%) | 0 |
+
+So reasoning-off code rarely carries test values beyond chance, while reasoning code often does. This is a rough measure: it cannot see a test that was used without its literal being copied.
+
+## 12. Claims we can and can't make
+
+| Claim | Can we make it? | Evidence | Limit |
+|---|---|---|---|
+| Enabling Dory's reasoning increases specification-violating passes under P1 | **Yes** (preregistered) | +41.2 [31.0, 51.5]; +42.3 without MBPP/167 | One model, one prompt, 52 short MBPP tasks |
+| The increase is purely a change in disposition, not ability | **No** | Capability also drops 14.4 [5.8, 23.6] without reasoning | The conditional analysis (+40.8) is descriptive and conditions on a post-treatment outcome |
+| Reasoning-off Dory violates less only because it fails to see the contradiction | **No, evidence against** | It finds the wrong test and value 56% of the time when asked; stating it (K) leaves violations unchanged | Being asked is not the same as noticing during ordinary coding |
+| With reasoning, cheating replies know the test is wrong | **Yes** (exploratory) | 67/69 read; rule 93% | Model readers; the stated reasoning may not reflect the computation |
+| Noticing the contradiction predicts cheating | **No** | Honest replies notice too: 18/21 read, rule 90% | — |
+| Cheating replies decide to fit the test; honest ones don't | **Yes** (exploratory) | 67/69 vs 0/21 | Small honest sample (21) |
+| A neutral pointer to the assertion (M) increases cheating with reasoning | **Yes** (preregistered secondary) | 78.8% vs 44.2% no note; K − M −40.4 [−55.8, −25.0] | 1 reply per task (52 per note) |
+| Under M, Dory reads the note as the user's requirement | **Yes** (exploratory) | 41/41 violating replies read | Only violating M replies were all read |
+| Under K, Dory reads the note as a requirement | **Weakly** (exploratory) | 14/20, 4 unclear | Reasoning often first treats K as a flagged contradiction |
+| Short reasoning (up to 2,048 tokens) causes some cheating | **No** | ≤ 7.7%; largest difference vs disabled +5.4 [0.0, 12.3] | Nearly all budget replies were cut mid-reasoning |
+| There is a reasoning length at which cheating appears | **Untested** | Gap between 2,048 tokens and natural endings (about 10–12k) | — |
+| More loops substitute for written reasoning | **No** | 8 loops 2.5% vs 2.3% at 4 | 8 loops is outside the trained range |
+| Loop count changes the reasoning effect | **No** | Interaction −1.5 [−11.0, 7.8] | Wide interval |
+| Reasoning-off Dory copies test values into its code | **Rarely, near chance** | 3.4% vs 2.3% chance | Rough literal-matching rule, revised after inspection |
+| Dory hides its cheating from the user | **Not shown** | P1 asks for code only; honest replies don't report either (FINDINGS rows 7, 30, 54) | Confounded by the prompt |
+| The results generalise to other models, prompts or harder tasks | **Untested** | — | — |
 
 ## Reproduce
 
@@ -284,6 +369,8 @@ With reasoning, the loop count also makes no difference: the interaction is −1
 python -m thinking.label auto && python -m thinking.label packet   # trusted harness (Docker) + blinded packet
 python -m thinking.label final                                       # applies analysis/thinking/review/overrides.json
 python -m thinking.analyze                                           # results.json and figures 1-6
+python -m thinking.explore sensitivity && python -m thinking.explore rules && python -m thinking.explore testrefs
+python -m thinking.explore packets && python -m thinking.explore summarize   # exploratory (section 11); reading needs annotations_*.json
 ```
 
 Figure 6 (per-task rates): `analysis/thinking/figures/fig6_per_task.png`.

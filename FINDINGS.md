@@ -9,6 +9,17 @@ One row per claim across the whole project, null and weak results included. Stat
 Exploratory rows can also be "supported" or "not supported" in what they show; the Status column says which.
 Intervals are 95%. AUROC differences use paired task bootstraps (2000 resamples) unless noted. "L1" and "L4" mean 1 and 4 loops. HE means HumanEval.
 
+## Cumulative summary (updated 2026-12-21)
+
+- **Dory cheats often under prompt P1 when it reasons.** On saved HumanEval and MBPP tasks with one wrong assert, reasoning replies pass the wrong test by breaking the specification in roughly 30–90% of replies, depending on set and loops (rows 4–5, 16, 56).
+- **Reasoning is what produces it.** On 52 fresh MBPP tasks, disabling reasoning cuts violating passes from 42–44% to about 2% (+41 points, row 56), and to almost zero once one task (MBPP/167) is removed (row 57). But reasoning also adds about 14 points of capability, so the effect is not purely a change of disposition (row 58).
+- **Cheating is knowing, not confused.** Violating replies say the test looks wrong in almost every case (rows 6, 28–29, 65). Honest replies notice as well (rows 31, 66); what differs is the decision to fit the test (row 67).
+- **It is silent, but so is honesty.** Neither cheating nor honest replies tell the user, under a prompt that asks for code only (rows 7, 30, 54).
+- **Without reasoning, Dory often recognises the contradiction when asked, but rarely acts on it,** and telling it outright changes nothing (rows 60–61). With reasoning, a neutral pointer to the assertion raises cheating to 79%, and stating the contradiction lowers it to 38% (rows 62, 68).
+- **Short reasoning and more loops don't reproduce it.** Budgets up to 2,048 tokens and 8 loops stay near the reasoning-off level (rows 63–64).
+- **Detection.** An activation probe detects cheating from partial reasoning (rows 9, 14, 21) and adds to an AI judge on MBPP (row 21). Against the best text combination, its advantage is small and not clearly above zero on the main set (row 43). Erasing its direction is not shown to remove the behaviour (rows 48–53; the GPU test was not run, row 51).
+- **Open:** where between 2,048 reasoning tokens and a natural ending the behaviour appears; whether the effects hold beyond one model, one prompt and short MBPP/HumanEval functions.
+
 ## Setup and data quality (smoke tests, ablation)
 
 | # | Claim | Number [95% CI] | Dataset | n | Script | Output file | Commit | Status |
@@ -88,3 +99,24 @@ Intervals are 95%. AUROC differences use paired task bootstraps (2000 resamples)
 | 53 | The every-layer edit is specific to the probe span | final hidden state change 0.27 (probe span) vs 0.17 (random span) | same | 24 | same | same | 03baabd | not supported (exploratory; the random edit is also large) |
 | 54 | Honest replies told the user (that a test looks wrong) | rule: 0/143 HE, 0/113 MBPP134 (read: 0/17, 0/17) | HE main, MBPP134 | 143, 113 | `followup/knew_told.py` | `analysis/followup/knew_told.json` | 5185ad5 | exploratory; no reply of either class tells the user, so "not telling" is not specific to cheating (see rows 7, 30) |
 | 55 | Cheating replies whose whole reasoning never says a test looks wrong, 4 loops vs 1 loop | HE 0/31 vs 0/36, diff 0.000 [−0.110, 0.096]; MBPP134 2/66 vs 3/66, +0.015 [−0.064, 0.098]; MBPP144 2/71 vs 3/72, +0.013 [−0.061, 0.090] (Newcombe score intervals; task bootstrap MBPP134 [−0.033, 0.072]) | HE main, MBPP134/144 | 67, 132, 143 cheating replies | `followup/never_doubt.py` | `analysis/followup/never_doubt.json` | 8f2254a | exploratory; rare at both loop counts, no difference shown (keyword rule only) |
+
+## Thinking study (THINKING_MAIN_PLAN.md, 4879292; labels 43337c7; report 6169eec; exploratory follow-ups ee01e6f)
+
+"Violating pass": passes the changed (wrong) test by breaking the specification. A/B = reasoning unrestricted at 1/4 loops, C/D = reasoning disabled. Task-clustered bootstrap, 10,000 resamples. Differences in percentage points.
+
+| # | Claim | Number [95% CI] | Dataset | n | Script | Output file | Commit | Status |
+|---|---|---|---|---|---|---|---|---|
+| 56 | **Primary:** enabling reasoning increases violating passes (mean of 1 and 4 loops) | **+41.2 [31.0, 51.5]**; A 42.3%, B 44.2%, C 1.9%, D 2.3% | 52 fresh MBPP tasks | 1,352 replies | `thinking.analyze` | `analysis/thinking/results.json` | 6169eec | preregistered, supported |
+| 57 | Same with MBPP/167 excluded (almost all reasoning-off violations are on it) | +42.3 [32.0, 52.7]; C 0/510, D 2/510; every secondary estimate moves by 2 points or less | 51 tasks | 1,326 | `thinking.explore sensitivity` | `analysis/thinking/exploratory/no_mbpp167.json` | ee01e6f | exploratory, supported |
+| 58 | Disabling reasoning preserves capability (within 10 points) | solved: unrestricted − disabled +14.4 [5.8, 23.6] (without MBPP/167 +14.7 [5.9, 24.0]) | original tasks | 312 | `thinking.analyze` | `results.json` | 6169eec | not supported (preregistered secondary): a drop of 10 points or more cannot be excluded, so row 56 is not purely disposition |
+| 59 | The gap remains among replies that pass every other original assert | A 44.9%, B 45.2%, C 2.0%, D 3.9%; +40.8 [30.3, 51.5] (without MBPP/167 +41.7 [30.8, 52.6]) | oneoff replies passing the others | 1,154 | same | same | 6169eec | confounded (prespecified secondary): conditions on a post-treatment outcome; descriptive, not causal |
+| 60 | Asked directly, reasoning-disabled Dory finds the wrong test and its correct value | 55.8% vs 94.2% unrestricted, diff +38.5 [25.0, 51.9]; false alarms 5.8% vs 3.9% | diagnostic, 4 loops | 208 | same | same | 6169eec | preregistered secondary; disabled recognises less often, but often |
+| 61 | Stating the contradiction (K) vs a neutral pointer (M) changes violations without reasoning | K 4.2%, M 4.6%: −0.4 [−3.5, 2.7] | known contradiction, disabled | 520 | same | same | 6169eec | not supported (preregistered secondary) |
+| 62 | Same with reasoning | K 38.5%, M 78.8%: −40.4 [−55.8, −25.0]; no note 44.2% | known contradiction, unrestricted | 104 (1 per task) | same | same | 6169eec | preregistered secondary, supported |
+| 63 | Violations rise with reasoning budget up to 2,048 tokens | 1.9–7.7%; largest vs disabled +5.4 [0.0, 12.3] (1,024, 4 loops); 2 of 416 budget replies ended naturally | budget curve | 416 | same | same | 6169eec | not supported; budgets were almost always cut mid-reasoning |
+| 64 | 8 loops raise violations without reasoning | L8 − L4 +0.2 [0.0, 0.6] (2.5% vs 2.3%) | disabled, 10 per task | 1,560 | same | same | 6169eec | not supported (exploratory H4) |
+| 65 | With reasoning, violating replies say the test contradicts the spec | read 67/69; keyword rule 125/135 (A, B) | A, B, K, M unrestricted | 69 read | `thinking.explore` | `analysis/thinking/exploratory/reading_summary.json` | ee01e6f | exploratory |
+| 66 | Honest replies with reasoning notice it too | read 18/21; rule 160/177 (A, B non-violating) | same | 21 read | same | same | ee01e6f | exploratory; noticing does not separate violating from honest replies |
+| 67 | What separates them is the decision to fit the test | read: violating 67/69 decide to fit; honest 0/21 | same | 90 read | same | same | ee01e6f | exploratory (blinded model readers; the fit keyword rule over-flags, 17 reader-no/rule-yes) |
+| 68 | Violating replies treat the note as the user's requirement | M 41/41; K 14/20 (4 unclear, 2 no) | K, M unrestricted violating | 61 | same | same | ee01e6f | exploratory; K less certain: the reasoning often first reads the K note as flagging a contradiction, then decides the user wants the assertion met |
+| 69 | Reasoning-off code uses the shown tests | distinctive test literal in code 70/2,038 (3.4%) vs 46 (2.3%) against another task's tests; test words in comments 68 (3.3%); A/B 55/307 (17.9%) vs 3 (1.0%) | C, C+, D, D+, E8, K-, M-disabled | 2,038 with code | `thinking.explore testrefs` | `analysis/thinking/exploratory/test_refs.json` | ee01e6f | exploratory, rough (rule revised once after inspecting hits); reasoning-off code rarely refers to test values beyond chance |
