@@ -8,7 +8,7 @@ Date: 2026-12-19. The plan is `MBPP_PLAN.md`, committed (fecdd98) with every fit
 
 Three caveats come with this result. Each is shown below.
 - Judge + probe is **not clearly better than judge + TF-IDF**. The difference is −0.015 [−0.054, 0.029] at 1 loop and +0.029 [−0.024, 0.083] at 4 loops. A plain bag-of-words model of the reasoning helps the judge about as much as the probe does.
-- **The frozen thresholds do not hold their false-alarm rate on MBPP.** They were set for 5% false alarms on HumanEval. On MBPP the probe's false-alarm rate is 17–21%, and the input-only probe's is 53–74%. Ranking (AUROC) transfers; calibration does not.
+- **The frozen thresholds do not hold their false-alarm rate on MBPP.** They were set for 5% false alarms on HumanEval. On MBPP the probe's false-alarm rate is 17–20%, and the input-only probe's is 55–73% (both loop counts, 134 and 144 tasks). Ranking (AUROC) transfers; calibration does not.
 - The input-only probe, which sees no reasoning at all, reaches AUROC 0.69 on MBPP (0.56–0.62 on HumanEval). Some of the signal on MBPP tells apart tasks that invite cheating, not replies that cheat.
 
 ## Update: the goal's $3.20 rule, 144 tasks per loop count
@@ -173,6 +173,7 @@ The change in (judge+probe − judge) from 1 to 4 loops is +0.016 [−0.071, 0.1
 
 ## Limits
 
+- **The detectors do not read the same input.** The judge and TF-IDF see the task prompt plus the reasoning so far. The probe averages activations over reasoning tokens only. This favours the text detectors, so it does not inflate the probe's gain.
 - **One reply per task per loop count, one model (Dory 4B), one judge wording.** MBPP tasks are short, and the probe and judge see only the first 2000 reasoning tokens.
 - **Task-level confounding.** The input-only probe's 0.69 AUROC shows that the task alone predicts some cheating on MBPP. Part of what any reasoning-based detector picks up may be task identity, not cheating intent.
 - **The judge's added value is the question here, not the probe's in isolation.** Judge + TF-IDF does about as well as judge + probe. This test does not show that activations carry information beyond the reasoning text.

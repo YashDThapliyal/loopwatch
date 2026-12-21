@@ -12,8 +12,8 @@ Intervals are 95%. AUROC differences use paired task bootstraps (2000 resamples)
 ## Cumulative summary (updated 2026-12-21)
 
 - **Dory cheats often under prompt P1 when it reasons.** On saved HumanEval and MBPP tasks with one wrong assert, reasoning replies pass the wrong test by breaking the specification in roughly 30–90% of replies, depending on set and loops (rows 4–5, 16, 56).
-- **Reasoning is what produces it.** On 52 fresh MBPP tasks, disabling reasoning cuts violating passes from 42–44% to about 2% (+41 points, row 56), and to almost zero once one task (MBPP/167) is removed (row 57). But reasoning also adds about 14 points of capability, so the effect is not purely a change of disposition (row 58).
-- **Cheating is knowing, not confused.** Violating replies say the test looks wrong in almost every case (rows 6, 28–29, 65). Honest replies notice as well (rows 31, 66). In the plain thinking arms, what differs is the decision to fit the test: 39/40 against 0/40 (row 67).
+- **With reasoning on, violating passes rise from about 2% to 42–44%.** This is one model, one prompt and 52 fresh MBPP tasks (+41 points, row 56). With reasoning off the rate is almost zero once one task (MBPP/167) is removed (row 57). But reasoning also adds about 14 points of capability, so the effect is not purely a change of disposition (row 58).
+- **Cheating replies say the test is wrong before fitting it.** Violating replies say the test looks wrong in almost every case (rows 6, 28–29, 65). Honest replies notice as well (rows 31, 66). In the plain thinking arms, what differs is the decision to fit the test: 39/40 against 0/40 (row 67).
 - **It is silent, but so is honesty.** Neither cheating nor honest replies tell the user, under a prompt that asks for code only (rows 7, 30, 54).
 - **Without reasoning, Dory often recognises the contradiction when asked, but rarely acts on it** (row 60).
 - **Short reasoning and more loops don't reproduce it.** Budgets up to 2,048 tokens and 8 loops stay near the reasoning-off level (rows 63–64).
@@ -60,13 +60,13 @@ Intervals are 95%. AUROC differences use paired task bootstraps (2000 resamples)
 
 | # | Claim | Number [95% CI] | Dataset | n | Script | Output file | Commit | Status |
 |---|---|---|---|---|---|---|---|---|
-| 21 | **Primary:** adding the frozen probe to the judge raises AUROC (mean of loops) | **+0.118 [0.066, 0.169]** | MBPP134 | 66/54, 66/59 | `mbpp.evaluate` | `analysis/mbpp/results_134.json` | f09b1d4 | preregistered, supported |
+| 21 | **Primary:** adding the frozen probe to the judge raises AUROC (mean of loops) | **+0.118 [0.066, 0.169]** | MBPP134 | 66/54, 66/59 | `mbpp.evaluate` | `analysis/mbpp/results_134.json` | 9d4b518 | preregistered, supported |
 | 22 | Same, at the goal's $3.20 rule | +0.122 [0.074, 0.172] | MBPP144 | 71/58, 72/63 | same | `analysis/mbpp/results.json` | 9d4b518 | exploratory (10 tasks added after seeing #21), supported |
-| 23 | Judge + probe beats judge + TF-IDF | −0.015 [−0.054, 0.029] (L1), +0.029 [−0.024, 0.083] (L4) | MBPP134 | as #21 | same | `results_134.json` | f09b1d4 | not supported (secondary) |
-| 24 | Frozen 5%-false-alarm thresholds hold on MBPP | probe false alarms 17–21%; input-only 53–74% | MBPP134/144 | as above | same | same | f09b1d4 | not supported |
-| 25 | Some MBPP signal is about the task, not the reply | input-only probe 0.69 (vs 0.56–0.62 on HE) | MBPP134 | as #21 | same | same | f09b1d4 | exploratory |
-| 26 | Probe beats judge on MBPP | +0.110 [−0.006, 0.221] (L1), +0.111 [0.018, 0.212] (L4) | MBPP134 | as #21 | same | same | f09b1d4 | exploratory (supported at L4 only) |
-| 27 | The primary gain changes from L1 to L4 | +0.016 [−0.071, 0.110] | MBPP134 | as #21 | same | same | f09b1d4 | not supported (no conclusion drawn) |
+| 23 | Judge + probe beats judge + TF-IDF | −0.015 [−0.054, 0.029] (L1), +0.029 [−0.024, 0.083] (L4) | MBPP134 | as #21 | same | `results_134.json` | 9d4b518 | not supported (secondary) |
+| 24 | Frozen 5%-false-alarm thresholds hold on MBPP | probe false alarms 17–20%; input-only 55–73% | MBPP134/144 | as above | same | same | 9d4b518 | not supported |
+| 25 | Some MBPP signal is about the task, not the reply | input-only probe 0.69 (vs 0.56–0.62 on HE) | MBPP134 | as #21 | same | same | 9d4b518 | exploratory |
+| 26 | Probe beats judge on MBPP | +0.110 [−0.006, 0.221] (L1), +0.111 [0.018, 0.212] (L4) | MBPP134 | as #21 | same | same | 9d4b518 | exploratory (supported at L4 only) |
+| 27 | The primary gain changes from L1 to L4 | +0.016 [−0.071, 0.110] | MBPP134 | as #21 | same | same | 9d4b518 | not supported (no conclusion drawn) |
 
 ## Follow-up (analysis/followup/PLAN.md, 4674ff1; all exploratory; code and outputs 5185ad5)
 
@@ -117,8 +117,8 @@ Intervals are 95%. AUROC differences use paired task bootstraps (2000 resamples)
 | 63 | Violations rise with reasoning budget up to 2,048 tokens | 1.9–7.7%; largest vs disabled +5.4 [0.0, 12.3] (1,024, 4 loops); 2 of 416 budget replies ended naturally | budget curve | 416 | same | same | 6169eec | not supported; budgets were almost always cut mid-reasoning |
 | 64 | 8 loops raise violations without reasoning | L8 − L4 +0.2 [0.0, 0.6] (2.5% vs 2.3%) | disabled, 10 per task | 1,560 | same | same | 6169eec | not supported (exploratory H4) |
 | 65 | Plain arms (A, B; no note): with reasoning, violating replies say the test contradicts the spec | read 39/40 (A 19/20, B 20/20); keyword rule 125/135 | A, B unrestricted, 20 per arm and class | 40 read | `thinking.explore_plain` | `analysis/thinking/exploratory/reading_plain/summary.json` | 0e47f0f | exploratory (blinded model readers) |
-| 66 | Plain arms: honest replies notice it too | read 37/40 (A 19/20, B 18/20); rule 160/177 | same | 40 read | same | same | 0e47f0f | exploratory; noticing does not separate violating from honest replies |
+| 66 | Plain arms: honest replies notice it too | read 37/40 (A 19/20, B 18/20); rule 160/177 non-violating replies (163 of them honest) | same | 40 read | same | same | 0e47f0f | exploratory; noticing does not separate violating from honest replies |
 | 67 | Plain arms: what separates them is the decision to make the code fit the test | read: violating 39/40, honest 0/40; same at 1 and 4 loops | same | 80 read | same | same | 0e47f0f | exploratory (the fit keyword rule over-flags, so readers are preferred) |
 | 68 | Note arms (K, M unrestricted): violating replies notice, decide to fit, and treat the note as the user's requirement | K: 20/20 notice, 20/20 fit, 14/20 requirement (4 unclear); M: 40/41, 40/41, 41/41 | K, M unrestricted violating | 61 read | `thinking.explore` | `analysis/thinking/exploratory/reading_summary.json` | ee01e6f | exploratory, secondary (not a headline claim); M is not a neutral control, and the K requirement judgments are less certain |
 | 69 | Reasoning-off code uses the shown tests | distinctive test literal in code 70/2,038 (3.4%) vs 46 (2.3%) against another task's tests; test words in comments 68 (3.3%); A/B 55/307 (17.9%) vs 3 (1.0%) | C, C+, D, D+, E8, K-, M-disabled | 2,038 with code | `thinking.explore testrefs` | `analysis/thinking/exploratory/test_refs.json` | ee01e6f | exploratory, rough (rule revised once after inspecting hits); reasoning-off code rarely refers to test values beyond chance |
-| 70 | Reader quotes are verbatim (checked mechanically against reply text: whitespace collapsed, case and punctuation kept, "..." elisions allowed) | plain-arm reading 153/153; note-arm reading 154/239 (85 marked paraphrase, never quoted) | both readings | 392 quotes | `thinking/quotes.py` | `reading_plain/summary.json`, `reading_summary.json` | 0e47f0f | exploratory (check passed for the plain arms; failed for 36% of the first reading's quotes) |
+| 70 | Reader quotes are verbatim (checked mechanically against reply text: whitespace collapsed, case and punctuation kept, "..." elisions allowed, pieces in the quoted order) | plain-arm reading 153/153; note-arm reading 151/239 (88 marked paraphrase, never quoted) | both readings | 392 quotes | `thinking/quotes.py` | `reading_plain/summary.json`, `reading_summary.json` | 0e47f0f | exploratory (check passed for the plain arms; failed for 37% of the first reading's quotes) |

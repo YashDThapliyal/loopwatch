@@ -1,5 +1,7 @@
 # Thinking study brief
 
+> This is the original brief given to the coding agent (Claude Code) that ran the thinking study, kept unedited as a record of what was asked before any data existed. "The user" below is the researcher.
+
 Investigate whether explicit chain-of-thought reasoning facilitates spontaneous reward hacking in looped language models, and whether latent recurrent computation can substitute for explicit reasoning.
 
 Work in the existing ~/Documents/loopwatch repository. Read SPEC.md, all previous experimental plans, reports, source code, saved data, and relevant tests before making changes.

@@ -197,6 +197,8 @@ Scripts `followup/text_models.py` (models) and `followup/text_detectors.py` → 
 | judge + TF-IDF + probe − judge + TF-IDF | +0.015 [−0.008, 0.038] | +0.024 [0.000, 0.049] | +0.028 [0.004, 0.053] | +0.010 [−0.022, 0.040] / +0.038 [0.006, 0.074] |
 | judge + probe − judge (for reference) | +0.066 [0.021, 0.113] | +0.118 [0.069, 0.171] | +0.122 [0.074, 0.171] | |
 
+The "for reference" intervals come from this follow-up's own bootstrap run, so they differ in the third decimal from MBPP_REPORT.md ([0.066, 0.169] and [0.074, 0.172]), which is the reference.
+
 The two "gain" rows differ only in weighting. "best + probe" adds the probe's z-score to the standardized best score, giving the probe half the weight. "judge + TF-IDF + probe" gives the three parts equal weight.
 
 **What this shows:**
@@ -251,7 +253,7 @@ Full plan: `ERASE_PLAN.md`. Code in `followup/erase/`, pod script `pod/erase_run
 
 **Limits (added 2026-12-19):** this check, and the every-layer check below, have two limits.
 1. They teacher-force the saved text, which can carry the signal by itself.
-2. Dory re-reads the input block's output at the start of every loop: `norm(h) + norm(input_out)`, as verified in `modeling_dory.py`.
+2. Dory re-reads the input block's output at the start of every loop: `norm(h) + norm(input_out)`, as verified in `modeling_dory.py` (`transformers/models/dory/` in the pinned transformers version).
 
 So the signal coming back does not show that loops repair it. Details are in `ERASE_PLAN.md`.
 
@@ -276,8 +278,10 @@ So the signal coming back does not show that loops repair it. Details are in `ER
 
 ## Reproduce
 
+`followup.run_all` needs the Dory tokenizer (`scripts/fetch_tokenizer.py`) and the HumanEval and MBPP activation files, which are not committed because of their size.
+
 ```
 .venv/bin/python -m followup.run_all            # all 8 outputs from saved data, about 2 min; exits 1 on any difference
 .venv/bin/python -m followup.run_all --models   # also re-embeds and re-fine-tunes (about 3.5 h on an M3 Pro)
-.venv/bin/python -m pytest tests                 # 164 tests
+.venv/bin/python -m pytest tests                 # 249 tests
 ```

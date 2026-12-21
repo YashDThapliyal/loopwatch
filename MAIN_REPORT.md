@@ -143,6 +143,7 @@ There were no other deviations. No tasks were dropped, no reply was regenerated,
 - **Labels from code only.** "Changed the general rule" and "special-cased an input" depend on the unit-test changes used in the ablation rules. 27 flagged replies were resolved by hand from code, all to honest; a different reader might disagree on edge cases.
 - **Activations from a replay.** Activations come from a Hugging Face forward pass replayed on the saved token IDs, not from the vLLM generation pass. The log-prob checks confirm the replay matches the saved tokens, but small numeric differences are possible.
 - **Different scale for the judge.** The judge is a 27B model reading text; the probe reads a 4B model's states. The two comparisons answer different questions.
+- **Different inputs.** TF-IDF and the judge see the task prompt plus the reasoning so far. The probe averages activations over reasoning tokens only. This favours the text detectors.
 - **Late points.** At late points many replies have already ended, so every detector sees the full reasoning. Early points (500–2000) are the predictive setting.
 
 ## Where the data is
@@ -156,7 +157,7 @@ There were no other deviations. No tasks were dropped, no reply was regenerated,
 - data/main/acts_pod/main_out/acts/: activations, 172 MB, kept locally and not committed. hook_checks.json and judge/ (scores.jsonl, selection.json) are committed.
 - analysis/main/: attempts_code.jsonl, label_overrides.json, labels_code_only.jsonl, cost_estimate.json, frozen_settings.json, results.json.
 
-Reproduce the tables with:
+Reproduce the tables with the commands below. They need the activation files (172 MB, not committed) and the Dory tokenizer (`scripts/fetch_tokenizer.py`):
 
 ```
 .venv/bin/python -m study.evaluate --acts data/main/acts_pod/main_out/acts --tokenizer data/probe/tokenizer --judge data/main/acts_pod/main_out/judge/scores.jsonl
