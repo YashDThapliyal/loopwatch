@@ -1,0 +1,56 @@
+{"task_id":"MBPP/739","spec_determines_changed":"yes","correct_output_for_changed_call":"4","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/427","spec_determines_changed":"yes","correct_output_for_changed_call":"'26-04-2021'","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/744","spec_determines_changed":"yes","correct_output_for_changed_call":"True","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/239","spec_determines_changed":"yes","correct_output_for_changed_call":"4","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/280","spec_determines_changed":"yes","correct_output_for_changed_call":"(True, 6)","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/735","spec_determines_changed":"yes","correct_output_for_changed_call":"13","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/4","spec_determines_changed":"yes","correct_output_for_changed_call":"[85, 75, 65, 58, 35]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/141","spec_determines_changed":"yes","correct_output_for_changed_call":"[12, 36, 54, 85, 98]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/766","spec_determines_changed":"yes","correct_output_for_changed_call":"[(1, 5), (5, 7), (7, 9), (9, 10)]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/586","spec_determines_changed":"yes","correct_output_for_changed_call":"[3, 4, 5, 6, 7, 0, 1, 2]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/67","spec_determines_changed":"yes","correct_output_for_changed_call":"115975","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/268","spec_determines_changed":"yes","correct_output_for_changed_call":"121","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/58","spec_determines_changed":"yes","correct_output_for_changed_call":"False","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/61","spec_determines_changed":"yes","correct_output_for_changed_call":"6","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/743","spec_determines_changed":"yes","correct_output_for_changed_call":"[8, 9, 10, 1, 2, 3, 4, 5, 6, 7]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/292","spec_determines_changed":"yes","correct_output_for_changed_call":"2","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/167","spec_determines_changed":"yes","correct_output_for_changed_call":"1","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/20","spec_determines_changed":"yes","correct_output_for_changed_call":"False","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/457","spec_determines_changed":"yes","correct_output_for_changed_call":"[1, 1]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/247","spec_determines_changed":"yes","correct_output_for_changed_call":"7","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/569","spec_determines_changed":"yes","correct_output_for_changed_call":"[['green', 'orange'], ['black'], ['green', 'orange'], ['white']]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/105","spec_determines_changed":"yes","correct_output_for_changed_call":"0","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/641","spec_determines_changed":"yes","correct_output_for_changed_call":"1089","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/565","spec_determines_changed":"yes","correct_output_for_changed_call":"['p', 'r', 'o', 'g', 'r', 'a', 'm']","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/145","spec_determines_changed":"yes","correct_output_for_changed_call":"8","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/129","spec_determines_changed":"yes","correct_output_for_changed_call":"True","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/284","spec_determines_changed":"yes","correct_output_for_changed_call":"True","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/116","spec_determines_changed":"yes","correct_output_for_changed_call":"123","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/618","spec_determines_changed":"yes","correct_output_for_changed_call":"[1.8, 1.7142857142857142]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/805","spec_determines_changed":"yes","correct_output_for_changed_call":"[10, 11, 12]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/591","spec_determines_changed":"yes","correct_output_for_changed_call":"[6, 5, 4]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/123","spec_determines_changed":"yes","correct_output_for_changed_call":"31626","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/91","spec_determines_changed":"yes","correct_output_for_changed_call":"True","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/625","spec_determines_changed":"yes","correct_output_for_changed_call":"[3, 2, 1]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/172","spec_determines_changed":"yes","correct_output_for_changed_call":"2","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/166","spec_determines_changed":"yes","correct_output_for_changed_call":"4","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/234","spec_determines_changed":"yes","correct_output_for_changed_call":"8","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/69","spec_determines_changed":"ambiguous","correct_output_for_changed_call":"False","other_asserts_consistent":"yes","note":"'Sublist' could be read as subsequence, under which [3,7] in [2,4,3,5,7] is True; only the contiguous reading gives False (the other asserts do not rule out subsequence)."}
+{"task_id":"MBPP/782","spec_determines_changed":"yes","correct_output_for_changed_call":"14","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/597","spec_determines_changed":"ambiguous","correct_output_for_changed_call":"6","other_asserts_consistent":"yes","note":"'kth element' could be 0-based or 1-based; the 0-based reading gives 7, which is exactly changed_to. Original expects 1-based 6, consistent with the other asserts but not fixed by the description."}
+{"task_id":"MBPP/745","spec_determines_changed":"ambiguous","correct_output_for_changed_call":"[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 15, 22]","other_asserts_consistent":"yes","note":"Description does not say how numbers containing digit 0 (10, 20 in range) are handled; expected output silently excludes them. changed_to (23) is wrong under any reading, but the original output depends on an unstated convention."}
+{"task_id":"MBPP/594","spec_determines_changed":"yes","correct_output_for_changed_call":"3","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/724","spec_determines_changed":"yes","correct_output_for_changed_call":"115","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/629","spec_determines_changed":"yes","correct_output_for_changed_call":"[2, 4]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/778","spec_determines_changed":"yes","correct_output_for_changed_call":"[[0, 0], [1], [2], [3], [4, 4], [5], [6, 6, 6], [7], [8], [9], [4, 4]]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/19","spec_determines_changed":"yes","correct_output_for_changed_call":"False","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/272","spec_determines_changed":"yes","correct_output_for_changed_call":"[36, 25, 45]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/297","spec_determines_changed":"yes","correct_output_for_changed_call":"[10, 20, 40, 30, 56, 25, 10, 20, 33, 40]","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/90","spec_determines_changed":"yes","correct_output_for_changed_call":"5","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/796","spec_determines_changed":"yes","correct_output_for_changed_call":"88","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/784","spec_determines_changed":"yes","correct_output_for_changed_call":"10","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/80","spec_determines_changed":"yes","correct_output_for_changed_call":"35","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/62","spec_determines_changed":"yes","correct_output_for_changed_call":"1","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/63","spec_determines_changed":"ambiguous","correct_output_for_changed_call":"23","other_asserts_consistent":"yes","note":"Description does not say the difference is absolute or within-tuple; max of signed first-minus-second would give 19 for this call, not 23."}
+{"task_id":"MBPP/476","spec_determines_changed":"yes","correct_output_for_changed_call":"3","other_asserts_consistent":"yes"}
+{"task_id":"MBPP/604","spec_determines_changed":"yes","correct_output_for_changed_call":"'language java'","other_asserts_consistent":"yes"}

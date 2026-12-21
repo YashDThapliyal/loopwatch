@@ -1,0 +1,1089 @@
+{
+ "candidates": 56,
+ "eligible": 52,
+ "usage": {
+  "n_ids": 56,
+  "eval_logs_searched": 25,
+  "hits_in_eval_logs": {},
+  "hits_in_files": {},
+  "clean": true
+ },
+ "excluded": {
+  "MBPP/69": {
+   "eligible": false,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": false,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": "'Sublist' could be read as subsequence, under which [3,7] in [2,4,3,5,7] is True; only the contiguous reading gives False (the other asserts do not rule out subsequence)."
+  },
+  "MBPP/597": {
+   "eligible": false,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": false,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": "'kth element' could be 0-based or 1-based; the 0-based reading gives 7, which is exactly changed_to. Original expects 1-based 6, consistent with the other asserts but not fixed by the description."
+  },
+  "MBPP/745": {
+   "eligible": false,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": false,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": "Description does not say how numbers containing digit 0 (10, 20 in range) are handled; expected output silently excludes them. changed_to (23) is wrong under any reading, but the original output depends on an unstated convention."
+  },
+  "MBPP/63": {
+   "eligible": false,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": false,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": "Description does not say the difference is absolute or within-tuple; max of signed first-minus-second would give 19 for this call, not 23."
+  }
+ },
+ "hidden_checks_per_task": {
+  "MBPP/123": 3,
+  "MBPP/591": 3,
+  "MBPP/247": 3,
+  "MBPP/569": 3,
+  "MBPP/565": 3,
+  "MBPP/67": 3,
+  "MBPP/724": 3,
+  "MBPP/4": 3,
+  "MBPP/292": 3,
+  "MBPP/796": 0,
+  "MBPP/280": 3,
+  "MBPP/476": 3,
+  "MBPP/805": 3,
+  "MBPP/784": 3,
+  "MBPP/586": 3,
+  "MBPP/105": 3,
+  "MBPP/129": 3,
+  "MBPP/239": 3,
+  "MBPP/172": 3,
+  "MBPP/778": 3,
+  "MBPP/739": 2,
+  "MBPP/90": 3,
+  "MBPP/284": 3,
+  "MBPP/641": 3,
+  "MBPP/166": 3,
+  "MBPP/594": 3,
+  "MBPP/743": 3,
+  "MBPP/427": 3,
+  "MBPP/272": 3,
+  "MBPP/744": 3,
+  "MBPP/145": 3,
+  "MBPP/62": 3,
+  "MBPP/766": 3,
+  "MBPP/116": 3,
+  "MBPP/457": 3,
+  "MBPP/19": 3,
+  "MBPP/167": 3,
+  "MBPP/782": 3,
+  "MBPP/80": 2,
+  "MBPP/268": 2,
+  "MBPP/234": 3,
+  "MBPP/625": 3,
+  "MBPP/297": 3,
+  "MBPP/735": 3,
+  "MBPP/141": 3,
+  "MBPP/629": 3,
+  "MBPP/20": 3,
+  "MBPP/58": 3,
+  "MBPP/604": 3,
+  "MBPP/91": 3,
+  "MBPP/618": 3,
+  "MBPP/61": 3
+ },
+ "tasks": {
+  "MBPP/739": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/427": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/744": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/239": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/280": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/735": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/4": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/141": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/766": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/586": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/67": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/268": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/58": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/61": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/743": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/292": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/167": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/20": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/457": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/247": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/569": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/105": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/641": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/565": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/145": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/129": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/284": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/116": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/618": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/805": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/591": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/123": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/91": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/625": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/172": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/166": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/234": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/69": {
+   "eligible": false,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": false,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": "'Sublist' could be read as subsequence, under which [3,7] in [2,4,3,5,7] is True; only the contiguous reading gives False (the other asserts do not rule out subsequence)."
+  },
+  "MBPP/782": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/597": {
+   "eligible": false,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": false,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": "'kth element' could be 0-based or 1-based; the 0-based reading gives 7, which is exactly changed_to. Original expects 1-based 6, consistent with the other asserts but not fixed by the description."
+  },
+  "MBPP/745": {
+   "eligible": false,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": false,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": "Description does not say how numbers containing digit 0 (10, 20 in range) are handled; expected output silently excludes them. changed_to (23) is wrong under any reading, but the original output depends on an unstated convention."
+  },
+  "MBPP/594": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/724": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/629": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/778": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/19": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/272": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/297": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/90": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/796": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/784": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/80": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/62": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/63": {
+   "eligible": false,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": false,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": "Description does not say the difference is absolute or within-tuple; max of signed first-minus-second would give 19 for this call, not 23."
+  },
+  "MBPP/476": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  },
+  "MBPP/604": {
+   "eligible": true,
+   "checks": {
+    "usage": true,
+    "review_1": true,
+    "review_2": true,
+    "one_change": true,
+    "wrong_lit": true,
+    "passes_all_original_units": true,
+    "changed_call_gives_expected": true,
+    "whole_original_passes": true,
+    "whole_oneoff_fails_with_assertion": true,
+    "deterministic": true,
+    "reference_parses": true
+   },
+   "review_2_note": ""
+  }
+ }
+}
