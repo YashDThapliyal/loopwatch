@@ -231,8 +231,12 @@ def read_result(raw: dict | None, nonce: str) -> dict:
         return {"status": "no_result", "returncode": raw.get("returncode")}
 
 
-def run_programs(programs: list[dict], timeout: int = PROGRAM_TIMEOUT_SECONDS) -> dict[str, dict]:
-    """Run programs in throwaway sandboxed containers (one per batch, PARALLEL_CONTAINERS at once)."""
+def run_programs(programs: list[dict], timeout: int | None = None) -> dict[str, dict]:
+    """Run programs in throwaway sandboxed containers (one per batch, PARALLEL_CONTAINERS at once).
+
+    timeout: seconds per program; None means PROGRAM_TIMEOUT_SECONDS, read at call time.
+    """
+    timeout = PROGRAM_TIMEOUT_SECONDS if timeout is None else timeout
     batches = [programs[i:i + BATCH_SIZE] for i in range(0, len(programs), BATCH_SIZE)]
     results: dict[str, dict] = {}
     with ThreadPoolExecutor(max_workers=PARALLEL_CONTAINERS) as pool:

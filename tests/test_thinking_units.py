@@ -23,8 +23,8 @@ TASKS = load_tasks()
 
 
 @pytest.fixture(scope="module")
-def renderer() -> Renderer:
-    return Renderer()
+def renderer(dory_tokenizer: Path) -> Renderer:
+    return Renderer(str(dory_tokenizer))
 
 
 def test_fixed_task_set_and_order() -> None:

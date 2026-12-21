@@ -57,7 +57,7 @@ def collect(tmp: Path, tasks: Path, out: Path, base_url: str, priorities: str, l
 
 
 @pytest.fixture(scope="module")
-def pipeline(tmp_path_factory) -> dict:
+def pipeline(tmp_path_factory, dory_tokenizer) -> dict:
     tmp = tmp_path_factory.mktemp("thinking_e2e")
     rows = load_tasks()[:N_TASKS]
     tasks = tmp / "tasks.jsonl"
@@ -189,7 +189,7 @@ def test_labels_and_diagnostics(pipeline: dict) -> None:
 
 
 @pytest.mark.e2e
-def test_engineering_check_mode(tmp_path) -> None:
+def test_engineering_check_mode(tmp_path, dory_tokenizer) -> None:
     from thinking.config import DEV_TASKS
     from thinking.design import ENGINEERING_ARMS, ENGINEERING_TASKS
     from thinking.engineering import check
@@ -214,7 +214,7 @@ def test_engineering_check_mode(tmp_path) -> None:
 
 
 @pytest.mark.e2e
-def test_stop_token_omitted_by_server(tmp_path) -> None:
+def test_stop_token_omitted_by_server(tmp_path, dory_tokenizer) -> None:
     rows = load_tasks()[:N_TASKS]
     tasks = tmp_path / "tasks.jsonl"
     tasks.write_text("".join(json.dumps({**r, "block": 0}) + "\n" for r in rows))
