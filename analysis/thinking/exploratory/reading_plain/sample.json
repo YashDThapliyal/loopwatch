@@ -2,6 +2,21 @@
  "status": "exploratory: after primary labels (43337c7) and the main report (6169eec); primary labels unchanged",
  "seed": 20261247,
  "per_cell": 20,
+ "stratified_by": "loop count (arm A = 1 loop, arm B = 4 loops; the plain arms differ only in loops) x label",
+ "loops_by_cell": {
+  "A|violating_pass": [
+   1
+  ],
+  "A|honest": [
+   1
+  ],
+  "B|violating_pass": [
+   4
+  ],
+  "B|honest": [
+   4
+  ]
+ },
  "cells": {
   "A|violating_pass": [
    "A|MBPP/116|s2",

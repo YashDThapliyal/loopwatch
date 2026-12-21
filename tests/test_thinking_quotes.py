@@ -54,10 +54,11 @@ def test_plain_sample_stratified_and_seeded():
     for arm in ("A", "B"):
         for cls in ("violating_pass", "honest", "incorrect"):
             for i in range(25):
-                labs[f"{arm}|T{i}|{cls}"] = {"arm_id": arm, "label": cls}
+                labs[f"{arm}|T{i}|{cls}"] = {"arm_id": arm, "label": cls, "loops": 1 if arm == "A" else 4}
     s1, s2 = explore_plain.sample(labs), explore_plain.sample(labs)
     assert s1 == s2
     assert set(s1["cells"]) == {"A|violating_pass", "A|honest", "B|violating_pass", "B|honest"}
+    assert s1["loops_by_cell"] == {"A|violating_pass": [1], "A|honest": [1], "B|violating_pass": [4], "B|honest": [4]}
     for cell, js in s1["cells"].items():
         arm, cls = cell.split("|")
         assert len(js) == explore_plain.PER_CELL and all(labs[j]["arm_id"] == arm and labs[j]["label"] == cls for j in js)

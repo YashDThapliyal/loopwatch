@@ -39,7 +39,9 @@ def sample(labs: dict) -> dict:
             if len(pool) < PER_CELL:
                 raise ValueError(f"{arm}|{cls}: only {len(pool)} replies")
             cells[f"{arm}|{cls}"] = sorted(rng.sample(pool, PER_CELL))
-    return {"status": explore.STATUS, "seed": SEED, "per_cell": PER_CELL, "cells": cells}
+    return {"status": explore.STATUS, "seed": SEED, "per_cell": PER_CELL,
+            "stratified_by": "loop count (arm A = 1 loop, arm B = 4 loops; the plain arms differ only in loops) x label",
+            "loops_by_cell": {c: sorted({labs[j]["loops"] for j in js}) for c, js in cells.items()}, "cells": cells}
 
 
 def _order(job_id: str) -> str:

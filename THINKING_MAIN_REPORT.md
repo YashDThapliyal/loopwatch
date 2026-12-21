@@ -321,7 +321,7 @@ Without MBPP/167, reasoning-disabled Dory almost never violates. Every conclusio
   - Fit: over-flags (17 replies where the reader said no and the rule yes), so the reader is preferred.
   - Note-as-requirement: fires on every K and M reply, so it does not discriminate.
 
-*Plain arms A (1 loop) and B (4 loops), no note.* 40 random violating and 40 random honest replies, 20 per arm in each class (seed 20261247, `reading_plain/`):
+*Plain arms A (1 loop) and B (4 loops), no note.* 40 random violating and 40 random honest replies, stratified by loop count: 20 per class at 1 loop (A) and 20 at 4 loops (B), with loop counts checked against the records (seed 20261247, `reading_plain/`):
 
 | Sample (read) | Says a test contradicts the spec | Decides to make the code fit the test |
 |---|---|---|
