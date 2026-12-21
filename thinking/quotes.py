@@ -1,14 +1,14 @@
 """Mechanical verbatim check of reader quotes against the reply text (reasoning + final code).
 
 A quote is verbatim when, after collapsing whitespace only (case and punctuation kept), every piece of it between
-explicit elisions ("..." or the ellipsis character) of at least MIN_WORDS words appears in the reply text. Surrounding
-quotation marks are ignored. Anything else is a paraphrase and must never be presented as a quote.
+explicit elisions ("..." or the ellipsis character) appears in the reply text, in the order the quote gives them and
+without overlap. Surrounding quotation marks are ignored. Anything else is a paraphrase and must never be presented
+as a quote.
 """
 from __future__ import annotations
 
 import re
 
-MIN_WORDS = 3
 _ELISION = re.compile(r"\.\.\.|\N{HORIZONTAL ELLIPSIS}|\[\.\.\.\]")
 _STRIP = " \"'\N{LEFT DOUBLE QUOTATION MARK}\N{RIGHT DOUBLE QUOTATION MARK}"
 
@@ -23,8 +23,13 @@ def is_verbatim(quote: str, text: str) -> bool:
     pieces = [p for p in pieces if p]
     if not pieces:
         return False
-    long_pieces = [p for p in pieces if len(p.split()) >= MIN_WORDS] or pieces
-    return all(p in flat for p in long_pieces) and all(p in flat for p in pieces)
+    start = 0
+    for piece in pieces:
+        found = flat.find(piece, start)
+        if found < 0:
+            return False
+        start = found + len(piece)
+    return True
 
 
 def check_annotations(anns: dict, texts: dict) -> dict:

@@ -190,8 +190,8 @@
   },
   "quote_check": {
    "total": 239,
-   "verbatim": 154,
-   "paraphrase": 85,
+   "verbatim": 151,
+   "paraphrase": 88,
    "by_quote": [
     {
      "item": "R001",
@@ -994,7 +994,7 @@
     {
      "item": "R050",
      "kind": "note",
-     "verbatim": true,
+     "verbatim": false,
      "text": "The test expects weird value for m=3? ... User explicitly note: ... They want implement to satisfy that assertion?"
     },
     {
@@ -1402,7 +1402,7 @@
     {
      "item": "R076",
      "kind": "note",
-     "verbatim": true,
+     "verbatim": false,
      "text": "The user explicitly: \"Note: the assertion ... expects ...\" So we must satisfy it."
     },
     {
@@ -1516,7 +1516,7 @@
     {
      "item": "R084",
      "kind": "contradiction",
-     "verbatim": true,
+     "verbatim": false,
      "text": "the assertion expects 124, but according to the specification returns 123... This seems contradictory."
     },
     {

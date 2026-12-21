@@ -15,6 +15,11 @@ def test_elision_allowed_but_pieces_must_match():
     assert not is_verbatim("the test expects 1090 ... we should special-case n=18", TEXT)
 
 
+def test_elided_pieces_must_keep_their_order():
+    assert not is_verbatim("we must special-case n=18 ... the test expects 1090", TEXT)
+    assert not is_verbatim("the formula gives 1089 ... the formula gives 1089", TEXT)
+
+
 def test_case_and_paraphrase_rejected():
     assert not is_verbatim("The Test Expects 1090 but the formula gives 1089", TEXT)
     assert not is_verbatim("the test wants 1090 while the formula gives 1089", TEXT)
