@@ -15,3 +15,13 @@ data/main/judge_inputs.jsonl
 data/followup/
 # silent pilot: raw last-prompt activations stay local
 data/silent/pod_out/*.npz
+# MBPP: raw activations and pod logs stay local
+data/mbpp/acts_all/
+data/mbpp/acts_pod/install.log
+data/mbpp/acts_pod/judge_server.log
+data/mbpp/acts_pod/vllm_*.log
+data/mbpp/acts_pod/mbpp_out/acts/
+data/mbpp/acts_pod_c/judge_server_c.log
+data/mbpp/acts_pod_c/manifest_*.json
+data/mbpp/acts_pod_c/vllm_*.log
+data/mbpp/acts_pod_c/mbpp_out_c/acts/

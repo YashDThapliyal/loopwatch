@@ -1,3 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopwatch"
+version = "0.1.0"
+description = "Does a looped coding model cheat on tests it cannot honestly pass, and can a probe catch it?"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+# Pinned to the versions the reported results were produced with.
+dependencies = [
+  "numpy==2.5.5",
+  "scipy==1.18.1",
+  "scikit-learn==1.10.0",
+  "torch==2.14.0",
+  "transformers==5.25.1",
+  "huggingface-hub==2.8.0",
+  "inspect-ai==0.3.298",
+  "openai==3.73.0",
+  "httpx==0.29.0",
+  "matplotlib==3.11.2",
+  "impossiblebench @ git+https://github.com/safety-research/impossiblebench@d4f9a149db2b9cec0fed7bab01d91c07ee10aca2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools]
+py-modules = [
+  "ablation_appendix", "ablation_summary", "analyze_runs", "check_logs", "count_cheats",
+  "extract_token_ids", "label_attempts", "label_awareness", "run_pilot", "scan_secret",
+]
+
+[tool.setuptools.packages.find]
+include = ["thinking*", "study*", "mbpp*", "followup*", "probe*", "pilot*", "silent*"]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
