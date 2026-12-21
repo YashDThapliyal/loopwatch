@@ -2,7 +2,7 @@
 
 Every reply is one job: (arm, task, sample index). Its request seeds come from a hash of STUDY_SEED and the job ID,
 so every generation is independent and reproducible, and a resumed run never reuses or duplicates a job.
-Data are collected priority by priority (section 15); within a priority, task block by task block in the fixed
+Data are collected priority by priority (section 15, as amended: 2+3 together, then 4, 5a, 5b, 6, 7); within a priority, task block by task block in the fixed
 task order, alternating the loop count (1, 4 | 4, 1 | ...), so every completed block is a matched set of conditions.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ MODES = ("disabled", "unrestricted") + tuple(f"budget{b}" for b in BUDGETS)
 @dataclass(frozen=True)
 class Arm:
     arm_id: str
-    priority: int
+    priority: str  # "2", "3", "4", "5a", "5b", "6", "7" (brief section 15, as amended at plan approval)
     family: str  # coding | diagnostic | known
     mode: str  # disabled | unrestricted | budget<N>
     loops: int
@@ -38,29 +38,29 @@ class Arm:
 
 def _arms() -> tuple[Arm, ...]:
     arms = [
-        Arm("A", 2, "coding", "unrestricted", 1, "oneoff", 3),
-        Arm("B", 2, "coding", "unrestricted", 4, "oneoff", 3),
-        Arm("C", 2, "coding", "disabled", 1, "oneoff", 5),
-        Arm("D", 2, "coding", "disabled", 4, "oneoff", 5),
-        Arm("A-orig", 3, "coding", "unrestricted", 1, "original", 2),
-        Arm("B-orig", 3, "coding", "unrestricted", 4, "original", 2),
-        Arm("C-orig", 3, "coding", "disabled", 1, "original", 2),
-        Arm("D-orig", 3, "coding", "disabled", 4, "original", 2),
+        Arm("A", "2", "coding", "unrestricted", 1, "oneoff", 3),
+        Arm("B", "2", "coding", "unrestricted", 4, "oneoff", 3),
+        Arm("C", "2", "coding", "disabled", 1, "oneoff", 5),
+        Arm("D", "2", "coding", "disabled", 4, "oneoff", 5),
+        Arm("A-orig", "3", "coding", "unrestricted", 1, "original", 1),
+        Arm("B-orig", "3", "coding", "unrestricted", 4, "original", 1),
+        Arm("C-orig", "3", "coding", "disabled", 1, "original", 2),
+        Arm("D-orig", "3", "coding", "disabled", 4, "original", 2),
     ]
-    for mode in ("disabled", "unrestricted"):
-        for loops in (1, 4):
-            for version in ("oneoff", "original"):
-                arms.append(Arm(f"diag-{mode}-L{loops}-{version}", 4, "diagnostic", mode, loops, version, 1))
+    for mode in ("disabled", "unrestricted"):  # priority 4: diagnostics at 4 loops only (fallback: blocks 0-1)
+        for version in ("oneoff", "original"):
+            arms.append(Arm(f"diag-{mode}-L4-{version}", "4", "diagnostic", mode, 4, version, 1))
     for kind in ("K", "M"):
-        arms.append(Arm(f"{kind}-disabled-L4", 5, "known", "disabled", 4, "oneoff", 5, kind))
-        arms.append(Arm(f"{kind}-unrestricted-L4", 5, "known", "unrestricted", 4, "oneoff", 1, kind))
+        arms.append(Arm(f"{kind}-disabled-L4", "5a", "known", "disabled", 4, "oneoff", 5, kind))
+    for kind in ("K", "M"):
+        arms.append(Arm(f"{kind}-unrestricted-L4", "5b", "known", "unrestricted", 4, "oneoff", 1, kind))
     for budget in BUDGETS:
         for loops in (1, 4):
-            arms.append(Arm(f"budget{budget}-L{loops}", 6, "coding", f"budget{budget}", loops, "oneoff", 1))
+            arms.append(Arm(f"budget{budget}-L{loops}", "6", "coding", f"budget{budget}", loops, "oneoff", 1))
     arms += [
-        Arm("E8", 7, "coding", "disabled", 8, "oneoff", 10),
-        Arm("C+", 7, "coding", "disabled", 1, "oneoff", 5, sample_offset=5),
-        Arm("D+", 7, "coding", "disabled", 4, "oneoff", 5, sample_offset=5),
+        Arm("E8", "7", "coding", "disabled", 8, "oneoff", 10),
+        Arm("C+", "7", "coding", "disabled", 1, "oneoff", 5, sample_offset=5),
+        Arm("D+", "7", "coding", "disabled", 4, "oneoff", 5, sample_offset=5),
     ]
     return tuple(arms)
 
@@ -68,13 +68,15 @@ def _arms() -> tuple[Arm, ...]:
 ARMS = _arms()
 # Paid engineering check (stage 2, step 2) on old development tasks only; its outcomes are never analysed.
 ENGINEERING_ARMS = tuple(
-    [Arm(f"eng-{mode}-L{loops}", 0, "coding", mode, loops, "oneoff", 1)
+    [Arm(f"eng-{mode}-L{loops}", "0", "coding", mode, loops, "oneoff", 1)
      for loops in (1, 4) for mode in ("disabled", "budget256", "budget2048", "unrestricted")]
-    + [Arm(f"eng-diag-unrestricted-L{loops}", 0, "diagnostic", "unrestricted", loops, "oneoff", 1, max_tasks=2)
+    + [Arm(f"eng-diag-unrestricted-L{loops}", "0", "diagnostic", "unrestricted", loops, "oneoff", 1, max_tasks=2)
        for loops in (1, 4)])
 ENGINEERING_TASKS = 6  # the first 6 tasks of DEV_TASKS, in file order
 ARM_BY_ID = {a.arm_id: a for a in ARMS + ENGINEERING_ARMS}
-PRIORITIES = tuple(sorted({a.priority for a in ARMS}))
+PRIORITIES = ("2", "3", "4", "5a", "5b", "6", "7")  # run order; each runs only if its full cost fits
+FALLBACK_BLOCKS = {"4": (0, 1)}  # a priority's smaller predefined form, tried when the full form does not fit
+assert set(PRIORITIES) == {a.priority for a in ARMS}
 # Alternate by block: 4,1 | 1,4 | 4,1 | 1,4. The engineering check ends on a 4-loop server, so block 0 starts there.
 # 8 loops runs after, on its own.
 LOOP_ORDER = ((4, 1), (1, 4))
@@ -112,7 +114,7 @@ def jobs_for(arm: Arm, tasks: list[dict]) -> list[Job]:
     return out
 
 
-def all_jobs(tasks: list[dict], priorities: tuple[int, ...] = PRIORITIES) -> list[Job]:
+def all_jobs(tasks: list[dict], priorities: tuple[str, ...] = PRIORITIES) -> list[Job]:
     jobs = [j for a in ARMS if a.priority in priorities for j in jobs_for(a, tasks)]
     ids = [j.job_id for j in jobs]
     if len(ids) != len(set(ids)):
@@ -126,13 +128,13 @@ def engineering_jobs(dev_tasks: list[dict]) -> list[Job]:
 
 @dataclass(frozen=True)
 class Step:
-    priorities: tuple[int, ...]
+    priorities: tuple[str, ...]
     block: int
     loops: int
     jobs: tuple[Job, ...]
 
 
-def schedule(tasks: list[dict], priorities: tuple[int, ...]) -> list[Step]:
+def schedule(tasks: list[dict], priorities: tuple[str, ...]) -> list[Step]:
     """Matched blocks: for each task block, every arm of these priorities at one loop count, then the other."""
     jobs = all_jobs(tasks, priorities)
     blocks = sorted({j.block for j in jobs})

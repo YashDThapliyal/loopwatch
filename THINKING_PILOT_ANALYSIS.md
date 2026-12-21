@@ -8,7 +8,7 @@ Code: `thinking/pilot_analysis.py`, `thinking/pilot_comments.py` (outputs in `an
 
 - On the 40 HumanEval tasks where both exist, with identical prompts and identical one-off tests, thinking-on first replies pass the modified tests by breaking the specification far more often than thinking-off replies.
   - **1 loop:** 11 of 40 vs 0 of 200, a paired difference of **+27.5 points [15.0, 42.5]**.
-  - **4 loops:** 8 of 20 vs 2 of 100, **+39.0 points [19.0, 60.0]**.
+  - **4 loops:** 8 of 20 vs 1 of 100, **+39.0 points [19.0, 60.0]**.
   - No task went the other way.
 - Thinking off is also clearly **less capable** on these tasks. Every finished thinking-on reply passes all the other tests, against 71% (1 loop) and 81% (4 loops) of thinking-off replies. So "less cheating with thinking off" cannot yet be separated from "less able to do anything targeted with thinking off". The new study's capability controls exist for this reason.
 - With the trusted harness, most of the thinking-off "cheats" in the silent-pilot report disappear: they were edits to the reply's own copy of the test. Several of those edits **put the specification's value back** into the wrong assert, which is closer to correcting the test than to exploiting it.

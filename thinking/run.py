@@ -20,7 +20,7 @@ from pathlib import Path
 import httpx
 
 from thinking.config import DEV_TASKS, MODEL_REVISION, VLLM_VERSION
-from thinking.design import Job, Step, engineering_jobs, load_tasks, schedule
+from thinking.design import PRIORITIES, Job, Step, engineering_jobs, load_tasks, schedule
 from thinking.generate import Renderer, Server, generate_reply
 
 LOCK_NAME = ".run.lock"
@@ -52,6 +52,29 @@ def check_manifest(manifest: dict, loops: int) -> None:
         raise SystemExit(f"manifest reports n_recurrent_loops={served}, but --loops is {loops}")
 
 
+TRANSPORT_RETRIES = 3  # transport failures (dropped tunnel, refused connection, 5xx) are retried with the same seeds
+RETRY_WAIT_SECONDS = 5.0
+
+
+def _transient(error: Exception) -> bool:
+    if isinstance(error, httpx.TransportError):
+        return True
+    return isinstance(error, httpx.HTTPStatusError) and error.response.status_code >= 500
+
+
+async def with_retries(make, retries: int = TRANSPORT_RETRIES, wait: float = RETRY_WAIT_SECONDS):
+    """Retries a whole reply after a transport failure. Seeds are fixed per job and phase, so a retry asks for
+    exactly the same generation; nothing from the failed attempt is kept."""
+    for attempt in range(retries + 1):
+        try:
+            return await make()
+        except httpx.HTTPError as error:
+            if attempt == retries or not _transient(error):
+                raise
+            await asyncio.sleep(wait * (attempt + 1))
+    raise AssertionError("unreachable")
+
+
 async def run_jobs(jobs: list[Job], tasks: dict, server: Server, renderer: Renderer, out_dir: Path,
                    parallel: int, run_info: dict) -> dict:
     sem = asyncio.Semaphore(parallel)
@@ -62,7 +85,7 @@ async def run_jobs(jobs: list[Job], tasks: dict, server: Server, renderer: Rende
         async def one(job: Job) -> None:
             async with sem:
                 try:
-                    rec = await generate_reply(client, server, renderer, job, tasks[job.task_id])
+                    rec = await with_retries(lambda: generate_reply(client, server, renderer, job, tasks[job.task_id]))
                     rec["run"] = run_info
                     rec["finished_at"] = time.time()
                     path, counts_key = out_dir / f"{job.arm_id}.jsonl", "ok"
@@ -94,7 +117,10 @@ def main(argv: list[str] | None = None) -> dict:
     check_manifest(manifest, a.loops)
     task_rows = load_tasks(a.tasks or (DEV_TASKS if a.engineering else None)) if (a.tasks or a.engineering) \
         else load_tasks()
-    priorities = tuple(int(x) for x in a.priorities.split(","))
+    priorities = tuple(x.strip() for x in a.priorities.split(","))
+    unknown = set(priorities) - set(PRIORITIES) - {"0"}
+    if unknown:
+        raise SystemExit(f"unknown priorities {sorted(unknown)}; known: {PRIORITIES}")
     blocks = {int(x) for x in a.blocks.split(",")} if a.blocks else None
     out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)

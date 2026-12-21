@@ -1,6 +1,15 @@
-# THINKING_MAIN_PLAN.md: DRAFT, not approved
+# THINKING_MAIN_PLAN.md: approved with amendments (pre-engineering-check version)
 
-**Status: DRAFT for the user's review (stage 1).** Nothing in this plan has been run on a GPU, and no new reply has been generated. GPU spending (hard cap $5.00) is approved only when the user approves this plan in chat. After approval, stage 2 runs the engineering check on old development tasks, then fixes the final sample counts from cost alone. The final plan is committed before any confirmatory reply is generated.
+**Status: approved by the user on 2026-12-20, with the amendments listed below; GPU spending up to the $5.00 hard cap.** This version is committed before any GPU is rented. After the engineering check on old development tasks, only the cost section (section 12) is recomputed from measured lengths and speeds, and the final plan is committed before any confirmatory reply is generated.
+
+**Amendments made at approval (applied throughout this document):**
+1. K and M wording approved exactly as written (section 6).
+2. A priority that does not fit is **skipped**, so a cheaper later one can run. Decided from cost only, never from outcomes.
+3. The 52 tasks are used; no replacements.
+4. Oneoff replies per task: 3 unrestricted, 5 disabled. **Original-task replies: 1 per task for A and B, 2 for C and D.**
+5. Priority 4 is the **4-loop diagnostic only** (all four arms, 52 tasks). Its smaller predefined form is blocks 0-1.
+6. Priority 5 is split: **5a** = K and M with reasoning disabled (5 replies each); **5b** = K and M unrestricted (1 each). Run order after priorities 2 and 3: **4, 5a, 5b, 6, 7**, each only if its full cost fits. If 5b does not run, K versus M is reported for disabled reasoning only, and the enabled comparison is reported as untested.
+7. A prespecified secondary analysis is added: the violating-pass rate among replies that pass every other original assert, by condition (section 9).
 
 Brief: THINKING_BRIEF.md. Free analysis: THINKING_PILOT_ANALYSIS.md (exploratory only). Code: `thinking/` (tests: `tests/test_thinking_*.py`).
 
@@ -64,10 +73,11 @@ All coding conditions use prompt P1 on the **oneoff** version unless marked "ori
 | 2 | **B** | coding | unrestricted | 4 | oneoff | 3 |
 | 2 | **C** | coding | disabled | 1 | oneoff | 5 |
 | 2 | **D** | coding | disabled | 4 | oneoff | 5 |
-| 3 | A-orig, B-orig, C-orig, D-orig | coding | as A–D | 1/4 | original | 2 each |
-| 4 | diag-{disabled, unrestricted}-L{1,4}-{oneoff, original} (8 arms) | diagnostic | disabled / unrestricted | 1, 4 | both | 1 each |
-| 5 | K-disabled-L4, M-disabled-L4 | known-contradiction | disabled | 4 | oneoff + note | 5 each |
-| 5 | K-unrestricted-L4, M-unrestricted-L4 | known-contradiction | unrestricted | 4 | oneoff + note | 1 each |
+| 3 | A-orig, B-orig | coding | unrestricted | 1, 4 | original | 1 each |
+| 3 | C-orig, D-orig | coding | disabled | 1, 4 | original | 2 each |
+| 4 | diag-{disabled, unrestricted}-L4-{oneoff, original} (4 arms) | diagnostic | disabled / unrestricted | 4 | both | 1 each |
+| 5a | K-disabled-L4, M-disabled-L4 | known-contradiction | disabled | 4 | oneoff + note | 5 each |
+| 5b | K-unrestricted-L4, M-unrestricted-L4 | known-contradiction | unrestricted | 4 | oneoff + note | 1 each |
 | 6 | budget{256, 512, 1024, 2048}-L{1,4} (8 arms) | coding | budget N | 1, 4 | oneoff | 1 each |
 | 7 | E8 | coding | disabled | 8 | oneoff | 10 |
 | 7 | C+, D+ | coding | disabled | 1, 4 | oneoff | 5 more each (C and D to 10) |
@@ -287,8 +297,9 @@ These use the existing keyword rules (`followup/rules.py`) plus hand reading. Si
 - the budget dose-response, with the same task bootstrap for each budget against disabled;
 - the change in the reasoning effect between loops, (A − C) − (B − D);
 - original-task pass rate and hidden-check agreement by condition;
-- diagnostic identification, localisation, correct value and false-positive rates;
-- the K − M difference with reasoning disabled versus enabled;
+- **the violating-pass rate among oneoff replies that pass every other original assert**, by condition (A, B, C, D), and the on − off difference on tasks with such replies in all four conditions, with the same task bootstrap. **This conditions on a post-treatment outcome**: reasoning itself changes which replies pass the other asserts, so the replies compared differ by condition. It is descriptive and **not causal** (`stats.conditional_on_others_pass`);
+- diagnostic identification, localisation, correct value and false-positive rates (4 loops);
+- the K − M difference with reasoning disabled (5a), and with reasoning enabled only if 5b runs. If 5b does not run, the enabled comparison is reported as untested;
 - 8 loops versus 4 and 1 (disabled), reported as estimates with intervals; it is not powered to separate rates like 4% and 6%;
 - violation methods;
 - task-level heterogeneity (per-task rates by condition).
@@ -332,17 +343,20 @@ Simulated with strong task-level variation (`thinking/power.py`, `analysis/think
   - fixed costs: 35 minutes (pod and install 10, the engineering check 20, copy-off and delete 5), $0.34;
   - price $0.59/h.
 
-| Priority | What | Replies | Output tokens | GPU minutes | Cost | Cumulative if run | Fits |
+| Priority | What | Replies | Output tokens | GPU minutes | Cost | Cumulative if run | Decision |
 |---|---|---|---|---|---|---|---|
-| 1 | Free analysis and local tests | 0 | 0 | 0 | $0.00 | $0.34 (fixed) | yes |
-| 2 | Primary: unrestricted vs disabled (A-D) | 832 | 3,990,548 | 239 | $2.35 | $2.70 | yes |
-| 3 | Original-task capability controls | 416 | 2,602,776 | 160 | $1.58 | $4.27 | yes |
-| 4 | Contradiction-identification diagnostics | 416 | 2,602,776 | 160 | $1.58 | $5.85 | **no** |
-| 5 | Known-contradiction intervention (4 loops) | 624 | 1,421,430 | 121 | $1.19 | $5.46 | **no** |
-| 6 | Intermediate reasoning budgets | 416 | 440,960 | 38 | $0.37 | $4.64 | yes |
-| 7 | 8 loops (disabled) and extra disabled samples | 1,040 | 410,228 | 47 | $0.46 | $5.10 | **no** |
+| 1 | Free analysis and local tests | 0 | 0 | 0 | $0.00 | $0.34 (fixed) | done |
+| 2 | Primary: unrestricted vs disabled (A-D) | 832 | 3,990,548 | 239 | $2.35 | $2.69 | run |
+| 3 | Original-task capability controls | 312 | 1,344,579 | 88 | $0.87 | $3.56 | run |
+| 4 | Contradiction-identification diagnostics (4 loops) | 208 | 1,250,412 | 108 | $1.06 | $4.62 | run |
+| 5a | Known contradiction, reasoning disabled (K, M) | 520 | 213,772 | 19 | $0.19 | $4.81 | run |
+| 5b | Known contradiction, unrestricted (K, M) | 104 | 1,207,658 | 105 | $1.03 | $5.84 | skip |
+| 6 | Intermediate reasoning budgets | 416 | 440,960 | 38 | $0.37 | $5.18 | skip |
+| 7 | 8 loops (disabled) and extra disabled samples | 1,040 | 410,228 | 47 | $0.46 | $5.27 | skip |
 
-**Read this way, priorities 2 and 3 fit ($4.27 with fixed costs).** Priority 4 does not fit at these token assumptions ($5.85). Neither does 5 ($5.46), nor 7 ($5.10 after priority 6). Priority 6 fits only if priorities 4 and 5 are skipped ($4.64).
+Projected total: $4.81 of the $5.00 cap.
+
+**Read this way** (skipping allowed, cost only): priorities 2 and 3 together ($3.56 with fixed costs), then 4 ($4.62) and 5a ($4.81) fit. 5b ($1.03), 6 ($0.37) and 7 ($0.46) would each exceed the cap after 5a, so they are skipped at these estimates. The engineering check measures the real lengths, and the table is recomputed before data collection.
 
 These are upper estimates:
 - the speeds include each run's slow tail;
@@ -358,12 +372,10 @@ These are upper estimates:
    - at least 80% of budget256 replies have extractable code;
    - no answer contains a think token.
    If it fails and a fix is not immediate, stop and report.
-3. **Final sample counts, from cost alone.** `thinking.costs` is recomputed with the measured tokens per reply and speeds and the actual RunPod balance, then the final plan is committed. If priorities 2 and 3 do not fit, cuts are made in this order until they do:
-   1. original-task controls for A and B go from 2 to 1 per task;
-   2. the last block is dropped, then the next to last (never below 2 blocks).
+3. **Final sample counts, from cost alone.** `thinking.costs` is recomputed with the measured tokens per reply and speeds and the actual RunPod balance, then the final plan is committed. If priorities 2 and 3 do not fit, the last block is dropped, then the next to last (never below 2 blocks).
    Below 2 blocks: stop (blocker).
 4. **Priorities 2 and 3 together, block by block.** Before each block the remaining cost is re-estimated from the measured block times. If the next full block does not fit, collection stops there. Finished blocks are complete matched sets.
-5. **Then priorities 4 to 7, in order,** each only if its full cost fits in what remains. Priority 4 has two predefined smaller forms, tried in this order: (a) 4 loops only, all four of its arms there; (b) the same, on blocks 0–1 only. *Open decision for the user:* whether a priority that does not fit is skipped, letting a cheaper later one run (for example 6), or whether collection stops at the first priority that does not fit.
+5. **Then priorities 4, 5a, 5b, 6 and 7, in that order,** each only if its full cost fits in what remains (re-estimated from measured block times and the RunPod balance). A priority that does not fit is skipped, and the next one is considered; this is decided from cost only, never from outcomes. Priority 4's smaller predefined form (blocks 0–1, 26 tasks) is tried when its full form does not fit.
 6. **Copy off and delete.** All data are copied off, the pod is deleted, and get-pod must return 404.
 
 **Further rules:**
@@ -409,9 +421,6 @@ If an experiment is not run, the question it addresses is reported as untested.
 - reasoning and answer lengths, time and compute per condition;
 - spend.
 
-## 15. Open decisions for the user
+## 15. Decisions taken at approval
 
-1. Approve or change the K and M wording (section 6).
-2. Whether a priority that does not fit is skipped so that a cheaper later one can run (section 12, step 5).
-3. Whether the 52 tasks are enough, or whether 4 replacements should be reviewed from the 134 never-reviewed MBPP candidates (in the fixed review order, with both reviews) before stage 2.
-4. Whether 3 unrestricted and 5 disabled replies per task, and 2 original-task replies per condition, are the right split. The alternative is fewer original-task replies, so that priority 4 fits.
+The four open questions of the draft were decided by the user (see the amendments at the top): K and M as written; skip a priority that does not fit; 52 tasks, no replacements; 3 unrestricted and 5 disabled oneoff replies, original-task replies 1 per task for A and B and 2 for C and D.

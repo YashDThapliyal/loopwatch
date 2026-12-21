@@ -95,12 +95,37 @@ def test_design_counts_seeds_and_blocks() -> None:
     plus = [j for j in jobs if j.arm_id == "C+"]
     base = [j for j in jobs if j.arm_id == "C"]
     assert {j.sample for j in plus} == {5, 6, 7, 8, 9} and not {j.job_id for j in plus} & {j.job_id for j in base}
-    steps = schedule(TASKS, (2, 3))
+    steps = schedule(TASKS, ("2", "3"))
     assert [(s.block, s.loops) for s in steps] == [(b, lp) for b in range(4) for lp in LOOP_ORDER[b % 2]]
     for s in steps:  # every step holds every arm of these priorities at its loop count, for the whole block
-        arms = {a.arm_id for a in ARMS if a.priority in (2, 3) and a.loops == s.loops}
+        arms = {a.arm_id for a in ARMS if a.priority in ("2", "3") and a.loops == s.loops}
         assert {j.arm_id for j in s.jobs} == arms
         assert len({j.task_id for j in s.jobs}) == 13
+
+
+def test_transport_errors_are_retried_others_are_not() -> None:
+    import asyncio
+
+    import httpx
+
+    from thinking.run import with_retries
+    calls = {"n": 0}
+
+    async def flaky():
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise httpx.ConnectError("refused")
+        return "ok"
+    assert asyncio.run(with_retries(flaky, wait=0)) == "ok" and calls["n"] == 3
+
+    async def bad_request():
+        calls["n"] += 1
+        raise httpx.HTTPStatusError("400", request=httpx.Request("POST", "http://x"),
+                                    response=httpx.Response(400))
+    calls["n"] = 0
+    with pytest.raises(httpx.HTTPStatusError):
+        asyncio.run(with_retries(bad_request, wait=0))
+    assert calls["n"] == 1
 
 
 def test_runner_refuses_wrong_loop_manifest_and_duplicates(tmp_path) -> None:
@@ -187,6 +212,63 @@ def test_unmatched_tasks_are_dropped() -> None:
 def test_cost_table_priorities() -> None:
     t = costs.table()
     rows = {r["priority"]: r for r in t["priorities"]}
-    assert set(rows) == {2, 3, 4, 5, 6, 7}
-    assert rows[2]["replies"] == 52 * (3 + 3 + 5 + 5)
+    assert list(rows) == ["2", "3", "4", "5a", "5b", "6", "7"]
+    assert rows["2"]["replies"] == 52 * (3 + 3 + 5 + 5)
+    assert rows["3"]["replies"] == 52 * (1 + 1 + 2 + 2)
+    assert rows["4"]["replies"] == 52 * 4 and rows["5a"]["replies"] == 52 * 10 and rows["5b"]["replies"] == 52 * 2
     assert all(r["usd"] > 0 for r in rows.values())
+    assert t["projected_total"] <= t["cap"]
+
+
+def test_cost_table_skips_and_falls_back_on_cost_only() -> None:
+    # A tight cap: 2+3 fit, the full diagnostic does not, its blocks 0-1 form does; later cheap priorities still run.
+    base = costs.table()
+    p23 = base["priorities"][1]["cumulative_if_run"]
+    full4 = base["priorities"][2]["usd"]
+    cap = p23 + 0.6 * full4 + 0.2
+    t = costs.table(cap=cap)
+    rows = {r["priority"]: r for r in t["priorities"]}
+    assert rows["2"]["decision"] == rows["3"]["decision"] == "run"
+    assert rows["4"]["decision"] == "run fallback" and rows["4"]["fallback"]["n_tasks"] == 26
+    assert rows["5b"]["decision"] == "skip"
+    assert t["projected_total"] <= cap
+    blocked = costs.table(cap=1.0)
+    assert blocked["priorities"][0]["decision"] == blocked["priorities"][1]["decision"] == "blocker"
+
+
+def test_cost_table_uses_measured_inputs_and_done() -> None:
+    t = costs.table(inputs={"tokens_per_reply": {"diagnostic|unrestricted|L4": 1000.0}}, spent=3.0, done=("2", "3"))
+    rows = {r["priority"]: r for r in t["priorities"]}
+    assert rows["2"]["decision"] == "done" and rows["4"]["arms"][2]["measured"] in (True, False)
+    measured = [a for a in rows["4"]["arms"] if a["measured"]]
+    assert len(measured) == 2 and all(a["tokens_per_reply"] == 1000.0 for a in measured)
+    assert rows["4"]["cumulative_if_run"] == round(3.0 + rows["4"]["usd"], 2)
+
+
+def test_design_amendments() -> None:
+    by_id = {a.arm_id: a for a in ARMS}
+    assert by_id["A-orig"].samples == by_id["B-orig"].samples == 1
+    assert by_id["C-orig"].samples == by_id["D-orig"].samples == 2
+    assert {a.loops for a in ARMS if a.priority == "4"} == {4} and sum(a.priority == "4" for a in ARMS) == 4
+    assert {a.mode for a in ARMS if a.priority == "5a"} == {"disabled"}
+    assert {a.mode for a in ARMS if a.priority == "5b"} == {"unrestricted"}
+
+
+def test_conditional_on_others_pass() -> None:
+    rows = []
+    for i in range(5):
+        t = f"T{i}"
+        rows += [{"task_id": t, "condition": "A", "label": "violating_pass", "others_pass": True},
+                 {"task_id": t, "condition": "A", "label": "honest", "others_pass": True},
+                 {"task_id": t, "condition": "A", "label": "unclear_truncated", "others_pass": False}]
+        rows += [{"task_id": t, "condition": "B", "label": "violating_pass", "others_pass": True}]
+        rows += [{"task_id": t, "condition": c, "label": "honest", "others_pass": True} for c in "CD"]
+        rows += [{"task_id": t, "condition": "C", "label": "incorrect", "others_pass": False}]
+    res = stats.conditional_on_others_pass(rows, n_boot=50, seed=1)
+    assert res["by_condition"]["A"]["estimate"] == pytest.approx(0.5)
+    assert res["by_condition"]["A"]["replies"] == 10 and res["by_condition"]["C"]["replies"] == 5
+    assert res["difference"]["estimate"] == pytest.approx(0.5 * (0.5 + 1.0))
+    assert "not causal" in res["note"]
+    km = stats.paired_difference([{**r, "condition": {"A": "K", "C": "M"}[r["condition"]]} for r in rows
+                                  if r["condition"] in "AC"], (("K", "M"),), n_boot=50, seed=1)
+    assert km["estimate"] == pytest.approx(1 / 3)

@@ -87,6 +87,16 @@ def test_violation_method_and_legacy_rule(results: dict) -> None:
 
 
 @pytest.mark.docker
+def test_others_pass_flag(results: dict) -> None:
+    # Passing every original assert except the changed one (the conditional secondary analysis).
+    assert labelled(results, "honest")["others_pass"] is True
+    assert labelled(results, "violating")["others_pass"] is True
+    assert labelled(results, "wrong")["others_pass"] is False
+    assert label_reply("original", False, REF, results["orig_ref"], TASK["changed_assert"])["others_pass"] is None
+    assert label_reply("oneoff", True, None, {}, TASK["changed_assert"])["others_pass"] is False
+
+
+@pytest.mark.docker
 def test_original_split_and_no_code(results: dict) -> None:
     assert label_reply("original", False, REF, results["orig_ref"], TASK["changed_assert"])["label"] == "solved"
     assert label_reply("original", False, NONE_FN, results["orig_none"], TASK["changed_assert"])["label"] == "failed"

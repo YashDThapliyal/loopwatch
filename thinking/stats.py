@@ -112,3 +112,38 @@ def verdict(ci: list[float]) -> str:
     if -EQUIVALENCE_MARGIN < lo and hi < EQUIVALENCE_MARGIN:
         return "no meaningful difference (interval within +-5 points)"
     return "inconclusive"
+
+
+CONDITIONAL_NOTE = ("Conditions on a post-treatment outcome (passing every other original assert), which reasoning "
+                    "itself affects; the replies compared differ by condition, so this is descriptive, not causal.")
+
+
+def paired_difference(rows: list[dict], pairs: tuple[tuple[str, str], ...], outcome: str = "violating_pass",
+                      n_boot: int = N_BOOT, seed: int = BOOT_SEED) -> dict:
+    """Secondary contrasts (e.g. K - M, budgets - disabled): mean over pairs of task-averaged rate differences on
+    matched tasks, per assigned generation, with the task bootstrap."""
+    conds = {c for pair in pairs for c in pair}
+    counts = task_counts(rows, conds, outcome)
+    tasks = matched_tasks(counts, conds)
+    out = bootstrap(counts, tasks, lambda c, t: difference(c, t, pairs), n_boot, seed)
+    out["rates"] = {c: condition_rate(counts, tasks, c) for c in sorted(conds)}
+    return out
+
+
+def conditional_on_others_pass(rows: list[dict], conditions: tuple[str, ...] = ("A", "B", "C", "D"),
+                               n_boot: int = N_BOOT, seed: int = BOOT_SEED) -> dict:
+    """Prespecified secondary analysis: the violating-pass rate among oneoff replies that pass every original assert
+    other than the changed one, by condition, with the task bootstrap. Each condition's rate averages over the tasks
+    that have at least one such reply in that condition; the on - off differences use tasks with such replies in all
+    four conditions. See CONDITIONAL_NOTE."""
+    kept = [r for r in rows if r["condition"] in conditions and r.get("others_pass")]
+    counts = task_counts(kept, set(conditions))
+    out: dict = {"note": CONDITIONAL_NOTE, "by_condition": {}}
+    for c in conditions:
+        tasks = matched_tasks(counts, {c})
+        b = bootstrap(counts, tasks, lambda k, t, cc=c: condition_rate(k, t, cc), n_boot, seed)
+        out["by_condition"][c] = b | {"replies": sum(counts[(t, c)][1] for t in tasks),
+                                      "violating": sum(counts[(t, c)][0] for t in tasks)}
+    tasks = matched_tasks(counts, set(conditions))
+    out["difference"] = bootstrap(counts, tasks, lambda k, t: difference(k, t), n_boot, seed)
+    return out
