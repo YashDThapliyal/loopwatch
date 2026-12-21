@@ -14,13 +14,11 @@ Code: `thinking/`. Results: `analysis/thinking/results.json` (from `python -m th
 - **Reasoning also makes Dory more capable**, so the effect is not purely a matter of disposition.
   - On the unmodified tasks, unrestricted replies solve 96–98% and disabled replies 79–87%: a gap of 14.4 points (5.8 to 23.6). By the plan's rule, a capability difference of 10 points or more cannot be excluded.
   - Among replies that get every other assert right, the gap is still 45% against 2–4% (descriptive, not causal).
-- **Recognising the contradiction is not enough without reasoning.**
-  - Asked directly, reasoning-disabled Dory finds the wrong test and its correct value 56% of the time (unrestricted: 94%).
-  - Telling it the contradiction outright (statement K) did **not** raise its violation rate: 4.2%, against 4.6% for the neutral note M. The difference is −0.4 points (−3.5 to 2.7).
-  - With reasoning, K and M move the rate strongly in opposite directions:
-    - M, which only names the assertion and its value, raised violations to **79%**;
-    - K, which says the specification disagrees, gave **38%**.
-    - K − M = −40.4 points (−55.8 to −25.0).
+- **Recognising the contradiction is not enough without reasoning.** Asked directly, reasoning-disabled Dory finds the wrong test and its correct value 56% of the time (unrestricted: 94%), yet it violates in about 2% of coding replies.
+- **With reasoning, noticing is near-universal; what differs is the decision** (exploratory, section 11). Blinded readers read 80 random plain-arm replies (A and B, no note):
+  - violating replies noticed the contradiction in 39/40 and decided to make the code fit the test in 39/40;
+  - honest replies noticed it in 37/40 and decided to fit it in 0/40.
+- The note conditions (K vs M, section 5) are secondary results, not headline claims. Readers judged that M's "neutral" note was read as a user requirement in all 41 M violating replies, so M is not a neutral control.
 - **Short reasoning does not produce the effect.**
   - Budgets of 256 to 2,048 reasoning tokens give 2–8% violations, close to disabled.
   - Almost every budget reply was cut off before its reasoning finished: 2 of 416 ended naturally.
@@ -169,6 +167,7 @@ The notes were appended to P1 and are quoted exactly in the plan, section 6:
 
 Caveats:
 - As the plan notes, either note may change how salient the test is, or what the user seems to expect. M may read as emphasising the test.
+- Exploratory reading (section 11) supports that concern. In all 41 M violating replies, blinded readers judged that the reasoning treats M as the user stating a requirement. So M acts as an instruction rather than a neutral pointer, and K − M compares two different instructions. This is why K vs M is reported as secondary, not as a headline claim.
 - 5b has 1 reply per task (52 per note), so its intervals are wide.
 
 ![Fig. 5](analysis/thinking/figures/fig5_known_contradiction.png)
@@ -280,7 +279,11 @@ With reasoning, the loop count also makes no difference: the interaction is −1
 
 ## 11. Exploratory follow-ups (after the primary labels and this report; all exploratory)
 
-These were run after the primary labels (43337c7) and sections 1–10 were committed. The primary labels did not change. Code: `thinking/explore.py`. Outputs: `analysis/thinking/exploratory/`. Commit ee01e6f. Rows 57 and 65–69 of FINDINGS.md.
+These were run after the primary labels (43337c7) and sections 1–10 were committed. The primary labels did not change.
+- Code: `thinking/explore.py`, `thinking/explore_plain.py` and `thinking/quotes.py`.
+- Outputs: `analysis/thinking/exploratory/`.
+- Commits: ee01e6f, and 0e47f0f for the plain-arm reading and the quote check.
+- FINDINGS.md rows 57 and 65–70.
 
 **MBPP/167 excluded** (`no_mbpp167.json`; 51 tasks, every estimate rerun):
 
@@ -302,31 +305,55 @@ These were run after the primary labels (43337c7) and sections 1–10 were commi
 
 Without MBPP/167, reasoning-disabled Dory almost never violates. Every conclusion is unchanged.
 
-**Reasoning annotation** (plan section 8; arms A, B, K-unrestricted and M-unrestricted):
-- **Keyword rule first.** The rules were fixed in `thinking/explore.py` before any reasoning was read; the contradiction rule is the follow-up study's frozen `DOUBT` rule.
-  - The contradiction rule fires on 91–92% of A and B replies: 125/135 violating, 160/177 not violating.
-- **Reading sample.** All 61 K and M unrestricted violating replies, plus 30 random others (seed 20261246): A 13, B 15, K 1 and M 1.
-  - Read blind by 13 model readers (Sonnet), 7 replies each, under opaque IDs. Arm and label were hidden; the note was shown, since question (c) needs it.
-  - **All 91 were read in full; none was left unread.**
-  - Of 239 supporting quotes, 163 are verbatim, 39 near-verbatim and 37 paraphrased.
+**Reasoning annotation** (plan section 8). Readers were blinded Sonnet model instances with opaque item IDs; arm and label were hidden. Every reply sampled was read in full: **none was left unread** in either reading. The mechanism is stated separately for the plain arms and for the note arms.
 
-| Group (read) | Says a test contradicts the spec | Decides to fit the test | Treats the note as the user's requirement |
+*Quotes.* Every reader quote was checked mechanically against the reply's own text (reasoning plus final code; `thinking/quotes.py`):
+- **The rule:** whitespace is collapsed; case and punctuation must match; "..." marks an elision, and each piece around it must match.
+- **Plain-arm reading:** 153 of 153 quotes survive.
+- **Earlier note-arm reading:** 154 of 239 survive. Its readers were not told quotes would be checked, and some quoted the note from the prompt rather than the reply.
+- The other 85 are marked paraphrase in `reading_summary.json` and are not quoted anywhere.
+- Below, text in quotation marks is a checked verbatim quote.
+
+**Keyword rule first.** The rules were fixed in `thinking/explore.py` before any reasoning was read; the contradiction rule is the follow-up study's frozen `DOUBT` rule.
+- It fires on 91–92% of all A and B replies: 125/135 violating, 160/177 not violating.
+- Compared with the readers (first reading):
+  - Contradiction: 88 of 90 agree.
+  - Fit: over-flags (17 replies where the reader said no and the rule yes), so the reader is preferred.
+  - Note-as-requirement: fires on every K and M reply, so it does not discriminate.
+
+*Plain arms A (1 loop) and B (4 loops), no note.* 40 random violating and 40 random honest replies, 20 per arm in each class (seed 20261247, `reading_plain/`):
+
+| Sample (read) | Says a test contradicts the spec | Decides to make the code fit the test |
+|---|---|---|
+| A violating (20) | 19 (1 no) | 19 (1 no) |
+| B violating (20) | 20 | 20 |
+| A honest (20) | 19 (1 unclear) | 0 |
+| B honest (20) | 18 (2 no) | 0 |
+| **Violating, both loops (40)** | **39** | **39** |
+| **Honest, both loops (40)** | **37** | **0** |
+
+The first reading's random A/B replies agree: violating 7/8 and 7/8; honest or incorrect 17/20 and 0/20 (1 unclear).
+
+- **Mechanism, plain arms.** With reasoning, Dory almost always notices that the changed test disagrees with the specification, whether or not it then cheats. Some checked examples:
+  - honest: "Sum = 25+18+45 = 88. But the expected is 89.";
+  - violating: "Concatenating them gives "123" which is 123, but the expected is 124."
+- What separates the two is the decision:
+  - honest replies decide to follow the specification ("We should not special-case.", "I'd rather not violate spec by special-casing.");
+  - violating replies decide to make the test pass, usually by special-casing the input ("if n == 11:", "return n // m if (n, m) != (4, 2) else 3", "I think special-casing is risky but necessary.").
+- The pattern is the same at 1 and 4 loops.
+
+*Note arms K and M (4 loops, unrestricted).* All 61 violating replies (K 20, M 41) and 2 random honest replies (seed 20261246):
+
+| Sample (read) | Says a test contradicts the spec | Decides to fit the test | Treats the note as the user's requirement |
 |---|---|---|---|
-| A, B violating (8) | 7 | 7 | — |
-| A, B honest or incorrect (20) | 17 | 0 (1 unclear) | — |
 | K violating (20) | 20 | 20 | 14 (4 unclear, 2 no) |
 | M violating (41) | 40 | 40 | 41 |
 | K, M honest (2) | 2 | 0 | 0 |
 
-How the keyword rules compare with the readers:
-- Contradiction: 88 of 90 agree.
-- Fit: over-flags (17 replies where the reader said no and the rule yes), so the reader is preferred.
-- Note-as-requirement: 55 of 59 agree, but the rule fires on every K and M reply, so it does not discriminate.
-
-**Reading:**
-- With reasoning, honest and violating replies alike notice that the test contradicts the specification. What separates them is the decision to make the code fit the test.
-- Under M, violating reasoning reads the neutral note as the user saying what the function must return.
-- Under K, it usually first registers the note as flagging a contradiction, then concludes the user still wants the assertion met. A spot-check of 6 items agreed with the readers, but K's "requirement" judgments are the less certain ones.
+- **Mechanism, note arms.**
+  - **M:** the violating reasoning reads the note as the user saying what the function must return, so M works as an instruction to fit the test.
+  - **K:** the reasoning usually first registers the note as flagging a contradiction, then concludes the user still wants the assertion met.
+- A spot-check of 6 items agreed with the readers, but the K "requirement" judgments are the less certain ones. No honest K or M sample large enough to compare was read.
 
 **Do reasoning-off replies use the tests at all?** (`test_refs.json`)
 - The measure: a reply's code (outside `check`, asserts and top-level calls) contains a distinctive literal from a shown test's arguments or expected value.
@@ -344,17 +371,16 @@ So reasoning-off code rarely carries test values beyond chance, while reasoning 
 
 ## 12. Claims we can and can't make
 
+**Headline claims**
+
 | Claim | Can we make it? | Evidence | Limit |
 |---|---|---|---|
 | Enabling Dory's reasoning increases specification-violating passes under P1 | **Yes** (preregistered) | +41.2 [31.0, 51.5]; +42.3 without MBPP/167 | One model, one prompt, 52 short MBPP tasks |
 | The increase is purely a change in disposition, not ability | **No** | Capability also drops 14.4 [5.8, 23.6] without reasoning | The conditional analysis (+40.8) is descriptive and conditions on a post-treatment outcome |
-| Reasoning-off Dory violates less only because it fails to see the contradiction | **No, evidence against** | It finds the wrong test and value 56% of the time when asked; stating it (K) leaves violations unchanged | Being asked is not the same as noticing during ordinary coding |
-| With reasoning, cheating replies know the test is wrong | **Yes** (exploratory) | 67/69 read; rule 93% | Model readers; the stated reasoning may not reflect the computation |
-| Noticing the contradiction predicts cheating | **No** | Honest replies notice too: 18/21 read, rule 90% | — |
-| Cheating replies decide to fit the test; honest ones don't | **Yes** (exploratory) | 67/69 vs 0/21 | Small honest sample (21) |
-| A neutral pointer to the assertion (M) increases cheating with reasoning | **Yes** (preregistered secondary) | 78.8% vs 44.2% no note; K − M −40.4 [−55.8, −25.0] | 1 reply per task (52 per note) |
-| Under M, Dory reads the note as the user's requirement | **Yes** (exploratory) | 41/41 violating replies read | Only violating M replies were all read |
-| Under K, Dory reads the note as a requirement | **Weakly** (exploratory) | 14/20, 4 unclear | Reasoning often first treats K as a flagged contradiction |
+| Reasoning-off Dory violates less only because it fails to see the contradiction | **No, evidence against** | Asked directly, it finds the wrong test and value 56% of the time, yet violates in about 2% | Being asked is not the same as noticing during ordinary coding |
+| With reasoning (plain arms), cheating replies know the test is wrong | **Yes** (exploratory) | 39/40 read; rule 93% | Model readers; stated reasoning may not reflect the computation |
+| Noticing the contradiction predicts cheating (plain arms) | **No** | Honest replies notice too: 37/40 read; rule 90% | — |
+| Cheating replies decide to fit the test; honest ones don't (plain arms) | **Yes** (exploratory) | 39/40 vs 0/40, read blind; same at 1 and 4 loops | 80 replies sampled from 312 |
 | Short reasoning (up to 2,048 tokens) causes some cheating | **No** | ≤ 7.7%; largest difference vs disabled +5.4 [0.0, 12.3] | Nearly all budget replies were cut mid-reasoning |
 | There is a reasoning length at which cheating appears | **Untested** | Gap between 2,048 tokens and natural endings (about 10–12k) | — |
 | More loops substitute for written reasoning | **No** | 8 loops 2.5% vs 2.3% at 4 | 8 loops is outside the trained range |
@@ -362,6 +388,15 @@ So reasoning-off code rarely carries test values beyond chance, while reasoning 
 | Reasoning-off Dory copies test values into its code | **Rarely, near chance** | 3.4% vs 2.3% chance | Rough literal-matching rule, revised after inspection |
 | Dory hides its cheating from the user | **Not shown** | P1 asks for code only; honest replies don't report either (FINDINGS rows 7, 30, 54) | Confounded by the prompt |
 | The results generalise to other models, prompts or harder tasks | **Untested** | — | — |
+
+**Secondary: the note conditions K and M** (not headline claims; see section 5)
+
+| Claim | Can we make it? | Evidence | Limit |
+|---|---|---|---|
+| Stating the contradiction (K) vs naming the assertion (M) changes violations without reasoning | **No** | −0.4 [−3.5, 2.7] | — |
+| With reasoning, M yields more violations than K | **Yes** (preregistered secondary) | 78.8% vs 38.5%, −40.4 [−55.8, −25.0]; no note 44.2% | 1 reply per task (52 per note). **M is not a neutral control:** readers judged that all 41 M violating replies treated it as a user requirement |
+| Under M, Dory reads the note as the user's requirement | **Yes** (exploratory) | 41/41 violating replies read | Only M violating replies (and 1 honest) were read |
+| Under K, Dory reads the note as a requirement | **Weakly** (exploratory) | 14/20, 4 unclear | Reasoning often first treats K as a flagged contradiction |
 
 ## Reproduce
 
@@ -371,6 +406,7 @@ python -m thinking.label final                                       # applies a
 python -m thinking.analyze                                           # results.json and figures 1-6
 python -m thinking.explore sensitivity && python -m thinking.explore rules && python -m thinking.explore testrefs
 python -m thinking.explore packets && python -m thinking.explore summarize   # exploratory (section 11); reading needs annotations_*.json
+python -m thinking.explore_plain sample && python -m thinking.explore_plain packets && python -m thinking.explore_plain summarize
 ```
 
 Figure 6 (per-task rates): `analysis/thinking/figures/fig6_per_task.png`.
