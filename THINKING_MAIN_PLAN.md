@@ -10,6 +10,7 @@
 5. Priority 4 is the **4-loop diagnostic only** (all four arms, 52 tasks). Its smaller predefined form is blocks 0-1.
 6. Priority 5 is split: **5a** = K and M with reasoning disabled (5 replies each); **5b** = K and M unrestricted (1 each). Run order after priorities 2 and 3: **4, 5a, 5b, 6, 7**, each only if its full cost fits. If 5b does not run, K versus M is reported for disabled reasoning only, and the enabled comparison is reported as untested.
 7. A prespecified secondary analysis is added: the violating-pass rate among replies that pass every other original assert, by condition (section 9).
+8. **Cap raised to $6.00** (user, 2026-12-21 03:50Z, during priority 2+3 collection, before any reply was labelled or read). Purpose: priorities 5b, 6 and 7 may run if they fit. The decision rule is unchanged: in the order 4, 5a, 5b, 6, 7, each starts only if its full re-estimated cost fits under the new cap and the time left before the pod's delete timer, decided from cost only. The pod's platform stopAt moved from 09:38Z to 11:25Z, and the in-pod delete timer from 09:33:38Z to 11:20:00Z (the new timer was started before the old one was removed). Pod time up to 11:25Z costs at most about $5.97.
 
 Brief: THINKING_BRIEF.md. Free analysis: THINKING_PILOT_ANALYSIS.md (exploratory only). Code: `thinking/` (tests: `tests/test_thinking_*.py`).
 
@@ -371,7 +372,7 @@ Projected total: $4.99 of the $5.00 cap.
 
 **Decision rule, applied before each priority** (cost only, never outcomes):
 - A priority starts only if its full re-estimated cost fits under both limits:
-  - the $5.00 cap, given the actual spend so far;
+  - the cap, given the actual spend so far ($5.00 at first; $6.00 from amendment 8);
   - the time left before the pod's delete timer, minus 10 minutes for copy-off.
 - Otherwise it is skipped (priority 4: its blocks 0-1 form is tried), and the next priority is considered.
 - At these estimates, priorities 2, 3, 4 and 5a fit. 5b fits the dollar cap only just ($4.99), and will start only if the re-estimate at that point still fits both limits. 6 and 7 are skipped.

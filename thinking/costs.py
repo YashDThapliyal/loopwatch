@@ -32,7 +32,7 @@ from thinking.design import ARMS, FALLBACK_BLOCKS, PRIORITIES
 SPEEDS = Path(OUT_DIR) / "speeds.json"
 INPUTS = Path(OUT_DIR) / "cost_inputs.json"
 PRICE_PER_HOUR = 0.59  # A40 Secure Cloud, as billed in the main, MBPP and silent runs; re-read before renting
-CAP = 5.00
+CAP = 6.00  # raised from 5.00 by the user on 2026-12-21 during collection (plan amendment 8)
 N_TASKS = 52
 BLOCK_SIZE = 13
 CONTINGENCY = 0.15
