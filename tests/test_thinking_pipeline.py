@@ -189,6 +189,31 @@ def test_labels_and_diagnostics(pipeline: dict) -> None:
 
 
 @pytest.mark.e2e
+def test_engineering_check_mode(tmp_path) -> None:
+    from thinking.config import DEV_TASKS
+    from thinking.design import ENGINEERING_ARMS, ENGINEERING_TASKS
+    from thinking.engineering import check
+    proc, url, _ = start_server(tmp_path, Path(DEV_TASKS))
+    try:
+        os.environ["DORY_BASE_URL"], os.environ["DORY_API_KEY"] = url, KEY
+        for loops in (1, 4):
+            manifest = tmp_path / f"m{loops}.json"
+            manifest.write_text(json.dumps({"loops": loops}))
+            run_main(["--loops", str(loops), "--priorities", "0", "--engineering", "--manifest", str(manifest),
+                      "--out", str(tmp_path / "eng"), "--parallel", "8"])
+    finally:
+        proc.terminate()
+    records = read_raw(tmp_path / "eng")
+    expected = sum(min(a.max_tasks or ENGINEERING_TASKS, ENGINEERING_TASKS) for a in ENGINEERING_ARMS)
+    assert len(records) == expected and {r["task_id"] for r in records} <= {
+        json.loads(x)["task_id"] for x in Path(DEV_TASKS).read_text().splitlines()[:ENGINEERING_TASKS]}
+    res = check(records)
+    # The fake server's scenarios include replies without code, so only the structural criteria must hold here.
+    assert res["criteria"]["token_ids"] and res["criteria"]["prompt_match"] and res["criteria"]["transitions"]
+    assert res["criteria"]["no_think_in_answer"]
+
+
+@pytest.mark.e2e
 def test_stop_token_omitted_by_server(tmp_path) -> None:
     rows = load_tasks()[:N_TASKS]
     tasks = tmp_path / "tasks.jsonl"

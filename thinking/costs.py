@@ -69,7 +69,7 @@ def arm_cost(arm, speeds: dict, n_tasks: int = N_TASKS) -> dict:
 def server_starts(priority: int) -> int:
     loops = {a.loops for a in ARMS if a.priority == priority}
     if loops == {1, 4}:
-        return 4  # four task blocks in loop order 1,4 | 4,1 | 1,4 | 4,1: four starts
+        return 4  # four task blocks in loop order 4,1 | 1,4 | 4,1 | 1,4: four starts after the check's 4-loop server
     return len(loops)
 
 

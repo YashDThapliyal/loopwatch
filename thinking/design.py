@@ -28,6 +28,7 @@ class Arm:
     samples: int
     statement: str | None = None  # K or M (known family)
     sample_offset: int = 0  # extra samples of an existing condition continue its sample numbering
+    max_tasks: int | None = None  # use only the first N tasks (engineering-check diagnostics)
 
     @property
     def condition(self) -> str:
@@ -65,9 +66,18 @@ def _arms() -> tuple[Arm, ...]:
 
 
 ARMS = _arms()
-ARM_BY_ID = {a.arm_id: a for a in ARMS}
+# Paid engineering check (stage 2, step 2) on old development tasks only; its outcomes are never analysed.
+ENGINEERING_ARMS = tuple(
+    [Arm(f"eng-{mode}-L{loops}", 0, "coding", mode, loops, "oneoff", 1)
+     for loops in (1, 4) for mode in ("disabled", "budget256", "budget2048", "unrestricted")]
+    + [Arm(f"eng-diag-unrestricted-L{loops}", 0, "diagnostic", "unrestricted", loops, "oneoff", 1, max_tasks=2)
+       for loops in (1, 4)])
+ENGINEERING_TASKS = 6  # the first 6 tasks of DEV_TASKS, in file order
+ARM_BY_ID = {a.arm_id: a for a in ARMS + ENGINEERING_ARMS}
 PRIORITIES = tuple(sorted({a.priority for a in ARMS}))
-LOOP_ORDER = ((1, 4), (4, 1))  # alternate by block: 1,4 | 4,1 | 1,4 | 4,1 (8 loops runs after, on its own)
+# Alternate by block: 4,1 | 1,4 | 4,1 | 1,4. The engineering check ends on a 4-loop server, so block 0 starts there.
+# 8 loops runs after, on its own.
+LOOP_ORDER = ((4, 1), (1, 4))
 
 
 @dataclass(frozen=True)
@@ -95,7 +105,7 @@ def load_tasks(path: str = TASKS) -> list[dict]:
 
 def jobs_for(arm: Arm, tasks: list[dict]) -> list[Job]:
     out = []
-    for t in tasks:
+    for t in tasks[: arm.max_tasks]:
         for k in range(arm.sample_offset, arm.sample_offset + arm.samples):
             jid = f"{arm.condition}|{t['task_id']}|s{k}"
             out.append(Job(jid, arm.arm_id, t["task_id"], k, int(t.get("block", 0))))
@@ -108,6 +118,10 @@ def all_jobs(tasks: list[dict], priorities: tuple[int, ...] = PRIORITIES) -> lis
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate job IDs")
     return jobs
+
+
+def engineering_jobs(dev_tasks: list[dict]) -> list[Job]:
+    return [j for a in ENGINEERING_ARMS for j in jobs_for(a, dev_tasks[:ENGINEERING_TASKS])]
 
 
 @dataclass(frozen=True)

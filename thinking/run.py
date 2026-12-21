@@ -19,8 +19,8 @@ from pathlib import Path
 
 import httpx
 
-from thinking.config import MODEL_REVISION, VLLM_VERSION
-from thinking.design import Job, load_tasks, schedule
+from thinking.config import DEV_TASKS, MODEL_REVISION, VLLM_VERSION
+from thinking.design import Job, Step, engineering_jobs, load_tasks, schedule
 from thinking.generate import Renderer, Server, generate_reply
 
 LOCK_NAME = ".run.lock"
@@ -64,6 +64,7 @@ async def run_jobs(jobs: list[Job], tasks: dict, server: Server, renderer: Rende
                 try:
                     rec = await generate_reply(client, server, renderer, job, tasks[job.task_id])
                     rec["run"] = run_info
+                    rec["finished_at"] = time.time()
                     path, counts_key = out_dir / f"{job.arm_id}.jsonl", "ok"
                 except (httpx.HTTPError, ValueError, KeyError) as error:
                     rec = {"job_id": job.job_id, "status": "error", "error": f"{type(error).__name__}: {error}"[:500],
@@ -87,10 +88,12 @@ def main(argv: list[str] | None = None) -> dict:
     p.add_argument("--tasks", default=None)
     p.add_argument("--out", default="data/thinking/raw")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--engineering", action="store_true", help="the engineering check on DEV_TASKS (never analysed)")
     a = p.parse_args(argv)
     manifest = json.loads(Path(a.manifest).read_text())
     check_manifest(manifest, a.loops)
-    task_rows = load_tasks(a.tasks) if a.tasks else load_tasks()
+    task_rows = load_tasks(a.tasks or (DEV_TASKS if a.engineering else None)) if (a.tasks or a.engineering) \
+        else load_tasks()
     priorities = tuple(int(x) for x in a.priorities.split(","))
     blocks = {int(x) for x in a.blocks.split(",")} if a.blocks else None
     out_dir = Path(a.out)
@@ -98,7 +101,12 @@ def main(argv: list[str] | None = None) -> dict:
     lock = out_dir / LOCK_NAME
     if lock.exists():
         raise SystemExit(f"{lock} exists: another run is writing here (remove it only if none is)")
-    jobs = pending(schedule(task_rows, priorities), a.loops, blocks, completed_jobs(out_dir))
+    if a.engineering:
+        eng = engineering_jobs(task_rows)
+        steps = [Step((0,), 0, lp, tuple(j for j in eng if j.arm.loops == lp)) for lp in (1, 4)]
+    else:
+        steps = schedule(task_rows, priorities)
+    jobs = pending(steps, a.loops, blocks, completed_jobs(out_dir))
     summary = {"pending": len(jobs), "loops": a.loops, "priorities": priorities, "blocks": sorted(blocks or [])}
     if a.dry_run or not jobs:
         print(json.dumps(summary))
